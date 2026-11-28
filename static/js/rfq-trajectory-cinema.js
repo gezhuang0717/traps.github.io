@@ -17,7 +17,11 @@ const val=n=>{const e=field(n);if(!e||!String(e.value).trim()||!Number.isFinite(
 const set=(n,x)=>{const e=field(n);if(e)e.value=String(x);};
 const warn=find('[data-rfq-cinema-warning]'),status=find('[data-rfq-cinema-status]'),
 leftBox=find('[data-rfq-cinema-2d]'),rightBox=find('[data-rfq-cinema-3d]'),playerBox=find('[data-rfq-cinema-player]');
-let left=null,right=null,player=null,result=null,timer=0,count=0;
+let left=null,right=null,player=null,result=null,timer=0,count=0,renderedKey='';
+function inputKey(){return JSON.stringify(['ms-mass','ms-charge','ms-U','ms-V','ms-r0','ms-f',
+  'ms-mode','ms-geometry','ms-a','ms-q','ms-voltage-convention','ms-evaluation',
+  'rx-cycles','rx-steps','rx-x','rx-y','rx-z','rx-vx','rx-vy','rx-vz','rx-phase']
+  .map(n=>field(n)?.value).concat(root.zgRFQSource?.()||null));}
 function dispose(){
   if(player)player.destroy();if(left)left.destroy();if(right)right.destroy();
   player=left=right=null;leftBox.replaceChildren();rightBox.replaceChildren();playerBox.replaceChildren();
@@ -87,10 +91,16 @@ function render(){
     status.textContent=L.ready+'; a='+Number(s.p.a.toPrecision(5))+'; q='+Number(s.p.q.toPrecision(5))+
       '; '+L.pts+'='+data.length+'; '+L.flight+'='+Number(distance.toPrecision(5))+' mm; '+
       L.alive+'='+(model.alive?L.yes:L.no);
-    warn.textContent=L.warning;result={data,report};panel.dataset.cinemaIteration=String(++count);
+    warn.textContent=L.warning;result={data,report};renderedKey=inputKey();panel.dataset.cinemaIteration=String(++count);
   }catch(error){dispose();result=null;status.textContent='';warn.textContent=L.error+': '+error.message;}
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(render,170);}
+function schedule(){
+  clearTimeout(timer);
+  if(result&&inputKey()===renderedKey)return;
+  // Withdraw old exports synchronously, including while this tab is hidden.
+  if(result){dispose();result=null;status.textContent='';}
+  timer=setTimeout(render,170);
+}
 function preset(name){
   try{
   const r0=val('ms-r0'),f=val('ms-f');

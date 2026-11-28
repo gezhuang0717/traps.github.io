@@ -246,6 +246,11 @@ def main():
             motion = choose(root, "motion")
             wait_point(page, "motion", physical(BASELINE))
             identical_positions(cinema_data, report(page, motion, "motion", "same-ion", evidence))
+            motion_frame = download(page, motion.locator('[data-rfq-playback] [data-playback-frame="svg"]'), "motion-physical-provenance", evidence)
+            motion_xml = ET.fromstring(motion_frame.read_bytes())
+            motion_metadata = [json.loads(node.text) for node in motion_xml.iter() if node.tag.endswith("desc") and node.text and node.text.startswith("{")]
+            motion_exported = next(item for item in motion_metadata if item.get("schema") == "rfq-animation-frame-v1")
+            assert_shared({"shared": motion_exported}, physical(BASELINE))
             panel = choose(root, "cinema")
             wait_point(page, "cinema", physical(BASELINE))
             frame = download(page, panel.locator('[data-rfq-cinema-player] [data-playback-frame="svg"]'), "physical-provenance", evidence)
@@ -321,7 +326,20 @@ def main():
             wait_point(page, "cinema", target)
             page.wait_for_function("q=>Math.abs((window.ZGRFQEnsembleUI?.result?.q??-1)-q)<1e-12", arg=target["q"], timeout=25000)
 
-            fill(panel, "ms-f", 0)
+            # No wait between the real edit and this snapshot: debounce must
+            # never leave the previous run available for export under new inputs.
+            local(panel, "ms-f").fill("0")
+            immediate = page.evaluate("""()=>({
+              cinemaCleared:window.ZGRFQCinema?.report===null,
+              ensembleCleared:window.ZGRFQEnsembleUI?.result===null,
+              motionExportDisabled:document.querySelector('[data-rfx-action="json"][data-rfx-kind="motion"]').disabled,
+              motionFrameButtons:document.querySelectorAll('[data-local-panel="motion"] [data-playback-frame]').length,
+              cinemaFrameButtons:document.querySelectorAll('[data-rfq-cinema-player] [data-playback-frame]').length,
+              ensembleExportDisabled:document.querySelector('[data-rfq-ensemble-csv]').disabled
+            })""")
+            assert immediate == {"cinemaCleared": True, "ensembleCleared": True, "motionExportDisabled": True,
+                                 "motionFrameButtons": 0, "cinemaFrameButtons": 0, "ensembleExportDisabled": True}, immediate
+            evidence["checks"].append({"case": "synchronous stale-export invalidation before debounce", "observed": immediate, "result": "PASS"})
             page.wait_for_function("()=>window.ZGRFQCinema?.report===null&&window.ZGRFQEnsembleUI?.result===null", timeout=25000)
             expect(panel.locator('[data-rfq-cinema-2d] svg')).to_have_count(0)
             expect(panel.locator('[data-rfq-cinema-3d] svg')).to_have_count(0)

@@ -52,6 +52,7 @@
       // legacy automatic PDF wrapper around PNG buttons.
       if (format === 'PNG') button.dataset.pdfReady = 'true';
       button.addEventListener('click', async () => {
+        if(destroyed)return;
         pause(); const svg = getSVG(); if (!svg) return;
         button.disabled = true;
         try {

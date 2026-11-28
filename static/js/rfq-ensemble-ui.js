@@ -202,12 +202,16 @@ for(const key of ['re-yaw','re-pitch'])
 root.addEventListener('click',e=>{
  if(e.target.closest('[data-local-tab="cinema"]')&&area.open&&!result)setTimeout(run,80);
 });
-root.addEventListener('rfq:statechange',()=>{
+function syncShared(){
  const next=sharedKey();if(next===lastShared)return;lastShared=next;
  clearTimeout(sharedTimer);player?.destroy();player=null;result=plot=image=null;
  slot.replaceChildren();left.replaceChildren();right.replaceChildren();
  csv.disabled=true;area.dataset.ensembleReady='false';info.textContent='';
  if(area.open&&!cinema.hidden)sharedTimer=setTimeout(run,170);
+}
+root.addEventListener('rfq:statechange',syncShared);
+for(const type of ['input','change'])root.addEventListener(type,event=>{
+ if(event.target.name?.startsWith('ms-'))syncShared();
 });
 host.ZGRFQEnsembleUI=Object.freeze({run,get result(){return result;}});
 })(typeof window==='object'?window:globalThis);

@@ -210,7 +210,7 @@
         if (scene.spectrum) report.spectrum = scene.spectrum;
         players.motion = window.ZGRFQPlayback.mount({ ...scene, filename: 'rfq-motion-' + view,
           renderFrame: fraction => { const frame = scene.renderFrame(fraction); if (latest.motion) latest.motion.svg = frame; return frame; },
-          metadata: { model: report.model, view, inputs: inputSnapshot() } });
+          metadata: { model: report.model, view, inputs: inputSnapshot(), ...report.shared } });
         svg = scene.getSVG();
       } else if (kind === 'gas') {
         const s = ion(false);
@@ -318,6 +318,7 @@
       try {
         const provenance = { schema: 'rfq-browser-figure-v2', kind, model: result.report.model || result.report.bunch?.model,
           model_evidence: 'browser educational calculation', inputs: result.inputs, generated_utc: generated,
+          ...(kind==='motion'?result.report.shared:{}),
           limits: 'No measured transmission or native SIMION execution. Raw imported events are excluded from figure metadata.' };
         if (window.ZGFigureStyle) await window.ZGFigureStyle.exportSVG(result.svg, action.toUpperCase(), 'rfq-' + kind + '-figure', undefined, provenance);
         else if (action === 'svg') save(new XMLSerializer().serializeToString(result.svg), 'rfq-' + kind + '-figure.svg', 'image/svg+xml');
@@ -329,15 +330,28 @@
   }
   function refreshAll() { showPoint(); scanLabels(); panels.forEach(render); }
   function queueAll() { clearTimeout(timer); timer = setTimeout(refreshAll, 120); }
-  root.addEventListener('rfq:statechange', queueAll);
+  function invalidateMotion(){
+    const previous=latest.motion;if(!previous)return;
+    if(JSON.stringify(previous.inputs)===JSON.stringify(inputSnapshot())&&
+       JSON.stringify(previous.report.shared.mass_source)===JSON.stringify(root.zgRFQSource?.()||{}))return;
+    dispose('motion');delete latest.motion;
+    root.querySelector('[data-rfx-figure="motion"]')?.replaceChildren();
+    root.querySelector('[data-rfx-output="motion"]')?.replaceChildren();
+    root.querySelectorAll('[data-rfx-kind="motion"]').forEach(button=>{
+      if(['csv','json','svg','png','pdf'].includes(button.dataset.rfxAction))button.disabled=true;
+    });
+  }
+  root.addEventListener('rfq:statechange',()=>{invalidateMotion();queueAll();});
   root.addEventListener('rfq:load-data', e => {
     localRows = e.detail.rows; localSource = e.detail.source; localExample = e.detail.example || null;
     root.querySelector('[data-rfx-data-source]').textContent = localSource; render('data');
   });
   root.addEventListener('input', e => {
+    if(/^(ms-|rx-)/.test(e.target.name||''))invalidateMotion();
     if (e.target.name?.startsWith('rx-') && e.target.name !== 'rx-example' && e.target.type !== 'file') queueAll();
   });
   root.addEventListener('change', e => {
+    if(/^(ms-|rx-)/.test(e.target.name||''))invalidateMotion();
     if (e.target.name === 'rx-scan-axis') scanLabels(true);
     if (e.target.name?.startsWith('rx-') && e.target.name !== 'rx-example' && e.target.type !== 'file') queueAll();
   });
