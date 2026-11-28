@@ -43,17 +43,42 @@
       <div data-notes="${NOTE_ID[id] || ""}"></div></figure>`;
     let cat, ions = [], descs = [], names = [], labels = [], model = null, acquisition = null, fit = null, parameters = null, displayRows = [], origin = 0, view = "top", paused = matchMedia("(prefers-reduced-motion: reduce)").matches, play = 1, orbit = [], frame = null;
     const ui = { style: { ...BASE_STYLE }, legend: "bottom", explain: true };
-    try { cat = await P.load(root.dataset.catalogue, root.dataset.ame); } catch (e) { error.hidden = false; error.textContent = e.message; summary.textContent = e.message; return; }
+    let edition = new URLSearchParams(window.location.search).get('evaluation')==='2020'?'2020':'2026',editionGeneration=0;
+    const sourceFor = y => P.evaluationSources(root,y);
+    const loadEdition = async y => {
+      const u=sourceFor(y), fresh=await P.load(u.catalogue,u.ame);
+      if(fresh.metadata.mass_edition!==u.massEdition||fresh.metadata.state_edition!==u.stateEdition)
+        throw Error('AME/NUBASE evaluation mismatch');
+      return fresh;
+    };
+    try{cat=await loadEdition(edition);}
+    catch(e){error.hidden=false;error.textContent=e.message;summary.textContent=e.message;return;}
     const FS = window.ZGFigureStyle;   /* loaded by the chart / spectroscopy scripts of the same page; looked up after the data arrived */
     if (!FS) { error.hidden = false; error.textContent = "figure-style.js is not loaded on this page"; return; }
     const ionRows = kind === "penning" ? 1 : MAXN;
-    /* AME2020 table of one species, loaded on first use (781 kB) and shown as a fold-away card under the species */
+    /* The rich 2020 historical card is only valid for the 2020 edition.
+       The current 2026 card is built from its own authoritative mass/state rows. */
     let ameTable = null;
-    const loadAme = () => ameTable ||= fetch(root.dataset.ameReference).then(r => { if (!r.ok) throw new Error(T.ame_unavailable); return r.json(); }).then(j => window.TrapsAmeReference.fromJson(j));
+    const loadAme = () => ameTable ||= fetch(root.getAttribute('data-ame-reference-2020')).then(r => {
+      if(!r.ok)throw Error(T.ame_unavailable);return r.json();
+    }).then(j=>window.TrapsAmeReference.fromJson(j));
     const DEFAULT_ION = kind === "mr" ? ["133Xe", "133Xe", "133Cs", "132Xe", "134Xe", "131Xe", "135Xe", "130Xe", "136Xe", "129Xe"] : ["133Cs", "133Xe", "133Ba", "132Xe", "134Xe", "131Xe", "135Xe", "130Xe", "136Xe", "129Xe"];
     const defaultWeight = i => kind === "mr" ? (i === 0 ? 70 : i < 3 ? 30 : 10) : 50;
     controls.innerHTML = (kind !== "penning" ? select("number", T.number, Array.from({ length: MAXN }, (_, i) => [i + 1, String(i + 1)]), 2) + select("preset", T.preset, [["isomer", T.isomers], ["overlap", T.overlapping], ["separate", T.separated], ["unequal", T.unequal], ["three", T.three], ["many", T.many], ["molecular", T.molecular]], kind === "mr" ? "isomer" : "overlap") + check("allpairs", T.pairs_all, false) + `<p class="zg-muted zg-small">${esc(T.pairs_note)}</p>` : "") +
       `<div data-figure-note="wb-species-input"></div><div class="wb-species-list">${Array.from({ length: ionRows }, (_, i) => `<fieldset class="wb-ion" data-ion-row="${i}" style="--species-colour:${COL[i]}"><legend>${T.species} ${i + 1} <span data-ion-kind="${i}"></span></legend><label>${T.species}<input name="ion-${i}" type="text" value="${DEFAULT_ION[i]}" spellcheck="false"></label><label>${T.state}<select name="state-${i}"></select></label><div class="wb-pair">${field(`charge-${i}`, T.charge, 1, 1, 100, 1)}${kind !== "penning" ? field(`weight-${i}`, T.population, defaultWeight(i), 0, 1000) : ""}</div><small data-ion-info="${i}"></small><details class="wb-ame" data-ion-ame="${i}"><summary>${esc(T.ame_species_card)}</summary><div class="wb-ame-body"></div></details></fieldset>`).join("")}</div>`;
+    controls.insertAdjacentHTML('afterbegin',select('evaluation',T.evaluation_label,
+      [['2026','AME2026 + NUBASE2026'],['2020','AME2020 + NUBASE2020']],edition)+
+      '<p class="zg-muted zg-small" data-wb-edition-status role="status" aria-live="polite"></p>');
+    const editionStatus=controls.querySelector('[data-wb-edition-status]');
+    const labelForYear=(text)=>String(text??'').replaceAll('AME2026','AME'+edition).replaceAll('NUBASE2026','NUBASE'+edition);
+    const reportEdition=(message='')=>{
+      root.dataset.activeEvaluation=edition;
+      editionStatus.textContent='AME'+edition+' + NUBASE'+edition+
+        ' · '+labelForYear(T.mass_note)+(message?' · '+message:'');
+      root.querySelector('.wb-assumptions p')?.replaceChildren(document.createTextNode(labelForYear(T.mass_note)));
+      controls.querySelectorAll('[data-ion-ame] summary').forEach(el=>{el.textContent=labelForYear(T.ame_species_card);});
+    };
+    reportEdition();
     if (kind === "mr") {
       controls.insertAdjacentHTML("beforeend", field("laps", T.laps, 1000, 0, 100000, 1) + field("width", T.width, 20, .1, 10000) + field("broadening", T.broadening, 20, 0, 10000) + check("histogram", T.histogram) + select("bin", T.bin, [["auto", T.bin_auto], ["0.05", "0.05 ns"], ["0.1", "0.1 ns"], ["0.2", "0.2 ns"], ["0.5", "0.5 ns"], ["1", "1 ns"], ["2", "2 ns"], ["5", "5 ns"], ["10", "10 ns"], ["20", "20 ns"], ["50", "50 ns"], ["100", "100 ns"], ["custom", T.bin_custom]], "auto") + field("bin-custom", T.bin_custom_value, 1, .001, 100000, .001) +
         `<details><summary>${T.advanced}</summary>${field("energy", T.energy, 1, .1, 100, .01) + `<p class="zg-muted zg-small">${esc(T.energy_hint)}</p>` + field("reference-time", T.reference_time, 10, .001)}${field("lap-time", T.lap_time, 8, .001)}${field("delay", T.delay, 0)}${field("counts", T.counts, 400, 2, 50000, 1)}${field("seed", T.seed, 20261007, 0, 4294967295, 1)}</details>` +
@@ -66,6 +91,8 @@
         `<details><summary>${T.advanced}</summary>${field("x0", T.originx, 0, -20, 20, .01)}${field("y0", T.originy, 0, -20, 20, .01)}${field("z0", T.originz, 0, -20, 20, .01)}${field("rp", T.cyclotron_radius, .4, 0, 20, .01)}${field("rm", T.magnetron_radius, 1.2, 0, 20, .01)}${field("axial", T.axial, 1, 0, 20, .01)}${field("duration", T.duration, 50, .1, 10000)}${field("playback", T.playback, 1, .05, 10)}</details><div class="wb-actions"><button type="button" class="zg-btn zg-btn-ghost" data-wb="pause">${T.pause}</button><button type="button" class="zg-btn zg-btn-ghost" data-wb="reset">${T.reset}</button><button type="button" class="zg-btn zg-btn-ghost" data-wb="step">${T.step}</button><button type="button" class="zg-btn zg-btn-ghost" data-wb="video">${T.record}</button></div><p>${T.originhint}</p>`);
     }
     /* figure bar: one set of display options for every figure of this workbench */
+    root.querySelector('.wb-results > .wb-actions')?.insertAdjacentHTML('beforeend',
+      '<button type="button" class="zg-btn zg-btn-ghost" data-wb="mass-audit-csv">m/q · CSV</button>');
     const bar = node("div", "wb-figbar");
     bar.innerHTML = `<label>${esc(T.legend_position)}<select name="fig-legend">${[["bottom", T.legend_bottom], ["in", T.legend_inside], ["off", T.legend_off]].map(([v, s]) => `<option value="${v}">${esc(s)}</option>`).join("")}</select></label>${check("fig-explain", T.explain_fig, true)}<p class="zg-muted zg-small">${esc(T.view_hint)}</p><div data-wb-style></div>`;
     const figureHTML = kind === "mr" ? figure("spectrum", T.spectrum) + figure("power", T.power_plot) + figure("laps", T.laps_plot)
@@ -114,10 +141,30 @@
       const holder = controls.querySelector(`[data-ion-ame="${i}"]`), body = holder?.querySelector(".wb-ame-body"), ion = ions[i];
       if (!body || !holder.open) return;
       const R = window.TrapsAmeReference;
-      if (!ion || !R || !root.dataset.ameReference) { body.textContent = T.ame_unavailable; return; }
-      body.textContent = T.ame_loading;
+      if(!ion){body.textContent=T.ame_unavailable;return;}
+      if(edition==='2026'){
+        const rows=[];
+        for(const a of ion.atoms){
+          const s=a.state;
+          const ground=cat.atom(a.A,s.element,0,'ame');
+          const me=(ground.value.v-a.A)*P.C.uKeV;
+          const sig=ground.value.e==null?null:ground.value.e*P.C.uKeV;
+          rows.push([a.label+' · AME2026 ME (keV)',fmt(me,12)+' ± '+(sig==null?T.unknown:fmt(sig,8))+
+            (ground.value.est?' #':'')]);
+          if(s.source_state_index)rows.push([a.label+' · NUBASE2026 Eₓ (keV)',
+            (s.excitation.raw||String(s.excitation.value))+' ± '+(s.excitation.raw_uncertainty||T.unknown)]);
+        }
+        const ratio=P.massToCharge(ion);
+        rows.push(['m/|q| (u/e)',fmt(ratio.massOverChargeUe,12)+' ± '+
+          (ratio.sigmaMassOverChargeUe==null?T.unknown:fmt(ratio.sigmaMassOverChargeUe,8))]);
+        body.replaceChildren(table([T.ame_quantity,'AME2026 + NUBASE2026'],rows),
+          node('p','zg-muted zg-small',labelForYear(T.mass_note)));
+        return;
+      }
+      if(!R||!root.getAttribute('data-ame-reference-2020')){body.textContent=T.ame_unavailable;return;}
+      body.textContent=labelForYear(T.ame_loading);
       let ref; try { ref = await loadAme(); } catch (e) { body.textContent = e.message || T.ame_unavailable; return; }
-      if (ions[i] !== ion) return;   // the species changed while the table loaded
+      if(ions[i]!==ion||edition!=='2020')return; // species or evaluation changed while loading
       const t = R.translator(lang), nodes = [];
       for (const a of ion.atoms) {
         const st = a.state, info = ref.info(st.element, a.A), name = `${a.A}${st.element}${a.count > 1 ? " × " + a.count : ""}`;
@@ -141,7 +188,11 @@
         const ion = cat.resolve(text, { q, w, sign: base.sign }); $(`charge-${i}`).value = ion.q; if ($(`weight-${i}`)) $(`weight-${i}`).value = ion.w; parsed.push(ion);
         const a = ion.atoms[0], ex = a.state.excitation, d = describe(ion), badge = controls.querySelector(`[data-ion-kind="${i}"]`);
         badge.replaceChildren(U.badge(tagText(d), d.kind === "isomer" ? "warn" : d.kind === "ground" ? "ok" : "info"));
-        controls.querySelector(`[data-ion-info="${i}"]`).textContent = `${ion.name}: ${fmt(ion.M, 11)} u; σ = ${ion.e == null ? T.unknown : fmt(ion.e) + (ion.uncertainty_extrapolated ? "#" : "") + " keV"}${ion.est ? " (#)" : ""}. ${ion.source}${a.state.source_state_index ? `; Eₓ = ${ex.raw} ± ${ex.raw_uncertainty || T.unknown} keV` : ""}`;
+        const ratio=P.massToCharge(ion);
+        controls.querySelector(`[data-ion-info="${i}"]`).textContent =
+          `${ion.name}: m/|q| = ${fmt(ratio.massOverChargeUe,12)} ± ${ratio.sigmaMassOverChargeUe==null?T.unknown:fmt(ratio.sigmaMassOverChargeUe,8)} u/e; `+
+          `m(atom)=${fmt(ion.M,11)} u, σ=${ion.e==null?T.unknown:fmt(ion.e)+(ion.uncertainty_extrapolated?"#":"")+" keV"}`+
+          `${ion.est?" (#)":""}. ${ion.source}${a.state.source_state_index?`; Eₓ=${ex.raw} ± ${ex.raw_uncertainty||T.unknown} keV`:""}`;
       }
       if (!parsed.some(i => i.w > 0)) throw new Error("At least one detected population must be positive.");
       descs = parsed.map(describe); labels = parsed.map(ion => ionText(ion)); names = parsed.map((ion, i) => legendName(ion, descs[i]));
@@ -258,6 +309,34 @@
       draw("trajectory", [{ label: names[0] || labels[0], color: SUM, meta: { ...descs[0], kind: "trajectory" }, points: pts }, { label: "", noLegend: true, color: COL[1], dots: true, meta: { kind: "current position" }, points: [pts[pts.length - 1]] }], { x: [-bound, bound], y: [-bound, bound], xlabel, ylabel, description: `t=${fmt(slice[slice.length - 1][0] * 1e6)} µs; ${view}`, caption });
     }
     function redraw() { if (!model) return; if (kind === "mr") renderMR(); else if (kind === "tof") renderTOF(); else paintOrbit(); }
+    async function switchEdition(year){
+      const gen=++editionGeneration;
+      error.hidden=false;error.textContent=T.loading;
+      const e=controls.querySelector('[name=evaluation]');if(e)e.disabled=true;
+      // Disable old calibrated results immediately to prevent 2020/2026 mixing.
+      cat=null;model=null;ions=[];acquisition=null;fit=null;
+      try{
+        const next=await loadEdition(year);
+        if(gen!==editionGeneration)return;
+        cat=next;edition=year;
+        for(let i=0;i<ionRows;i++)syncStates(i,true);
+        reportEdition();
+        if(calEl){
+          const selected=calEl.querySelector('[name=cal-evaluation]');
+          if(selected&&selected.value!==year){
+            selected.value=year;
+            selected.dispatchEvent(new Event('change',{bubbles:true}));
+          }
+        }
+        update();
+        if(kind==='tof'&&model){acquisition=P.acquire(ions,parameters,origin-model.span,origin+model.span);fit=P.fitSingle(acquisition.scan,parameters,origin);renderTOF();}
+        error.hidden=true;
+      }catch(exc){
+        if(gen!==editionGeneration)return;
+        error.hidden=false;error.textContent=exc.message;
+        editionStatus.textContent='AME'+year+' + NUBASE'+year+' · '+exc.message;
+      }finally{if(gen===editionGeneration&&e)e.disabled=false;}
+    }
     function update(clear = true) {
       try { if (clear) { acquisition = null; fit = null; } clearViews(); ions = readIons(); if (kind === "mr") renderMR(); else if (kind === "tof") renderTOF(); else renderPenning(); error.hidden = true; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = false); }
       catch (e) { error.hidden = false; error.textContent = e.message; model = null; summary.textContent = e.message; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = true); }
@@ -270,6 +349,7 @@
     }
     controls.addEventListener("input", e => { if (kind === "mr" && e.target.type === "number" && e.target.name === "laps" && e.target.value !== "" && e.target.validity.valid) update(); });
     controls.addEventListener("change", e => {
+      if(e.target.name==='evaluation'){void switchEdition(e.target.value);return;}
       if (e.target.name === "preset") return preset(e.target.value);
       if (e.target.name === "allpairs") return redraw();
       if (e.target.name === "number" && e.target.value === "3") { const s = kind === "mr" ? [["133Xe", 0, 60], ["133Xe", 1, 30], ["133Cs", 0, 10]] : [["133Cs", 0, 50], ["133Xe", 0, 30], ["133Ba", 0, 20]]; s.forEach(([ion, state, w], i) => { $(`ion-${i}`).value = ion; $(`weight-${i}`).value = w; syncStates(i, false, state); }); }
@@ -283,7 +363,10 @@
       const sc = c._scene, id = c.dataset.plot, explain = ui.explain ? U.notesLines(NOTE_ID[id], 4).slice(1) : [];
       return W.scene(c._series, { ...c._options, width: 760, height: 300, style: ui.style, legend: ui.legend, ink: "#1d2433", background: "#fff", x: sc.xr, y: sc.yr, caption: [...(c._options.caption || []), ...explain], title: c.dataset.title });
     }
-    const figureMetadata = (c) => ({ tool: kind, figure: c.dataset.plot, title: c.dataset.title, species: descs.map((d, i) => ({ legend: names[i], ...d })), parameters, view: { x: c._scene.xr, y: c._scene.yr }, legend: ui.legend, source: cat.metadata?.source || null });
+    const figureMetadata=(c)=>({tool:kind,figure:c.dataset.plot,title:c.dataset.title,
+      species:descs.map((d,i)=>({legend:names[i],...d,mass:P.massToCharge(ions[i])})),
+      evaluation:edition,parameters,view:{x:c._scene.xr,y:c._scene.yr},
+      legend:ui.legend,source:cat.metadata});
     async function saveImage(c, type) {
       const svgText = W.toSVG(exportScene(c)), el = document.importNode(new DOMParser().parseFromString(svgText, "image/svg+xml").documentElement, true);
       await FS.exportSVG(el, type, kind + "-" + c.dataset.plot, ui.style, figureMetadata(c));
@@ -292,8 +375,23 @@
       const rows = c._series.flatMap(s => s.points.map(p => [c.dataset.title, s.label, s.meta?.kind ?? "", s.meta?.nuclide ?? "", s.meta?.state ?? "", s.meta?.excitation_keV ?? "", s.meta?.charge ?? "", p[0], p[1], p[2] ?? "", c._options.xlabel, c._options.ylabel]));
       window.zgExport?.csv(["figure", "series", "kind", "nuclide", "nuclear_state", "excitation_keV", "charge", "x", "y", "sigma_y", "x_axis", "y_axis"], rows, FS.exportName(ui.style, kind + "-" + c.dataset.plot));
     }
+    function saveMassAudit(){
+      if(!ions.length||!window.zgExport)return;
+      const head=['ion','nuclear_state','excitation_keV','signed_charge_e','ion_mass_u',
+        'sigma_ion_mass_u','m_over_abs_q_u_per_e','sigma_m_over_q_u_per_e',
+        'mass_evaluation','state_evaluation','mass_source','mass_extrapolated',
+        'uncertainty_extrapolated','uncertainty_model'];
+      const rows=ions.map((ion,i)=>{
+        const m=P.massToCharge(ion),d=descs[i];
+        return [ion.name,d.state,d.excitation_keV,m.signedCharge,m.ionMassU,
+          m.sigmaIonMassU,m.massOverChargeUe,m.sigmaMassOverChargeUe,
+          cat.metadata.mass_edition,cat.metadata.state_edition,ion.source,
+          ion.est,ion.uncertainty_extrapolated,m.uncertainty_model];
+      });
+      window.zgExport.csv(head,rows,kind+'-'+edition+'-ion-mass-moq');
+    }
     function saveJSON(c, id) {
-      const series = c._series.map(s => ({ ...s })), data = { version: 2, tool: kind, figure: id, caption: c.dataset.title, axes: c._options, view: { x: c._scene.xr, y: c._scene.yr }, legend: ui.legend, figure_style: ui.style, species: descs.map((d, i) => ({ legend: names[i], ...d })), series, parameters, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, constants: P.C, source: cat.metadata, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed"), acquisition, fit: fit && { ...fit, predict: undefined } };
+      const series = c._series.map(s => ({ ...s })), data = { version: 2, evaluation: edition, tool: kind, figure: id, caption: c.dataset.title, axes: c._options, view: { x: c._scene.xr, y: c._scene.yr }, legend: ui.legend, figure_style: ui.style, species: descs.map((d, i) => ({ legend: names[i], ...d })), series, parameters, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, constants: P.C, source: cat.metadata, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed"), acquisition, fit: fit && { ...fit, predict: undefined } };
       download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), FS.exportName(ui.style, kind + "-" + id) + ".json");
     }
 
@@ -324,8 +422,9 @@
         }
         if (action === "png") saveImage(plots.querySelector("canvas[data-plot]"), "PNG");
         if (action === "video") { const was = paused; play = 0; paused = false; paintOrbit(); window.zgExport?.record(canvas("trajectory"), 6, "penning-advanced-" + view, r => { b.disabled = r; if (!r) paused = was; }); }
+        if(action==='mass-audit-csv')saveMassAudit();
         if (action === "csv") window.zgExport?.csv(kind === "penning" ? ["time_s", "x_mm", "y_mm", "z_mm"] : kind === "mr" ? ["tof_offset_ns", ...ions.map((i, j) => names[j] + "_counts_per_bin"), "total_counts_per_bin"] : ["frequency_Hz", ...ions.map((i, j) => names[j] + "_mean_tof_us"), "mixture_mean_tof_us", ...(fit?.predict ? ["single_species_fit_us"] : [])], displayRows, kind + "-comparison");
-        if (action === "json") { const data = { version: 3, model: kind, constants: P.C, source: cat.metadata, parameters, species: descs.map((d, i) => ({ legend: names[i], ...d })), units: kind === "mr" ? { referenceUs: "µs at mion/q=100 u/e", lapUs: "µs/lap at mion/q=100 u/e", delayUs: "µs", widthNs: "ns FWHM", broadeningNs: "ns/lap" } : kind === "tof" ? { B: "T", T: "s", frequency: "Hz", TOF: "µs" } : { B: "T", voltage: "V", d: "m", rp: "mm", rm: "mm", axial: "mm", duration: "s" }, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, modelResult: model, acquisition, fit: fit && { ...fit, predict: undefined }, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed") }; download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), kind + "-inputs-results.json"); }
+        if (action === "json") { const data = { version: 3, model: kind, evaluation: edition, ion_mass_records: ions.map(P.massToCharge), constants: P.C, source: cat.metadata, parameters, species: descs.map((d, i) => ({ legend: names[i], ...d })), units: kind === "mr" ? { referenceUs: "µs at mion/q=100 u/e", lapUs: "µs/lap at mion/q=100 u/e", delayUs: "µs", widthNs: "ns FWHM", broadeningNs: "ns/lap" } : kind === "tof" ? { B: "T", T: "s", frequency: "Hz", TOF: "µs" } : { B: "T", voltage: "V", d: "m", rp: "mm", rm: "mm", axial: "mm", duration: "s" }, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, modelResult: model, acquisition, fit: fit && { ...fit, predict: undefined }, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed") }; download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), kind + "-inputs-results.json"); }
         error.hidden = true;
       } catch (err) { error.hidden = false; error.textContent = err.message; }
     });
