@@ -19,7 +19,7 @@ def test_public_readme_restored_to_compact_academic_template():
     assert "https://github.com/gezhuang0717/traps.github.io" in text
     assert "https://gezhuang0717.github.io/traps.github.io/" in text
     assert "Validated changes to `main` automatically publish to GitHub Pages" in text
-    assert "https://gezhuang0717.github.io/traps.github.io/" not in text
+    assert "https://gezhuang0717.github.io/traps.github.io/" in text
     for heading in ("## Structure", "## Local preview", "## Publication", "## Common edits"):
         assert heading in text
     assert 1000 <= len(text) < 3000, "Public README must remain a short introduction"
