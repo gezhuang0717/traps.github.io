@@ -18,7 +18,10 @@ const q=s=>area.querySelector(s),fld=n=>root.querySelector('[name="'+n+'"]');
 const left=q('[data-rfq-ensemble-xy]'),right=q('[data-rfq-ensemble-3d]');
 const info=q('[data-rfq-ensemble-status]'),slot=q('[data-rfq-ensemble-player]');
 const csv=q('[data-rfq-ensemble-csv]');
-let plot=null,result=null,player=null,image=null,frac=1;
+let plot=null,result=null,player=null,image=null,frac=1,sharedTimer=0,lastShared='';
+function sharedKey(){return JSON.stringify(['ms-mass','ms-charge','ms-U','ms-V','ms-r0','ms-f',
+ 'ms-mode','ms-geometry','ms-a','ms-q','ms-voltage-convention','ms-evaluation'].map(n=>fld(n)?.value)
+ .concat(root.zgRFQSource?.()||null));}
 function read(name){
  const field=name.startsWith('re-')?q('[name="'+name+'"]'):fld(name);
  if(!field||String(field.value).trim()===''||!Number.isFinite(Number(field.value)))throw Error('Invalid '+name);
@@ -41,10 +44,14 @@ function physics(){
  const mass=read('ms-mass'),z=read('ms-charge'),r0=read('ms-r0'),f=read('ms-f');
  if(!(mass>0&&Number.isInteger(z)&&z>0&&r0>0&&f>0))throw Error('Ion/field parameters');
  if(fld('ms-geometry').value!=='linear')throw Error('Ideal linear four-rod field only');
- const p=fld('ms-mode').value==='direct'?{a:read('ms-a'),q:read('ms-q')}:
-  M.parameters(mass,z,read('ms-U'),H.toRodPeak(read('ms-V'),
-    fld('ms-voltage-convention').value),r0,f);
- return{mass,z,r0,f,p};
+ const mode=fld('ms-mode').value,voltage_convention=fld('ms-voltage-convention').value;
+ const U_V=mode==='direct'?null:read('ms-U'),V_input_V=mode==='direct'?null:read('ms-V');
+ const V_rod_peak_V=mode==='direct'?null:H.toRodPeak(V_input_V,voltage_convention);
+ const p=mode==='direct'?{a:read('ms-a'),q:read('ms-q')}:
+  M.parameters(mass,z,U_V,V_rod_peak_V,r0,f);
+ return{mass,z,r0,f,p,shared:{mass_u:mass,charge:z,r0_mm:r0,f_MHz:f,a:p.a,q:p.q,
+  mode,U_V,U_rod_DC_V:U_V,V_input_V,V_rod_peak_V,voltage_convention,
+  mass_source:root.zgRFQSource?.()||{label:root.querySelector('[data-ms-source]')?.textContent||''}}};
 }
 function simulate(){
  const p=physics(),run=E.generate({
@@ -54,7 +61,7 @@ function simulate(){
   sigma_velocity_mm_us:read('re-vel'),mean_vz_mm_us:read('re-vz'),
   sigma_vz_mm_us:read('re-sigmaz')
  });
- run.mass_u=p.mass;run.charge=p.z;
+ run.mass_u=p.mass;run.charge=p.z;run.shared=p.shared;
  const tracks=run.ions.map(ion=>{
   const stride=Math.max(1,Math.ceil(ion.samples.length/200));
   const points=ion.samples.filter((_,k)=>k%stride===0);
@@ -152,6 +159,7 @@ function frame(value){
  image=combined(a,b);return image;
 }
 function run(){
+ lastShared=sharedKey();clearTimeout(sharedTimer);
  try{
   player?.destroy();player=null;slot.replaceChildren();
   left.replaceChildren();right.replaceChildren();csv.disabled=true;
@@ -165,7 +173,7 @@ function run(){
     filename:'rfq-ideal-ion-packet-2d3d',durationSeconds:8,
     metadata:{schema:result.schema,source:result.source_kind,seed:result.seed,
       ions:result.count,survived:result.survived,steps:result.steps,
-      mass_u:result.mass_u,charge:result.charge,a:result.a,q:result.q,
+      ...result.shared,
       limitation:'Ideal Mathieu and free drift, NOT finite electrode SIMION or measured transmission'}
   });
   csv.disabled=false;area.dataset.ensembleReady='true';
@@ -193,6 +201,17 @@ for(const key of ['re-yaw','re-pitch'])
  q('[name="'+key+'"]').addEventListener('input',()=>{if(plot)frame(frac);});
 root.addEventListener('click',e=>{
  if(e.target.closest('[data-local-tab="cinema"]')&&area.open&&!result)setTimeout(run,80);
+});
+function syncShared(){
+ const next=sharedKey();if(next===lastShared)return;lastShared=next;
+ clearTimeout(sharedTimer);player?.destroy();player=null;result=plot=image=null;
+ slot.replaceChildren();left.replaceChildren();right.replaceChildren();
+ csv.disabled=true;area.dataset.ensembleReady='false';info.textContent='';
+ if(area.open&&!cinema.hidden)sharedTimer=setTimeout(run,170);
+}
+root.addEventListener('rfq:statechange',syncShared);
+for(const type of ['input','change'])root.addEventListener(type,event=>{
+ if(event.target.name?.startsWith('ms-'))syncShared();
 });
 host.ZGRFQEnsembleUI=Object.freeze({run,get result(){return result;}});
 })(typeof window==='object'?window:globalThis);

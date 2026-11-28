@@ -24,7 +24,7 @@
     preset:'Motion example', apply:'Load example', custom:'Keep current inputs',
     gentle:'Gentle confinement', strong:'Stronger micromotion', orbitPreset:'Transverse swirl',
     flight:'3D axial flight', phases:'Compare launch phases', unstable:'Aperture-loss example',
-    presetNote:'Examples set direct Mathieu a, q and initial conditions. They are ideal-model teaching cases.'
+    presetNote:'Examples set physical voltages for a target Mathieu a, q and initial conditions. Edit U₀, RF amplitude, frequency or aperture to explore the ideal trajectory.'
   };
   const ZH = {
     time:'微运动与久期运动', orbit:'横向轨道', phase:'横向相空间', xz:'轴向 XZ 轨迹', yz:'轴向 YZ 轨迹', rz:'轴向半径 RZ 轨迹', filtered:'一个射频周期均值与残差',
@@ -44,7 +44,7 @@
     preset:'运动示例', apply:'载入示例', custom:'保留当前输入', gentle:'弱约束慢振荡',
     strong:'较强微运动', orbitPreset:'横向旋转轨道', flight:'三维轴向飞行',
     phases:'比较注入相位', unstable:'孔径损失示例',
-    presetNote:'示例设置直接输入的 Mathieu a、q 和初始条件，仅用于理想模型教学。'
+    presetNote:'示例将目标 Mathieu a、q 换算为实际电压，并设置初始条件。修改 U₀、RF 幅值、频率或孔径可观察理想轨迹的变化。'
   };
   function spectrum(samples, fMHz) {
     let rows = samples.slice(), step = rows.length > 1 ? rows[1].cycle - rows[0].cycle : NaN;

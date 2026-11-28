@@ -135,9 +135,10 @@
     scanLabels(); queueAll();
   }
   function motionPreset(name) {
+    try {
     const r0 = value('ms-r0'), f = value('ms-f');
-    if (!(r0 > 0 && f > 0)) return;
-    const p = { 'ms-geometry': 'linear', 'ms-mode': 'direct', 'ms-a': 0, 'ms-q': .25,
+    if (!(r0 > 0 && f > 0)) throw Error('r₀ / f');
+    const p = { 'ms-geometry': 'linear', 'ms-mode': 'voltage', 'ms-a': 0, 'ms-q': .25,
       'rx-cycles': 48, 'rx-steps': 128, 'rx-x': .1*r0, 'rx-y': .04*r0,
       'rx-z': 0, 'rx-vx': 0, 'rx-vy': 0, 'rx-vz': 0, 'rx-phase': 0, 'rx-motion-view': 'filtered' };
     if (name === 'gentle') p['ms-q'] = .12;
@@ -146,7 +147,12 @@
     if (name === 'flight') Object.assign(p, { 'ms-q': .3, 'rx-cycles': 24, 'rx-z': -2*r0, 'rx-vz': 4*r0*f/24, 'rx-motion-view': 'spatial' });
     if (name === 'phases') Object.assign(p, { 'ms-q': .4, 'rx-cycles': 24, 'rx-motion-view': 'comparison' });
     if (name === 'unstable') Object.assign(p, { 'ms-q': 1.05, 'rx-cycles': 24, 'rx-motion-view': 'orbit' });
+    const voltage=H.voltagesForPoint({mass_u:value('ms-mass'),charge:value('ms-charge'),
+      a:p['ms-a'],q:p['ms-q'],r0_mm:r0,f_MHz:f,
+      voltage_convention:field('ms-voltage-convention').value});
+    p['ms-U']=voltage.U_V;p['ms-V']=voltage.V_input_V;
     applyInputs(p);
+    } catch (_) { render('motion'); }
   }
   function render(kind) {
     const out = root.querySelector('[data-rfx-output="' + kind + '"]');
@@ -175,7 +181,12 @@
           vx_mm_per_us: r.vx_mm_per_tau * Math.PI * s.fMHz, vy_mm_per_us: r.vy_mm_per_tau * Math.PI * s.fMHz,
           vz_mm_per_us: r.vz_mm_per_tau * Math.PI * s.fMHz }));
         rows = physicalRows(run.samples);
-        report = { ...run, transit, shared: { mass_u: s.mass, charge: s.charge, a: s.p.a, q: s.p.q, f_MHz: s.fMHz }, samples: rows };
+        report = { ...run, transit, shared: { mass_u: s.mass, charge: s.charge, a: s.p.a, q: s.p.q,
+          f_MHz: s.fMHz,r0_mm:s.r0,mode:s.direct?'direct':'voltage',
+          U_V:s.direct?null:value('ms-U'),U_rod_DC_V:s.direct?null:value('ms-U'),
+          V_rod_peak_V:s.rodPeak,V_input_V:s.direct?null:value('ms-V'),
+          voltage_convention:field('ms-voltage-convention').value,
+          mass_source:root.zgRFQSource?.()||{label:root.querySelector('[data-ms-source]')?.textContent||''}}, samples: rows };
         metrics(out, [[msg('current'), run.alive ? msg('yes_ideal') : msg('no_loss'), run.alive ? 'ok' : 'warn'],
           ['a', s.p.a], ['q', s.p.q], [msg('first_loss'), run.loss_cycle ?? msg('none_observed')],
           [msg('samples'), rows.length], [msg('integrator'), run.steps_per_rf_cycle], [msg('duration_us'), value('rx-cycles') / s.fMHz],
@@ -199,7 +210,7 @@
         if (scene.spectrum) report.spectrum = scene.spectrum;
         players.motion = window.ZGRFQPlayback.mount({ ...scene, filename: 'rfq-motion-' + view,
           renderFrame: fraction => { const frame = scene.renderFrame(fraction); if (latest.motion) latest.motion.svg = frame; return frame; },
-          metadata: { model: report.model, view, inputs: inputSnapshot() } });
+          metadata: { model: report.model, view, inputs: inputSnapshot(), ...report.shared } });
         svg = scene.getSVG();
       } else if (kind === 'gas') {
         const s = ion(false);
@@ -307,6 +318,7 @@
       try {
         const provenance = { schema: 'rfq-browser-figure-v2', kind, model: result.report.model || result.report.bunch?.model,
           model_evidence: 'browser educational calculation', inputs: result.inputs, generated_utc: generated,
+          ...(kind==='motion'?result.report.shared:{}),
           limits: 'No measured transmission or native SIMION execution. Raw imported events are excluded from figure metadata.' };
         if (window.ZGFigureStyle) await window.ZGFigureStyle.exportSVG(result.svg, action.toUpperCase(), 'rfq-' + kind + '-figure', undefined, provenance);
         else if (action === 'svg') save(new XMLSerializer().serializeToString(result.svg), 'rfq-' + kind + '-figure.svg', 'image/svg+xml');
@@ -318,15 +330,28 @@
   }
   function refreshAll() { showPoint(); scanLabels(); panels.forEach(render); }
   function queueAll() { clearTimeout(timer); timer = setTimeout(refreshAll, 120); }
-  root.addEventListener('rfq:statechange', queueAll);
+  function invalidateMotion(){
+    const previous=latest.motion;if(!previous)return;
+    if(JSON.stringify(previous.inputs)===JSON.stringify(inputSnapshot())&&
+       JSON.stringify(previous.report.shared.mass_source)===JSON.stringify(root.zgRFQSource?.()||{}))return;
+    dispose('motion');delete latest.motion;
+    root.querySelector('[data-rfx-figure="motion"]')?.replaceChildren();
+    root.querySelector('[data-rfx-output="motion"]')?.replaceChildren();
+    root.querySelectorAll('[data-rfx-kind="motion"]').forEach(button=>{
+      if(['csv','json','svg','png','pdf'].includes(button.dataset.rfxAction))button.disabled=true;
+    });
+  }
+  root.addEventListener('rfq:statechange',()=>{invalidateMotion();queueAll();});
   root.addEventListener('rfq:load-data', e => {
     localRows = e.detail.rows; localSource = e.detail.source; localExample = e.detail.example || null;
     root.querySelector('[data-rfx-data-source]').textContent = localSource; render('data');
   });
   root.addEventListener('input', e => {
+    if(/^(ms-|rx-)/.test(e.target.name||''))invalidateMotion();
     if (e.target.name?.startsWith('rx-') && e.target.name !== 'rx-example' && e.target.type !== 'file') queueAll();
   });
   root.addEventListener('change', e => {
+    if(/^(ms-|rx-)/.test(e.target.name||''))invalidateMotion();
     if (e.target.name === 'rx-scan-axis') scanLabels(true);
     if (e.target.name?.startsWith('rx-') && e.target.name !== 'rx-example' && e.target.type !== 'file') queueAll();
   });

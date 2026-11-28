@@ -3,6 +3,7 @@
 <div class="zg-rfq-extras-intro"><p>{{ $t.shared }}</p></div>
 <div data-local-panel="motion" data-rfq-extras-pane hidden>
 <h3>{{ $t.motion }}</h3><p class="zg-muted">{{ $t.motion_note }}</p>
+{{ partial "zg/rfq-trajectory-controls.html" . }}
 {{ partial "zg/rfq-motion-basics.html" . }}
 <div class="zg-form"><label>{{ $t.cycles }} <input name="rx-cycles" type="number" value="8" min=".1" max="100" step="any"></label>
 <label>{{ $t.x0 }} <input name="rx-x" type="number" value="1" min="-1000" max="1000" step="any"></label>

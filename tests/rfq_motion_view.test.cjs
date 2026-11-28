@@ -52,7 +52,7 @@ test('video types follow actual browser capabilities and never invent a containe
   assert.deepEqual(videoTypes({isTypeSupported:()=>{throw Error('unsupported');}}),[]);
 });
 
-test('mocked encoder error restores playback without an unhandled rejection or download', async () => {
+test('mocked encoder failure is handled and destroyed playback cannot export stale frames', async () => {
   // This is controlled failure-path evidence, not browser/video-decoding evidence.
   // Exercise the actual playback module; only its DOM, rasterizer and encoder
   // boundary are stubs. Real encoded files are checked in browser acceptance.
@@ -63,7 +63,7 @@ test('mocked encoder error restores playback without an unhandled rejection or d
     remove() { if (this.parent) this.parent.children = this.parent.children.filter(e => e !== this); }
     setAttribute(name, value) { this.attrs[name] = String(value); }
     getAttribute(name) { return this.attrs[name] ?? null; }
-    addEventListener() {}
+    addEventListener(type, listener) { (this.listeners ||= {})[type] = listener; }
     cloneNode() { const copy = new Element(this.tag); copy.attrs = { ...this.attrs }; return copy; }
     querySelectorAll(selector) {
       const tags = selector.split(','), found = [];
@@ -130,5 +130,11 @@ test('mocked encoder error restores playback without an unhandled rejection or d
     assert.match(bar.children.find(e => e.className === 'rfq-playback-status').textContent, /Export failed: Synthetic encoder failure/);
     assert.equal(downloads.length, 0, 'partial encoder output must not be downloaded');
     assert.ok(rendered.length <= 3, 'an encoder failure stops the frame loop promptly');
+    const frameButton=controls.find(e=>e.dataset.playbackFrame==='svg');
+    await frameButton.listeners.click();
+    assert.equal(downloads.length,1,'a valid current frame can be exported');
+    player.destroy();
+    await frameButton.listeners.click();
+    assert.equal(downloads.length,1,'even a retained old button reference cannot export after invalidation');
   } finally { player.destroy(); process.removeListener('unhandledRejection', onUnhandled); }
 });
