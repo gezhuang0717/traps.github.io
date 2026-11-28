@@ -1,7 +1,7 @@
 (function (host) {
   "use strict";
   if (host.ZGPhysics) { if (typeof module !== "undefined" && module.exports) module.exports = host.ZGPhysics; return; }
-  const C = Object.freeze({ uKeV: 931494.10242, uKg: 1.66053906660e-27, electronU: 5.48579909065e-4, e: 1.602176634e-19, version: "CODATA2018/AME2020" });
+  const C = Object.freeze({ uKeV: 931494.10242, uKg: 1.66053906660e-27, electronU: 5.48579909065e-4, e: 1.602176634e-19, version: "CODATA2018" });
   const FWHM = 2 * Math.sqrt(2 * Math.log(2));
   /* One physical evaluation applies to both ground-state masses and isomer
      excitation energies. The URL parameter is the same as Chart of Nuclides.
