@@ -34,7 +34,10 @@
     function switchEdition(year){
       const request=++generation;
       catalog=null;dt=null;computed=[];error='';
-      selected.disabled=true;
+      selected.value=year;selected.disabled=true;
+      el.dataset.activeEvaluation='';
+      const status=$('[data-cal-edition-status]');if(status)status.textContent='AME'+year+' + NUBASE'+year+' · …';
+      if(full)results();
       paint();el.dispatchEvent(new CustomEvent('zg-cal-change',{bubbles:true}));
       loading=(async()=>{
         try{
@@ -100,6 +103,7 @@
         });
         dt = P.doubleTrapCalibration(spec, $("[name=cal-mode]").value);
         dt.source=(opts().massSource==="ame"?"AME":"NUBASE")+edition;
+        dt.mass_edition=catalog.metadata.mass_edition;dt.state_edition=catalog.metadata.state_edition;
         if (!dt.traps[hostTrap()]) throw new Error(`${L.invalid} (${hostTrap() === "1" ? L.trap1 : L.trap2})`);
       } catch (e) { error = e.message; if (!dt || !dt.traps) dt = null; }
       paint();
@@ -137,7 +141,7 @@
     }
     function record() {
       if (!on() || !dt) return null;
-      const trap = c => c && { calibrants: c.list.map((x, i) => ({ ion: x.label, q: x.q, nu_c_Hz: x.nc, sigma_nu_c_Hz: x.snc, nu_minus_Hz: x.nm, sigma_nu_minus_Hz: x.snm, B_T: x.B, sigma_B_T: x.sB, weight: c.weights[i], deviation_ppb: c.ppb[i] })), B_T: c.B, sigma_B_T: c.sB, birge: c.birge };
+      const trap = c => c && { calibrants: c.list.map((x, i) => ({ ion: x.label, q: x.q, signed_charge_e:x.ion.charge, ion_mass_u:x.m, sigma_ion_mass_u:x.ion.e==null?null:x.ion.e/P.C.uKeV, mass_source:x.ion.source, nu_c_Hz: x.nc, sigma_nu_c_Hz: x.snc, nu_minus_Hz: x.nm, sigma_nu_minus_Hz: x.snm, B_T: x.B, sigma_B_T: x.sB, weight: c.weights[i], deviation_ppb: c.ppb[i] })), B_T: c.B, sigma_B_T: c.sB, birge: c.birge };
       return {model:"JYFLTRAP double Penning trap, calibrant-based frequencies (PyMassScanner ame_legacy)",
         mode:dt.mode,evaluation:edition,mass_edition:catalog.metadata.mass_edition,
         state_edition:catalog.metadata.state_edition,mass_source:dt.source,
@@ -186,7 +190,7 @@
     pop.addEventListener('click',e=>{if(e.target!==pop)return;const r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)show(false);});
     document.addEventListener("click", e => { if (!pop.hidden && !el.contains(e.target)) show(false); });
     el.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { show(false); toggle.focus(); } });
-    el.zgCal = { get: active, double: () => (on() ? dt : null), resolve, state: () => ({ dt, error }), ready: loading, record };
+    el.zgCal = { get: active, double: () => (on() ? dt : null), resolve, state: () => ({ dt, error, evaluation:edition }), ready: loading, record, setEvaluation: year => { if(catalog&&edition===String(year))return Promise.resolve();return switchEdition(String(year)); } };
     void switchEdition(edition);
   }
   function boot() { document.querySelectorAll("[data-cal-panel]").forEach(init); }

@@ -376,9 +376,14 @@
        b_i = a_i B_i/B̄. Propagate this derivative and −d ln m_ion over shared mass primitives. */
     const own = massTerms(ion), g = {};
     const b = cal.list.map((c, i) => cal.weights[i] * c.B / cal.B);
-    let unknown = Object.values(own).some(t => !numeric(t.e)) || cal.list.some(c => Object.values(c.terms).some(t => !numeric(t.e)));
-    cal.list.forEach((c, i) => { for (const [id, t] of Object.entries(c.terms)) { g[id] ||= { c: 0, e: t.e }; g[id].c += b[i] * t.c / c.m; } });
-    for (const [id, t] of Object.entries(own)) { g[id] ||= { c: 0, e: t.e }; g[id].c -= t.c / m; }
+    const addMassDerivative=(id,c,e)=>{g[id] ||= {c:0,e,scale:0};g[id].c+=c;g[id].scale+=Math.abs(c);};
+    cal.list.forEach((c,i)=>{for(const [id,t]of Object.entries(c.terms))addMassDerivative(id,b[i]*t.c/c.m,t.e);});
+    for(const [id,t]of Object.entries(own))addMassDerivative(id,-t.c/m,t.e);
+    // A shared mass can cancel exactly even when its uncertainty is unknown.
+    // Use a relative roundoff threshold, never an absolute cutoff that would
+    // erase a real, small isomer or charge-state sensitivity.
+    for(const [id,t]of Object.entries(g))if(Math.abs(t.c)<=8*Number.EPSILON*t.scale)delete g[id];
+    const unknown=Object.values(g).some(t=>!numeric(t.e));
     const rel = unknown ? null : Math.sqrt(Object.values(g).reduce((s, t) => s + (t.c * t.e) ** 2, 0) + cal.list.reduce((s, c, i) => s + (b[i] * c.snc / c.nc) ** 2, 0));
     let np, nm, nz, stable;
     if (cal.mode === "fixed-minus") { nm = cal.nm; np = nc - nm; nz = np > 0 ? Math.sqrt(2 * np * nm) : NaN; stable = np > nm && nm > 0; }

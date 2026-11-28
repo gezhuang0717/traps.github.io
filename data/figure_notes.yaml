@@ -345,7 +345,7 @@ en:
     - - q and a limits
       - Plot limits of the map. The zoom buttons, the mouse wheel and dragging change them.
     - - Ion mass, charge z
-      - Mass in u of the ion and its charge number z. “Fill ion mass” takes the mass from the catalogue (AME2020 + NUBASE2020) for the species typed in the field above.
+      - "Ion mass in u and charge number z. “Fill ion mass” uses the selected matched AME/NUBASE evaluation: 2026 by default, or the historical 2020 evaluation. The ion mass includes the signed electron-mass correction; ionization, electron-affinity and molecular binding energies are omitted."
     - - Rod DC U
       - 'Signed DC voltage of the rod pair (V): a = 8zeU/(m r₀² Ω²). U = 0 is RF-only operation, a = 0.'
     - - Rod RF peak V
@@ -361,7 +361,7 @@ en:
     summary: 'Each species is an ion: nuclide, nuclear state and charge, or a molecule. The “Nuclear state” menu lists the ground state and every isomer of a typed nuclide.'
     items:
     - - Nuclide
-      - 'Mass number and element symbol: 133Xe (also Xe133, Xe-133). The ion mass is the AME2020 atomic mass minus the electron masses.'
+      - "Mass number and element symbol: 133Xe (also Xe133 or Xe-133). The selected AME evaluation supplies the atomic mass. For signed charge q in units of e, m_ion = m_atom − q m_e; positive ions lose electrons and negative ions gain them. Ionization, electron-affinity and molecular binding energies are omitted."
     - - Isomer
       - Pick it in “Nuclear state”, or type 133mXe or 133Xem (both mean the first isomer of 133Xe), 133Xe*, 133Xe[m], 133Xe[2]; m2Xe style numbers and the letters g m n p q r x i j also work. It is shown as 133Xem and its excitation energy E* is added to the mass.
     - - Molecule
@@ -371,7 +371,7 @@ en:
     - - Population
       - 'Detected population: relative weight of the species in the sample; can also be typed as 133Xe:30.'
     - - Masses
-      - 'AME2020 ground-state atomic masses plus NUBASE2020 excitation energies; # marks extrapolated values. Open “AME2020 masses and energies” under a species to see every tabulated number.'
+      - "Matched AME ground-state masses and NUBASE excitation energies: 2026 is the default and 2020 is an explicit historical option. # marks extrapolated values. Open the mass and energy details under a species to inspect the selected evaluation."
 zh:
   mathieu:
     title: 如何阅读 Mathieu 稳定性图
@@ -718,7 +718,7 @@ zh:
     - - q 与 a 的范围
       - 图的坐标范围。缩放按钮、鼠标滚轮和拖动都会改变它们。
     - - 离子质量、电荷数 z
-      - 离子质量（u）和电荷数 z。“填入离子质量”会按上面输入的离子从目录（AME2020 + NUBASE2020）取质量。
+      - "离子质量（u）及电荷数 z。“填入离子质量”使用成套的 AME/NUBASE 评价：默认 2026，也可显式选择历史 2020 版。离子质量包含电子质量的带符号修正；忽略电离能、电子亲和能及分子结合能。"
     - - 杆直流电压 U
       - 杆对的带符号直流电压（V）：a = 8zeU/(m r₀² Ω²)。U = 0 为仅射频运行，a = 0。
     - - 杆射频峰值 V
@@ -734,7 +734,7 @@ zh:
     summary: 每个种类是一个离子：核素、核态和电荷，或一个分子。“核态”菜单列出所输入核素的基态和全部同核异能态。
     items:
     - - 核素
-      - 质量数加元素符号：133Xe（也可写 Xe133、Xe-133）。离子质量为 AME2020 原子质量减去电子质量。
+      - "质量数和元素符号：133Xe（也可写 Xe133、Xe-133）。原子质量来自选定的 AME 评价。q 为以 e 为单位的带符号电荷数，m_ion = m_atom − q m_e；正离子失去电子，负离子获得电子。忽略电离能、电子亲和能及分子结合能。"
     - - 同核异能态
       - 在“核态”中选择，或输入 133mXe 或 133Xem（二者都表示 133Xe 的第一个同核异能态）、133Xe*、133Xe[m]、133Xe[2]；也可用 m2Xe 形式的编号及字母 g m n p q r x i j。显示为 133Xem，激发能 E* 会加到质量上。
     - - 分子
@@ -744,7 +744,7 @@ zh:
     - - 布居
       - 探测到的布居：该种类在样品中的相对权重，也可写成 133Xe:30。
     - - 质量
-      - AME2020 基态原子质量加 NUBASE2020 激发能；# 表示外推值。展开某个种类下的“AME2020 质量与能量”可看到所有表中数值。
+      - "成套使用 AME 基态质量与 NUBASE 激发能：默认 2026，可显式选择历史 2020 版。# 表示外推值。在各离子种类下展开质量与能量详情，可查看所选评价的数据。"
 fi:
   mathieu:
     title: Mathieu-stabiilisuuskuvan lukeminen
@@ -1091,7 +1091,7 @@ fi:
     - - q:n ja a:n rajat
       - Kartan rajat. Zoomipainikkeet, hiiren rulla ja vetäminen muuttavat niitä.
     - - Ionin massa, varausluku z
-      - Ionin massa u-yksikössä ja varausluku z. “Täytä ionimassa” hakee massan luettelosta (AME2020 + NUBASE2020) yllä kirjoitetulle lajille.
+      - "Ionin massa (u) ja varausluku z. ”Täytä ionimassa” käyttää keskenään yhteensopivia AME/NUBASE-arviointeja: oletuksena 2026 tai erikseen valittuna vuoden 2020 arkistoa. Ionimassassa huomioidaan elektronimassan etumerkillinen korjaus; ionisaatioenergia, elektroniaffiniteetti ja molekyylin sidosenergia jätetään pois."
     - - Sauvan DC-jännite U
       - 'Sauvaparin etumerkillinen DC-jännite (V): a = 8zeU/(m r₀² Ω²). U = 0 on pelkkää RF-käyttöä, a = 0.'
     - - Sauvan RF-huippu V
@@ -1107,7 +1107,7 @@ fi:
     summary: 'Jokainen laji on ioni: nuklidi, ydintila ja varaus, tai molekyyli. “Ydintila”-valikko luettelee kirjoitetun nuklidin perustilan ja kaikki isomeerit.'
     items:
     - - Nuklidi
-      - 'Massaluku ja alkuaineen symboli: 133Xe (myös Xe133, Xe-133). Ionin massa on AME2020:n atomimassa miinus elektronien massat.'
+      - "Massaluku ja alkuaineen tunnus: 133Xe (myös Xe133 tai Xe-133). Atomimassa saadaan valitusta AME-arvioinnista. Kun q on etumerkillinen varausluku yksiköissä e, m_ion = m_atom − q m_e; positiivinen ioni menettää elektroneja ja negatiivinen saa niitä. Ionisaatioenergia, elektroniaffiniteetti ja molekyylin sidosenergia jätetään pois."
     - - Isomeeri
       - Valitse “Ydintila”-valikosta tai kirjoita 133mXe tai 133Xem (molemmat tarkoittavat 133Xe:n ensimmäistä isomeeriä), 133Xe*, 133Xe[m], 133Xe[2]; myös m2Xe-tyyppiset numerot ja kirjaimet g m n p q r x i j käyvät. Näytetään muodossa 133Xem; virityksen energia E* lisätään massaan.
     - - Molekyyli
@@ -1117,7 +1117,7 @@ fi:
     - - Populaatio
       - 'Havaittu populaatio: lajin suhteellinen paino näytteessä; voi kirjoittaa myös 133Xe:30.'
     - - Massat
-      - 'AME2020:n perustilan atomimassat ja NUBASE2020:n virityksen energiat; # merkitsee ekstrapoloitua arvoa. Avaa lajin alta “AME2020-massat ja energiat” nähdäksesi kaikki taulukoidut luvut.'
+      - "Yhteensopivat AME-perustilamassat ja NUBASE-viritysenergiat: oletus on 2026, ja vuoden 2020 arvioinnin voi valita erikseen historiallisena lähteenä. # merkitsee ekstrapoloituja arvoja. Avaa ionilajin massa- ja energiatiedot tarkastellaksesi valittua arviointia."
 de:
   mathieu:
     title: So liest man das Mathieu-Stabilitätsdiagramm
@@ -1464,7 +1464,7 @@ de:
     - - Grenzen von q und a
       - Plotgrenzen der Karte. Zoomtasten, Mausrad und Ziehen ändern sie.
     - - Ionenmasse, Ladungszahl z
-      - Masse des Ions in u und seine Ladungszahl z. „Ionenmasse eintragen“ holt die Masse aus dem Katalog (AME2020 + NUBASE2020) für die oben eingetragene Spezies.
+      - "Ionenmasse in u und Ladungszahl z. „Ionenmasse einsetzen“ verwendet die gewählte zusammengehörige AME/NUBASE-Evaluation: standardmäßig 2026 oder ausdrücklich die historische Evaluation 2020. Die Ionenmasse enthält die vorzeichenabhängige Elektronenmassenkorrektur; Ionisationsenergie, Elektronenaffinität und Molekülbindungsenergie werden vernachlässigt."
     - - Stab-Gleichspannung U
       - 'Vorzeichenbehaftete Gleichspannung des Stabpaars (V): a = 8zeU/(m r₀² Ω²). U = 0 ist reiner HF-Betrieb, a = 0.'
     - - Stab-HF-Spitze V
@@ -1480,7 +1480,7 @@ de:
     summary: 'Jede Spezies ist ein Ion: Nuklid, Kernzustand und Ladung, oder ein Molekül. Das Menü „Kernzustand“ listet Grundzustand und alle Isomere des eingegebenen Nuklids.'
     items:
     - - Nuklid
-      - 'Massenzahl und Elementsymbol: 133Xe (auch Xe133, Xe-133). Die Ionenmasse ist die AME2020-Atommasse minus die Elektronenmassen.'
+      - "Massenzahl und Elementsymbol: 133Xe (auch Xe133 oder Xe-133). Die Atommasse stammt aus der gewählten AME-Evaluation. Für die vorzeichenbehaftete Ladungszahl q in Einheiten von e gilt m_ion = m_atom − q m_e; positive Ionen verlieren Elektronen, negative nehmen sie auf. Ionisationsenergie, Elektronenaffinität und Molekülbindungsenergie werden vernachlässigt."
     - - Isomer
       - In „Kernzustand“ wählen oder 133mXe bzw. 133Xem (beides das erste Isomer von 133Xe), 133Xe*, 133Xe[m], 133Xe[2] eingeben; auch Nummern wie m2Xe und die Buchstaben g m n p q r x i j funktionieren. Angezeigt als 133Xem; die Anregungsenergie E* wird zur Masse addiert.
     - - Molekül
@@ -1490,7 +1490,7 @@ de:
     - - Population
       - 'Detektierte Population: relatives Gewicht der Spezies in der Probe; auch als 133Xe:30 eintippbar.'
     - - Massen
-      - 'AME2020-Grundzustandsmassen plus NUBASE2020-Anregungsenergien; # kennzeichnet extrapolierte Werte. Unter einer Spezies „AME2020-Massen und Energien“ öffnen, um alle tabellierten Zahlen zu sehen.'
+      - "Zusammengehörige AME-Grundzustandsmassen und NUBASE-Anregungsenergien: 2026 ist die Voreinstellung, 2020 eine ausdrücklich wählbare historische Evaluation. # kennzeichnet extrapolierte Werte. Die Massen- und Energiedetails unter einer Spezies zeigen die gewählte Evaluation."
 ja:
   mathieu:
     title: マシュー安定性図の見方
@@ -1837,7 +1837,7 @@ ja:
     - - q と a の範囲
       - マップの表示範囲。ズームボタン、マウスホイール、ドラッグで変わります。
     - - イオン質量、電荷数 z
-      - イオンの質量（u）と電荷数 z。「イオン質量を入力」は、上の欄のイオン種の質量をカタログ（AME2020 + NUBASE2020）から取得します。
+      - "イオン質量（u）と電荷数 z。「イオン質量を入力」は対応する AME/NUBASE 評価版を使います。既定は2026版で、過去の2020版も明示的に選択できます。イオン質量には電荷の符号を考慮した電子質量補正を含めますが、電離エネルギー、電子親和力、分子結合エネルギーは省略します。"
     - - ロッドの直流電圧 U
       - ロッド対の符号付き直流電圧（V）：a = 8zeU/(m r₀² Ω²)。U = 0 は高周波のみの運転で a = 0。
     - - ロッドの RF ピーク V
@@ -1853,7 +1853,7 @@ ja:
     summary: 各イオン種は、核種・核状態・電荷、または分子で指定します。「核状態」メニューには、入力した核種の基底状態とすべてのアイソマーが並びます。
     items:
     - - 核種
-      - 質量数と元素記号：133Xe（Xe133、Xe-133 も可）。イオン質量は AME2020 の原子質量から電子質量を引いたものです。
+      - "質量数と元素記号：133Xe（Xe133、Xe-133 も可）。原子質量は選択した AME 評価版によります。q を e 単位の符号付き電荷数とすると m_ion = m_atom − q m_e です。正イオンは電子を失い、負イオンは電子を得ます。電離エネルギー、電子親和力、分子結合エネルギーは省略します。"
     - - アイソマー
       - 「核状態」で選ぶか、133mXe または 133Xem（どちらも 133Xe の最初のアイソマー）、133Xe*、133Xe[m]、133Xe[2] と入力します。m2Xe のような番号や文字 g m n p q r x i j も使えます。133Xem と表示され、励起エネルギー E* が質量に加わります。
     - - 分子
@@ -1863,7 +1863,7 @@ ja:
     - - 存在量
       - 検出される存在量：試料中のそのイオン種の相対的な重み。133Xe:30 のように入力することもできます。
     - - 質量
-      - AME2020 の基底状態の原子質量に NUBASE2020 の励起エネルギーを加えたもの。# は外挿値。各イオン種の下の「AME2020 の質量とエネルギー」を開くと、表のすべての数値が見られます。
+      - "対応する AME 基底状態質量と NUBASE 励起エネルギーを使います。既定は2026版で、過去の2020版も明示的に選択できます。# は外挿値を表します。各粒子種の質量とエネルギーの詳細を開くと、選択した評価版の値を確認できます。"
 fr:
   mathieu:
     title: Lire le diagramme de stabilité de Mathieu
@@ -2210,7 +2210,7 @@ fr:
     - - Limites de q et de a
       - Limites du tracé. Les boutons de zoom, la molette et le glissement les modifient.
     - - Masse ionique, nombre de charges z
-      - Masse de l’ion en u et son nombre de charges z. « Renseigner la masse ionique » prend la masse dans le catalogue (AME2020 + NUBASE2020) pour l’espèce saisie ci-dessus.
+      - "Masse de l’ion en u et nombre de charges z. « Renseigner la masse ionique » utilise les évaluations AME/NUBASE correspondantes : 2026 par défaut, ou l’évaluation historique 2020 choisie explicitement. La masse ionique inclut la correction de masse électronique avec le signe de la charge ; les énergies d’ionisation, d’affinité électronique et de liaison moléculaire sont omises."
     - - Tension continue U des tiges
       - 'Tension continue signée de la paire de tiges (V) : a = 8zeU/(m r₀² Ω²). U = 0 correspond au fonctionnement RF seul, a = 0.'
     - - Crête RF V des tiges
@@ -2226,7 +2226,7 @@ fr:
     summary: 'Chaque espèce est un ion : nucléide, état nucléaire et charge, ou une molécule. Le menu « État nucléaire » liste l’état fondamental et tous les isomères du nucléide saisi.'
     items:
     - - Nucléide
-      - 'Nombre de masse et symbole : 133Xe (aussi Xe133, Xe-133). La masse de l’ion est la masse atomique AME2020 moins les masses des électrons.'
+      - "Nombre de masse et symbole : 133Xe (aussi Xe133 ou Xe-133). La masse atomique provient de l’évaluation AME sélectionnée. Pour le nombre de charges signé q en unités de e, m_ion = m_atom − q m_e ; un ion positif perd des électrons et un ion négatif en gagne. Les énergies d’ionisation, d’affinité électronique et de liaison moléculaire sont omises."
     - - Isomère
       - Choisissez-le dans « État nucléaire » ou saisissez 133mXe ou 133Xem (les deux désignent le premier isomère de 133Xe), 133Xe*, 133Xe[m], 133Xe[2] ; les numéros du type m2Xe et les lettres g m n p q r x i j fonctionnent aussi. Affiché 133Xem ; l’énergie d’excitation E* s’ajoute à la masse.
     - - Molécule
@@ -2236,4 +2236,4 @@ fr:
     - - Population
       - 'Population détectée : poids relatif de l’espèce dans l’échantillon ; peut aussi s’écrire 133Xe:30.'
     - - Masses
-      - 'Masses atomiques de l’état fondamental AME2020 plus énergies d’excitation NUBASE2020 ; # marque une valeur extrapolée. Ouvrez « Masses et énergies AME2020 » sous une espèce pour voir tous les nombres tabulés.'
+      - "Masses fondamentales AME et énergies d’excitation NUBASE de la même édition : 2026 par défaut, ou l’évaluation historique 2020 choisie explicitement. # marque les valeurs extrapolées. Ouvrez les détails des masses et énergies sous une espèce pour consulter l’évaluation sélectionnée."

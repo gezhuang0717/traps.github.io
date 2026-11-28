@@ -81,3 +81,17 @@ test('double trap needs at least one trap calibrant; TOF includes the isomer ene
   assert.equal(g.trap1,null);assert.ok(m.tofT1T2>g.tofT1T2);
   near(m.tofT1T2/g.tofT1T2,Math.sqrt(ion('133mXe').ionMassU/ion('133Xe').ionMassU),1e-12);
 });
+
+test('identical unknown mass cancels in self calibration; real charge-state sensitivity remains unknown',()=>{
+ const known=ion('133Cs'),unknown={...known,e:null,value:P.primitive('unknown-shared-cs-mass',known.M,null)};
+ for(const mode of ['fixed-minus','ideal']){
+  const cal=P.trapCalibration([{...CS,ion:unknown}],mode),self=P.calibratedPenning(unknown,cal);
+  near(self.nc,CS.nc,1e-6);near(self.snc,CS.snc,1e-9);
+  // Same neutral mass but a different electron correction: derivative is small,
+  // physically nonzero, so missing mass uncertainty cannot be declared zero.
+  const q2={...unknown,q:2,charge:2,ionMassU:unknown.M-2*P.C.electronU};
+  assert.equal(P.calibratedPenning(q2,cal).snc,null);
+  const independent={...unknown,value:P.primitive('different-unknown-mass',known.M,null)};
+  assert.equal(P.calibratedPenning(independent,cal).snc,null);
+ }
+});

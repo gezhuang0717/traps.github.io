@@ -5,7 +5,7 @@ Read-only audit against freshly rendered Hugo pages. Records mobile overflow
 rather than hiding it. The scientific features have separate deep tests.
 """
 from __future__ import annotations
-import json,os,pathlib
+import datetime,hashlib,json,os,pathlib,subprocess
 from playwright.sync_api import sync_playwright
 
 BASE=os.environ.get("NUCLIDE_E2E_BASE","http://127.0.0.1:8770/").rstrip("/")+"/"
@@ -13,8 +13,14 @@ ART=pathlib.Path(os.environ.get("NUCLIDE_E2E_ARTIFACTS","chart-2026-browser-evid
 ART.mkdir(parents=True,exist_ok=True)
 SECTIONS=("research","publications","talks","facilities","daily","lab","games",
           "databases","projects","group","posts","cv")
-REPORT={"schema":"public-sections-chromium-v1","base":BASE,"sections":[],
+SOURCE_COMMIT=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+REPORT={"schema":"public-sections-chromium-v2","base":BASE,"sections":[],
+        "source_commit":SOURCE_COMMIT,
+        "captured_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "screenshots":[],
         "notes":"Real HTTP/DOM and viewport measurements; not a simulation or scientific validation"}
+SCREENSHOTS=ART/'sections'
+SCREENSHOTS.mkdir(exist_ok=True)
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(headless=True,args=["--no-sandbox"])
@@ -27,6 +33,8 @@ with sync_playwright() as playwright:
             assert response and response.status==200,(route,label,response.status if response else None)
             assert page.locator("main").count()>=1,(route,label,"main landmark missing")
             assert page.title().strip(),(route,label,"HTML title missing")
+            page.locator('main').wait_for(state='visible')
+            page.evaluate('()=>document.fonts.ready')
             dims=page.evaluate("""()=>({
                 clientWidth:document.documentElement.clientWidth,
                 scrollWidth:document.documentElement.scrollWidth,
@@ -35,6 +43,13 @@ with sync_playwright() as playwright:
             })""")
             rec[label]={"status":response.status,"title":page.title(),"dimensions":dims,
                         "overflow_px":max(0,dims["scrollWidth"]-dims["clientWidth"])}
+            capture=SCREENSHOTS/(route+'-'+label+'.png')
+            page.screenshot(path=str(capture),full_page=False,animations='disabled')
+            raw=capture.read_bytes()
+            REPORT['screenshots'].append({'path':'sections/'+capture.name,
+                'route':route,'viewport':page.viewport_size,'url':page.url,
+                'source_commit':SOURCE_COMMIT,'bytes':len(raw),
+                'sha256':hashlib.sha256(raw).hexdigest()})
         REPORT["sections"].append(rec)
     # Publication filtering must change the rendered result set and reset it.
     desktop.goto(BASE+"publications/",wait_until="domcontentloaded",timeout=35000)
