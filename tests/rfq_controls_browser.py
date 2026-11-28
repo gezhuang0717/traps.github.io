@@ -287,7 +287,7 @@ def main():
 
             # A genuinely asynchronous evaluated lookup must propagate its final
             # mass/source to the still-visible trajectory, not only its label.
-            details = panel.locator('[data-rfq-shared-controls] details')
+            details = panel.locator('[data-rfq-ion-lookup]')
             if not details.evaluate("element=>element.open"):
                 details.locator("summary").click()
             fill(panel, "ms-species", "58Ti+")

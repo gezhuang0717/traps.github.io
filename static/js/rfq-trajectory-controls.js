@@ -18,7 +18,7 @@ function sync(){
     editor.querySelectorAll('[data-rfq-local-direct]').forEach(e=>{e.hidden=!direct;});
     editor.querySelector('[data-rfq-local-mode-note]').textContent=direct?
       (zh?'直接 a、q 模式：电压不参与计算。选择“电压 → a、q”可扫描电压、质量、频率和孔径。':'Direct a, q mode: voltages do not drive the calculation. Choose “Voltages → a, q” to explore voltage, mass, frequency and aperture changes.'):
-      (zh?'电压模式：下方 a、q 由当前电压和离子参数计算。':'Voltage mode: a and q below follow the current voltages and ion parameters.');
+      (zh?'电压模式：a、q 由当前电压和离子参数计算。':'Voltage mode: a and q are calculated from the current voltages and ion parameters.');
     const output=editor.querySelector('[data-rfq-local-point]');
     try{
       const peak=direct?null:H.toRodPeak(number('ms-V'),field('ms-voltage-convention').value);

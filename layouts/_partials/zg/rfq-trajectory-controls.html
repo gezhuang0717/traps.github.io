@@ -16,7 +16,7 @@
   <p class="rfq-active-point" data-rfq-local-point role="status" aria-live="polite"></p>
   <p class="zg-muted zg-small" data-rfq-local-mode-note></p>
   <p class="zg-muted zg-small">{{ if $zh }}U₀ 是四极横向直流项，不是轴向或平台电压。a = 8zeU₀/(mr₀²Ω²)，q = 4zeV杆峰值/(mr₀²Ω²)，Ω = 2πf。修改后自动更新轨迹；两页使用相同参数。{{ else }}U₀ is the transverse quadrupole DC term, not an axial or platform voltage. a = 8zeU₀/(mr₀²Ω²), q = 4zeVrod,peak/(mr₀²Ω²), Ω = 2πf. Edits update the trajectories automatically; both tabs share these parameters.{{ end }}</p>
-  <details><summary>{{ if $zh }}从质量评价填入离子{{ else }}Fill ion from evaluated masses{{ end }}</summary>
+  <details data-rfq-ion-lookup><summary>{{ if $zh }}从质量评价填入离子{{ else }}Fill ion from evaluated masses{{ end }}</summary>
     <div class="zg-form">
       <label>{{ if $zh }}离子{{ else }}Ion{{ end }} <input data-rfq-shared-field="ms-species" type="text" placeholder="133Cs+" maxlength="100"></label>
       <label>{{ if $zh }}质量与核态评价{{ else }}Mass and state evaluation{{ end }} <select data-rfq-shared-field="ms-evaluation"><option value="2026">AME2026 / NUBASE2026</option><option value="2020">AME2020 / NUBASE2020</option></select></label>
