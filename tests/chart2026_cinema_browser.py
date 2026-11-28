@@ -60,8 +60,10 @@ with sync_playwright() as p:
     # A local measured-mass comparison must use the selected evaluation,
     # independently of the historical comparison in the Colour-by menu.
     mass_label=chart.locator('[data-nc-mass-evaluation]')
+    page.wait_for_function(
+        "() => document.querySelector('[data-nc-mass-evaluation]')?.dataset.evaluation==='AME2026'",
+        timeout=18000)
     assert mass_label.text_content()=='AME2026'
-    assert mass_label.get_attribute('data-evaluation')=='AME2026'
     snapshot(page,"chart2026-loaded-desktop.png")
     # Nuclear detail cards must never carry historical 2020 source labels while
     # the active evaluation is the authoritative AME/NUBASE 2026 edition.
@@ -219,14 +221,19 @@ with sync_playwright() as p:
     assert historical.get_attribute("data-active-evaluation")=="2020"
     assert "2020" in historical.locator("h2").inner_text()
     assert "2020" in historical.locator(".nc-evaluation-provenance").inner_text()
+    page.wait_for_function(
+        "() => document.querySelector('[data-nc-mass-evaluation]')?.dataset.evaluation==='AME2020'",
+        timeout=18000)
     assert historical.locator('[data-nc-mass-evaluation]').text_content()=='AME2020'
-    assert historical.locator('[data-nc-mass-evaluation]').get_attribute('data-evaluation')=='AME2020'
     snapshot(page,"chart2020-history-desktop.png")
     # Return to default and assert historical URL state does not leak.
     historical.locator("[name=nc-edition]").select_option("2026")
     page.wait_for_url(lambda u:"evaluation=2020" not in u,timeout=25000)
     chart=await_chart(page,3700)
     assert chart.get_attribute("data-active-evaluation")=="2026"
+    page.wait_for_function(
+        "() => document.querySelector('[data-nc-mass-evaluation]')?.dataset.evaluation==='AME2026'",
+        timeout=18000)
     assert chart.locator('[data-nc-mass-evaluation]').text_content()=='AME2026'
     # The RFQ uses the same 2026-default evaluated mass *and nuclear state*
     # source as this chart. Historical 2020 selection must refresh the actual
