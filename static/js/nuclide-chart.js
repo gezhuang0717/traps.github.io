@@ -1690,6 +1690,15 @@
   });
   Promise.all([fetch(root.dataset.src).then(r=>{if(!r.ok)throw new Error("Nuclear data unavailable");return r.json();}),P.load(root.dataset.catalogue,root.dataset.ame)]).then(([d,c]) => {
     catalog=c;
+    // The chart's selected evaluated mass table is authoritative for ALL
+    // comparison captions. Set this synchronously at data-readiness time,
+    // independent of whether the advanced importer has initialized.
+    const editionHeader=root.querySelector('[data-nc-mass-evaluation]');
+    if(editionHeader){
+      const label=catalog.metadata?.mass_edition||EDITION.ame;
+      editionHeader.textContent=label;
+      editionHeader.dataset.evaluation=label;
+    }
     rows = d.rows; EL = d.elements; rows.forEach(r => M.set(key(r[0], r[1]), r));
     MEn = get(0, 1) || MEn; MEH = get(1, 0) || MEH; MEa = get(2, 2) || MEa;
     root.querySelector(".nc-count").textContent = `${rows.length} ${T.nuclides} · ${rows.reduce((a,r)=>a+r[11].length,0)} ${T.state_count}`;
