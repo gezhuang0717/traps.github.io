@@ -4,6 +4,11 @@
   function attach(root,T,catalog,base,onchange){
     const MM=host.ZGMeasuredMasses,P=host.ZGPhysics,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const panel=root.querySelector('.nc-measured'),body=panel.querySelector('tbody'),status=panel.querySelector('.nc-mass-status'),error=panel.querySelector('.nc-mass-error');
+    const editionLabel=panel.querySelector('[data-nc-mass-evaluation]');
+    if(editionLabel){
+      editionLabel.textContent=catalog.metadata?.mass_edition||'AME (unverified)';
+      editionLabel.dataset.evaluation=catalog.metadata?.mass_edition||'unknown';
+    }
     const paste=panel.querySelector('[name=nc-mass-paste]'),policy=panel.querySelector('[name=nc-mass-policy]');
     const storageKey=host.ZGIndependentPanels?.storageKey(location.search)||'traps.measured-masses.v1';let raw=[],table=MM.build(raw,catalog),page=0,hash='',revision=0,timer,previousActive=0;
     const exampleKind=panel.querySelector('[name=nc-mass-example]'),exampleText=panel.querySelector('[name=nc-mass-example-text]');
