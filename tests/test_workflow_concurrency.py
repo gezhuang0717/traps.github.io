@@ -26,13 +26,23 @@ def test_daily_and_code_publication_remain_in_one_serial_lane():
     )
 
 
-def test_traps_cannot_republish_pages_after_unpublishing():
+def test_traps_reenabled_only_from_validated_main():
+    """The owner's restored Pages publication must not bypass the existing gates."""
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     publishers = [job for job in workflow["jobs"].values()
                   if any(str(step.get("uses", "")).startswith("actions/deploy-pages@")
                          for step in job.get("steps", []))]
-    assert publishers, "Review any replacement Pages publication mechanism"
-    for job in publishers:
-        assert "github.repository != 'gezhuang0717/traps.github.io'" in job["if"], (
-            "Keep the explicit repository-level publication block for traps"
-        )
+    assert len(publishers) == 1, "Expected exactly one approved Pages publisher"
+    deploy = publishers[0]
+    condition = deploy["if"]
+    assert "github.repository == 'gezhuang0717/traps.github.io'" in condition
+    assert "github.repository != 'gezhuang0717/traps.github.io'" not in condition
+    assert "github.ref == 'refs/heads/main'" in condition
+    assert "needs.validate.result == 'success'" in condition
+    assert "github.event_name != 'pull_request'" in condition
+    assert deploy["needs"] == "validate"
+    assert deploy["environment"]["name"] == "github-pages"
+    assert deploy["permissions"]["pages"] == "write"
+    assert deploy["permissions"]["id-token"] == "write"
+    assert any(str(step.get("uses", "")).startswith("actions/upload-pages-artifact@")
+               for step in deploy["steps"]), "Validated public build must be packaged for Pages"
