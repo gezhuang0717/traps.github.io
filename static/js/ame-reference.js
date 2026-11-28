@@ -46,6 +46,28 @@
     return { lookup, info, count: json.rows.length, meta: json.meta };
   }
 
+  /* Adapter for the already imported, evaluated 2026 mass/reaction tables.
+     Atomic mass is explicitly derived from A + ME/u; all reaction uncertainties
+     remain their published values, with independent value/error # flags. */
+  function fromEvaluated(json) {
+    if(!json?.records||json.unit!=='keV'||!/^AME2026/.test(json.metadata?.name||''))throw Error('Expected evaluated AME2026 data');
+    const byIsotope=new Map(Object.values(json.records).map(r=>[r.element.toLowerCase()+r.A,r]));
+    const quantity=entry=>!entry||!Number.isFinite(entry.value)?null:{
+      v:entry.value,s:entry.uncertainty,est:!!entry.value_extrapolated,sigmaEst:!!entry.uncertainty_extrapolated,
+      rawValue:entry.raw?.replace('#','.'),rawUncertainty:entry.raw_uncertainty?.replace('#','.')
+    };
+    function info(symbol,A){
+      const r=byIsotope.get(String(symbol).toLowerCase()+Number(A));if(!r)return null;
+      const q=name=>quantity(r.values[name]),me=q('me'),donor=json.records[`${r.Z-1},${r.N+1}`]?.values.qbm;
+      const qec=quantity(donor);if(qec){qec.v=qec.v===0?0:-qec.v;if(qec.rawValue)qec.rawValue=qec.v===0?qec.rawValue.replace(/^-/,''):qec.rawValue.startsWith('-')?qec.rawValue.slice(1):'-'+qec.rawValue;}
+      return {label:r.A+r.element,symbol:r.element,Z:r.Z,N:r.N,A:r.A,
+        massExcessKeV:me,atomicMassU:me&&{v:r.A+me.v/U_KEV,s:me.s==null?null:me.s/U_KEV,est:me.est,sigmaEst:me.sigmaEst,derived_from:'A + AME2026 mass excess / u'},
+        bindingPerNucleonKeV:q('BEA'),bindingKeV:q('BE'),sn:q('sn'),s2n:q('s2n'),sp:q('sp'),s2p:q('s2p'),
+        qbm:q('qbm'),qa:q('qa'),q2bm:q('q2bm'),qec};
+    }
+    return {lookup:(symbol,A)=>{const i=info(symbol,A);return i?{Z:i.Z,N:i.N,A:i.A,symbol:i.symbol}:null;},info,count:byIsotope.size,meta:json.metadata};
+  }
+
   /* number of electrons removed: the ion mass is the atomic mass minus q electron masses (electron binding energies are neglected) */
   const ionMassU = (infoObj, q) => infoObj && infoObj.atomicMassU ? { ...infoObj.atomicMassU, v: infoObj.atomicMassU.v - q * ELECTRON_U } : null;
 
@@ -137,6 +159,8 @@
      the value keeps n significant digits and the uncertainty two. */
   const valueText = (x, n) => {
     if (!x || x.v == null) return '—';
+    if(x.rawValue!=null)return x.rawValue+(x.est?'#':'')+(x.s!=null?' ± '+(x.rawUncertainty??sig(x.s,2))+(x.sigmaEst?'#':''):'');
+    if(Object.prototype.hasOwnProperty.call(x,'sigmaEst'))return sig(x.v,n)+(x.est?'#':'')+(x.s!=null?' ± '+sig(x.s,2)+(x.sigmaEst?'#':''):'');
     const fixed = v => (Object.is(Number(v), -0) ? '-' : '') + Number(v).toFixed(x.d), text = x.d != null ? fixed(x.v) + (x.s != null ? ' ± ' + fixed(x.s) : '') : sig(x.v, n) + (x.s != null ? ' ± ' + sig(x.s, 2) : '');
     return text + (x.est ? ' #' : '');
   };
@@ -158,11 +182,11 @@
     const status = h('small', o.t(on ? 'ame_hint' : 'ame_hint_off'), { class: 'sp-note', role: 'status', 'aria-live': 'polite', style: 'flex:1 1 14rem;align-self:end' });
     lab.append(iso); cl.append(check, d.createTextNode(' ' + o.t('ame_use'))); row.append(lab, cl, status); after.after(row);
     const b = bind({ load: o.load, isotope: iso, check, fields: o.fields, charge: o.charge || null, status, onFill: o.onFill,
-      text: { loading: o.t('ame_loading'), missing: o.t('ame_missing'), user: o.t('ame_user'), source: 'AME2020', estimated: o.t('ame_est') } });
+      text: { loading: o.t('ame_loading'), missing: o.t('ame_missing'), user: o.t('ame_user'), source: o.source || 'AME2020', estimated: o.t('ame_est') } });
     return { row, iso, check, status, refill: b.refill };
   }
 
-  const api = Object.freeze({ U_KEV, ELECTRON_U, LABELS, translator, parseIsotope, fromJson, ionMassU, bind, rows, valueText, mountRow });
+  const api = Object.freeze({ U_KEV, ELECTRON_U, LABELS, translator, parseIsotope, fromJson, fromEvaluated, ionMassU, bind, rows, valueText, mountRow });
   if (typeof window !== 'undefined') window.TrapsAmeReference = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

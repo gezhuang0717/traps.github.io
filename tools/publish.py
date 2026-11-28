@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Publication gate: private source repository  →  public deployment repository.
+"""Publication gate for public website sources and the final deployment artifact.
 
-    PRIVATE SOURCE REPOSITORY (this repo)
+    WEBSITE SOURCE REPOSITORY (this repo; private manuals are stored elsewhere)
         ├── site.py check                 data files valid
         ├── privacy/public-content check  nothing private in content/, data/ or the built site
         ├── facility geo validation       identities, coordinate evidence, ranges
@@ -17,6 +17,7 @@
 
 Usage
     python3 tools/publish.py check                 # all checks, builds public/, writes gate report
+    python3 tools/publish.py inspect               # inspect final public/ after all build steps, without rebuilding
     python3 tools/publish.py push --approve        # checks again, then pushes public/ as ONE commit  (two-repository mode only)
     python3 tools/publish.py push --approve --dry-run  (two-repository mode only)
 Options for push:  --repo URL (default https://github.com/gezhuang0717/gezhuang0717.github.io)
@@ -56,13 +57,22 @@ ALLOWED_EMAILS = {"zhuang.z.ge@jyu.fi", "z.ge@gsi.de", "zhuang@ribf.riken.jp",  
                   "gezhuang0717@gmail.com", "gezhuang2020@gmail.com"}  # owner: feedback & corrections
 PRIVATE_PATTERNS = {  # regex → reason
     r"(?i)co-authored-by|claude-session|generated with \[?claude": "tool attribution",
-    r"/Volumes/|/Users/[A-Za-z]|/home/claude|/mnt/user-data|PSSD": "local file path",
+    r"/Volumes/|/Users/[A-Za-z]|/home/(?:claude|agent)/|/workspace/|/mnt/user-data|PSSD": "local file path",
     r"(?i)beam[- ]time proposal|as spokesperson|PAC (meeting|proposal)": "proposal / PAC material",
     r"(?i)\b(salary|personal identity code|henkilötunnus|passport no)": "personal data",
     r"(?<![\w.])\+\d{1,3}[ -]?\(?\d{1,4}\)?[ -]?\d{2,4}[ -]?\d{3,4}(?![\w.])|[Tt][Ee][Ll]:\+?\d": "phone number",
     r"(?i)(€|eur)\s?\d{1,3}([ ,.]\d{3})+|\d{1,3}([ ,.]\d{3})+\s?(€|eur\b)": "money amount",
-    r"(?i)github\.com/gezhuang0717": "personal GitHub link (keep private)",
     r"(?i)\bCONFIDENTIAL\b|\bDO NOT PUBLISH\b|\bINTERNAL ONLY\b": "confidential marker",
+}
+# Owner repository links and personal file/conversation shares are not public
+# website references. Keep institutional tables, papers and third-party code
+# links publishable. Scan these after ordinary HTML/JSON URL escaping is undone.
+PRIVATE_LINK_PATTERNS = {
+    r"(?i)(?:github\.com|raw\.githubusercontent\.com)/gezhuang0717(?![A-Za-z0-9_.-])": "personal GitHub link (keep private)",
+    r"(?i)api\.github\.com/repos/gezhuang0717(?![A-Za-z0-9_.-])": "personal GitHub API link (keep private)",
+    r"(?i)drive\.google\.com/(?:file/d/|drive/(?:u/\d+/)?folders/|open\?|uc\?)": "personal file-sharing link",
+    r"(?i)docs\.google\.com/(?:document|spreadsheets|presentation|drawings|forms)/(?:u/\d+/)?d/": "personal document-sharing link",
+    r"(?i)chatgpt\.com/(?:share/|c/|g/[^/]+/c/|library\?)": "conversation or private file link",
 }
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 WEB_SUFFIXES = {".html", ".xml", ".css", ".js", ".json", ".geojson", ".txt", ".csv", ".tsv", ".svg", ".png", ".jpg", ".jpeg",
@@ -125,6 +135,11 @@ def scan_text(path: Path, text: str, rel: str, hits: list):
         for m in re.finditer(pat, text):
             hits.append(f"{rel}: {why}: “{m.group(0)[:60]}”")
             break
+    link_text = html.unescape(text).replace(r"\/", "/")
+    for pat, why in PRIVATE_LINK_PATTERNS.items():
+        if re.search(pat, link_text):
+            # Report the location and class without echoing document IDs or URLs.
+            hits.append(f"{rel}: {why}")
     for m in EMAIL_RE.finditer(text):
         e = m.group(0).lower()
         if e not in ALLOWED_EMAILS and not e.endswith((".png", ".jpg", ".svg", ".webp")) and "example" not in e \
@@ -136,7 +151,7 @@ def scan_text(path: Path, text: str, rel: str, hits: list):
 def check_privacy_sources(g):
     hits = []
     check_manual_directory(ROOT / "static/manuals", "static/manuals", hits, source=True)
-    for base in ("content", "data", "static", "layouts", "site.yaml"):
+    for base in ("content", "data", "static", "layouts", "assets", "i18n", "sites", "react/src", "site.yaml"):
         p = ROOT / base
         files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file()]
         for f in files:
@@ -147,7 +162,7 @@ def check_privacy_sources(g):
             rel = str(f.relative_to(ROOT))
             if rel.startswith("static/") and f.suffix.lower() in {".md", ".docx", ".tex"}:
                 hits.append(f"{rel}: private book/source format must not be published")
-            if f.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".html", ".js", ".css", ".toml", ".txt", ".csv", ".tsv", ".gotmpl"}:
+            if f.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".scss", ".svg", ".toml", ".txt", ".csv", ".tsv", ".gotmpl"}:
                 continue
             if f.stat().st_size > 8_000_000:
                 continue
@@ -334,6 +349,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--base-url", default=SITE_URL)
     c = sub.add_parser("links"); c.add_argument("--base-url", default=SITE_URL)
+    sub.add_parser("inspect", help="inspect the final built public/ artifact without rebuilding")
     sub.add_parser("manuals", help="reject any private manual assets in public source without building")
     s = sub.add_parser("push")
     s.add_argument("--approve", action="store_true"); s.add_argument("--dry-run", action="store_true")
@@ -349,6 +365,13 @@ def main():
         sys.exit(0 if g.ok else 1)
     if a.cmd == "links":
         g = Gate(); check_links(g, a.base_url)
+        sys.exit(0 if g.ok else 1)
+    if a.cmd == "inspect":
+        g = Gate()
+        if not PUBLIC.is_dir() or not any(PUBLIC.iterdir()):
+            g.record("inspect generated public/", False, "built site is missing or empty")
+        else:
+            inspect_public(g)
         sys.exit(0 if g.ok else 1)
     push(a)
 

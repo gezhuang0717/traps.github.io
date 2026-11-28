@@ -45,7 +45,7 @@ test('settings round trip all rows, mass convention and unknown/zero uncertainti
 });
 function harness(options={}){
  class E{constructor(tag){this.tagName=tag.toUpperCase();this.type='';this.value='';this.textContent='';this.children=[];this.dataset={};this.listeners={};this.checked=false;}setAttribute(k,v){this[k==='class'?'className':k]=String(v);}append(...nodes){for(const n of nodes){n.parent=this;this.children.push(n);}}prepend(n){n.parent=this;this.children.unshift(n);}insertBefore(n,b){n.parent=this;this.children.splice(this.children.indexOf(b),0,n);}replaceChildren(...nodes){this.children=[];this.append(...nodes);}remove(){this.parent.children.splice(this.parent.children.indexOf(this),1);}addEventListener(k,fn){(this.listeners[k]||=[]).push(fn);}dispatch(k){for(const fn of this.listeners[k]||[])fn.call(this);return this['on'+k]?.call(this);}}
- const doc={documentElement:{lang:'en'},createElement:t=>new E(t)},root=new E('section'),fields=new Map();root.ownerDocument=doc;root.dataset={lang:'en',statesUrl:'states',ameUrl:'ame',elementsUrl:'elements'};
+ const doc={documentElement:{lang:'en'},createElement:t=>new E(t)},root=new E('section'),fields=new Map();root.ownerDocument=doc;root.dataset={lang:'en',statesUrl:'states',ameUrl:'ame',elementsUrl:'elements',...(options.dataset||{})};
  for(const [s,tag]of [['[data-cyclotron-controls]','div'],['[data-cyclotron-rows]','div'],['#zg-c-out','p'],['#zg-c-b','input'],['#zg-c-preset','select']]){const e=new E(tag);fields.set(s,e);root.append(e);}fields.get('#zg-c-b').value='7';root.querySelector=s=>fields.get(s);const controller=UI.mount(root,{load:async()=>({catalogue:cat,periodic}),...options});return {controller,root};
 }
 test('actual UI starts with one row, enforces 1–10, manual edits invalidate results and source evidence',async()=>{
@@ -79,4 +79,38 @@ test('actual UI explains the source in plain language: steps, read-only result, 
  const {controller:h}=harness();h.controls.policy.value='saved-only';h.controls.sigmaB.value='0';await h.run();
  const text=h.rows[0].provenance.textContent;assert.match(text,/AME2020/);assert.match(text,/νc = \|q\| e B/);assert.doesNotMatch(text,/[{}"]|sha256|schema|provenance|components/);
  assert.ok(h.rows[0].output.className.includes('zg-readout'));
+});
+
+const cat2026=P.catalogue(read('nuclear-states2026.json'),read('ame2026.json'));
+test('current 2026 calculator defaults to matched saved data and rejects an archival online/state mix',async()=>{
+ let requests=0;const engine=C.create(cat2026,{periodic,research:{load:async()=>{requests++;throw Error('must not request historical live data');}}});
+ const [g,m]=await engine.batch([row('133Xe'),row('133Xem')],{B:7,sigmaB:0});
+ assert.equal(g.status,'fulfilled');assert.equal(m.status,'fulfilled');assert.equal(requests,0);
+ assert.match(m.value.source,/AME2026.*NUBASE2026/);
+ near((m.value.mass_u-g.value.mass_u)*P.C.uKeV,cat2026.resolve('133Xem').atoms[0].state.excitation.value,1e-9);
+ await assert.rejects(engine.resolve(row('133Xem'),'online-first'),/EDITION/);
+ await assert.rejects(engine.resolve(row('133Xem'),'online-only'),/EDITION/);
+});
+test('2026 UI switches real mass/state catalogues, records the year, and restores legacy 2020 settings',async()=>{
+ const urls=[];const {controller:h}=harness({dataset:{evaluation:'2026',statesUrl2020:'old-states',ameUrl2020:'old-ame'},load:async input=>{urls.push(input);return{catalogue:input[0]==='old-states'?cat:cat2026,periodic};}});
+ h.rows[0].species.value='133Xem';h.controls.sigmaB.value='0';await h.run();
+ assert.equal(h.controls.evaluation.value,'2026');assert.equal(h.controls.policy.value,'saved-only');
+ assert.equal(h.capture().evaluation,'2026');assert.match(h.rows[0].result.source,/AME2026.*NUBASE2026/);
+ assert.match(h.rows[0].provenance.textContent,/133Xe\[m\]/);assert.match(h.rows[0].provenance.textContent,/aebceb/);
+ assert.ok(h.controls.policy.children.filter(o=>o.value!=='saved-only').every(o=>o.disabled));
+ h.controls.evaluation.value='2020';h.controls.evaluation.dispatch('change');await h.run();
+ assert.deepEqual(urls.at(-1),['old-states','old-ame','elements']);assert.match(h.rows[0].result.source,/AME2020.*NUBASE2020/);
+ assert.equal(h.capture().evaluation,'2020');assert.match(h.rows[0].provenance.textContent,/abddaf/);
+ const legacy={...h.capture()};delete legacy.evaluation;
+ assert.equal(C.parseSettings(JSON.stringify(legacy)).evaluation,'2020');
+ const current={...legacy,evaluation:'2026',policy:'saved-only'};assert.equal(C.parseSettings(C.serialize(current)).evaluation,'2026');
+ assert.throws(()=>C.settings({...current,policy:'online-first'}),/SETTINGS/);
+});
+test('data loader accepts both matched evaluations and rejects mismatched mass and state years',async()=>{
+ for(const year of ['2026','2020']){
+  const state=read(year==='2026'?'nuclear-states2026.json':'nuclear-states.json'),mass=read('ame'+year+'.json');
+  const loaded=await C.load(['test-states-'+year,'test-ame-'+year,'test-elements-'+year],{fetch:async url=>({ok:true,json:async()=>url.includes('states')?state:url.includes('elements')?periodic:mass})});
+  assert.equal(loaded.catalogue.metadata.mass_edition,'AME'+year);
+ }
+ await assert.rejects(C.load(['mixed-states','mixed-ame','mixed-elements'],{fetch:async url=>({ok:true,json:async()=>url.includes('states')?read('nuclear-states2026.json'):url.includes('elements')?periodic:ame})}),/EDITION/);
 });

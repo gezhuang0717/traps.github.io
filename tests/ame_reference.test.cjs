@@ -120,3 +120,24 @@ test('rows lists mass, binding energy, separation energies and Q values with pub
   assert.match(R.rows(ref.info('He', 3), t).find(x => x[0] === 'Q(β⁻) / keV')[1], / #$/);          // extrapolated value is marked
   assert.equal(R.rows(ref.info('He', 3), t).find(x => x[0] === 'S(n) / keV')[1], '—');             // not published
 });
+
+test('AME2026 reference adapter preserves published reaction errors, independent flags and the evaluation',()=>{
+ const raw=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../static/data/ame2026-reactions.json'),'utf8'));
+ const current=R.fromEvaluated(raw),cs=current.info('Cs',133),source=raw.records['55,78'].values;
+ assert.equal(current.count,3723);assert.match(current.meta.name,/AME2026/);
+ assert.equal(cs.massExcessKeV.v,source.me.value);assert.equal(cs.massExcessKeV.s,source.me.uncertainty);
+ assert.equal(cs.atomicMassU.v,133+source.me.value/R.U_KEV);
+ assert.equal(cs.atomicMassU.s,source.me.uncertainty/R.U_KEV);
+ assert.equal(cs.sn.s,source.sn.uncertainty);
+ const donor=raw.records['54,79'].values.qbm;assert.equal(cs.qec.v,-donor.value);assert.equal(cs.qec.s,donor.uncertainty);
+ for(const record of Object.values(raw.records)){
+   const info=current.info(record.element,record.A);
+   for(const [field,quantity]of [['massExcessKeV','me'],['sn','sn'],['qbm','qbm']]){
+     const x=info[field],q=record.values[quantity];if(!q||q.value==null){assert.equal(x,null);continue;}
+     assert.equal(x.v,q.value);assert.equal(x.s,q.uncertainty);assert.equal(x.est,q.value_extrapolated);assert.equal(x.sigmaEst,q.uncertainty_extrapolated);
+   }
+ }
+ assert.equal(R.valueText({v:3,s:4,rawValue:'3',rawUncertainty:'4',est:false,sigmaEst:true},8),'3 ± 4#');
+ assert.equal(R.valueText({v:3,s:4,est:false,sigmaEst:true},8),'3 ± 4#');
+ assert.throws(()=>R.fromEvaluated({}),/AME2026/);
+});

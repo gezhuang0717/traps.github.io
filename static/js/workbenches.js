@@ -43,7 +43,7 @@
       <div data-notes="${NOTE_ID[id] || ""}"></div></figure>`;
     let cat, ions = [], descs = [], names = [], labels = [], model = null, acquisition = null, fit = null, parameters = null, displayRows = [], origin = 0, view = "top", paused = matchMedia("(prefers-reduced-motion: reduce)").matches, play = 1, orbit = [], frame = null;
     const ui = { style: { ...BASE_STYLE }, legend: "bottom", explain: true };
-    let edition = new URLSearchParams(window.location.search).get('evaluation')==='2020'?'2020':'2026',editionGeneration=0;
+    let edition = new URLSearchParams(window.location.search).get('evaluation')==='2020'?'2020':'2026',editionGeneration=0,editionLoading=false;
     const sourceFor = y => P.evaluationSources(root,y);
     const loadEdition = async y => {
       const u=sourceFor(y), fresh=await P.load(u.catalogue,u.ame);
@@ -136,7 +136,7 @@
     const ionText = ion => ion.display;
     const tagText = d => d.kind === "isomer" ? `${T.isomer_tag}${d.excitation_keV != null ? ` E* ${fmt(d.excitation_keV, 6)} keV` : ""}` : d.kind === "ground" ? T.ground_tag : T.molecule_tag;
     const legendName = (ion, d) => `${ionText(ion)} · ${tagText(d)}`;
-    const meta = j => ({ ...descs[j] });
+    const meta = j => ({ ...descs[j], mass_source:ions[j]?.source });
     async function fillAme(i) {
       const holder = controls.querySelector(`[data-ion-ame="${i}"]`), body = holder?.querySelector(".wb-ame-body"), ion = ions[i];
       if (!body || !holder.open) return;
@@ -246,7 +246,13 @@
       displayRows = xs.map((x, i) => [x, ...curves.filter(c => !c.bars).map(c => c.points[i][1])]);
     }
     /* CAL1: calibrant-based field (and ν−/νz) when the calibration box is checked */
-    const calEl = root.querySelector("[data-cal-panel]"), calOf = () => (window.ZGCal ? window.ZGCal.active(calEl) : null);
+    const calEl = root.querySelector("[data-cal-panel]"), calOf = () => {
+      if(!calEl?.querySelector('[name=cal-on]')?.checked)return null;
+      const calibration=window.ZGCal?.active(calEl);
+      if(!calibration||calEl.dataset.activeEvaluation!==edition)
+        throw Error(calEl.zgCal?.state()?.error||T.loading);
+      return calibration;
+    };
     /* fancier tab: double-trap summary for one ion (trap-1 cleaning νc, trap-2 frequencies, periods, TOFs) */
     function calibrationNote(ion) {
       const dt = calEl && calEl.zgCal ? calEl.zgCal.double() : null, c = calOf(); if (!dt || !c) return "";
@@ -254,7 +260,7 @@
       return `<p>⚙ ${esc(c.list.map(x => x.label).join(", "))} · ${esc(c.mode)} · B = ${fmt(c.B, 10)} T</p><p>${esc(ion.label)}: ` +
         (f.trap1 ? `νc(T1) = ${fmt(f.trap1.nc, 10)} Hz; ` : "") + (t2 ? `νc(T2) = ${fmt(t2.nc, 10)}${t2.snc != null ? ` ± ${fmt(t2.snc, 3)}` : ""} Hz; ν+ = ${fmt(t2.np, 10)} Hz; ν− = ${fmt(t2.nm, 7)} Hz; νz = ${fmt(t2.nz, 8)} Hz; ` : "") +
         (p ? `T(axial/cyc/mag) = ${fmt(p.axial, 4)} / ${fmt(p.cyclotron, 4)} / ${fmt(p.magnetron, 4)} µs; ` : "") + (f.keVperHz != null ? `${fmt(f.keVperHz, 4)} keV/Hz; ` : "") +
-        (f.tofRfqT1 != null ? `TOF RFQ→T1 ${fmt(f.tofRfqT1, 4)} µs; ` : "") + (f.tofT1T2 != null ? `TOF T1→T2 ${fmt(f.tofT1T2, 4)} µs` : "") + `</p>`;
+        (f.tofRfqT1 != null ? `TOF RFQ→T1 ${fmt(f.tofRfqT1, 4)} µs; ` : "") + (f.tofT1T2 != null ? `TOF T1→T2 ${fmt(f.tofT1T2, 4)} µs` : "") + `</p>`+(t2?.confinement_reason?`<p class="g-warn">${esc(t2.confinement_reason)}</p>`:"");
     }
     function tofParameters() { const c = calOf(); return { B: c ? c.B : val("B"), T: val("T") / 1000, scheme: $("scheme").value, calibrated: !!c }; }
     function renderTOF() {
@@ -290,9 +296,9 @@
     function renderPenning() {
       parameters = { B: val("B"), voltage: val("voltage"), d: val("d") / 1000, rp: val("rp"), rm: val("rm"), axial: val("axial"), duration: val("duration") * 1e-6, x0: val("x0"), y0: val("y0"), z0: val("z0") };
       { const c = calOf(); if (c) { parameters.B = c.B; parameters.calibrated = c.list.map(x => x.label).join(", ") + " · " + c.mode; } model = c ? P.calibratedPenning(ions[0], c) : P.penning(ions[0], parameters.B, parameters.voltage, parameters.d); }
-      if (!model.stable) { orbit = []; displayRows = []; draw("trajectory", [], { x: [-1, 1], y: [-1, 1], xlabel: "x (mm)", ylabel: "y (mm)" }); summary.replaceChildren(U.group(model.marginal ? "Marginal confinement" : "Unconfined / invalid ideal-trap parameters", "bad", [], [node("p", "", "νc² − 2νz² > 0, U₀·sign(q) > 0")])); return; }
+      if (!model.stable) { orbit = []; displayRows = []; draw("trajectory", [], { x: [-1, 1], y: [-1, 1], xlabel: "x (mm)", ylabel: "y (mm)" }); summary.replaceChildren(U.group(model.marginal ? "Marginal confinement" : "Unconfined / invalid ideal-trap parameters", "bad", [], [node("p", "", model.confinement_reason || "νc² − 2νz² > 0, U₀·sign(q) > 0")])); return; }
       const count = Math.max(200, Math.ceil(model.np * parameters.duration * 24)); if (count > 60000) throw new Error("Shorten the trajectory duration: at least 24 samples per cyclotron cycle are required.");
-      orbit = Array.from({ length: count + 1 }, (_, i) => { const time = parameters.duration * i / count; return [time, parameters.x0 + parameters.rp * Math.cos(2 * Math.PI * model.np * time) + parameters.rm * Math.cos(2 * Math.PI * model.nm * time), parameters.y0 - parameters.rp * Math.sin(2 * Math.PI * model.np * time) - parameters.rm * Math.sin(2 * Math.PI * model.nm * time), parameters.z0 + parameters.axial * Math.cos(2 * Math.PI * model.nz * time)]; });
+      orbit = Array.from({ length: count + 1 }, (_, i) => P.penningPoint(ions[0],model,parameters,parameters.duration*i/count));
       const nodes = []; if (parameters.calibrated) { const holder = node("div"); holder.innerHTML = calibrationNote(ions[0]); nodes.push(holder); }
       nodes.push(U.group(labels[0], "info", [{ k: "νc", v: fmt(model.nc, 10), u: "Hz", note: "ν+ + ν− = νc" }, { k: "ν+", v: fmt(model.np, 10), u: "Hz", note: T.cyclotron_radius }, { k: "ν−", v: fmt(model.nm, 10), u: "Hz", note: T.magnetron_radius }, { k: "νz", v: fmt(model.nz, 10), u: "Hz", note: T.axial }, { k: "t", v: fmt(parameters.duration * 1e6), u: "µs", note: `${count + 1} samples` }]));
       nodes.push(node("p", "zg-muted zg-small", "ν+² + ν−² + νz² = νc²"), U.fold(T.advanced, node("p", "", T.penning_note)));
@@ -310,9 +316,10 @@
     }
     function redraw() { if (!model) return; if (kind === "mr") renderMR(); else if (kind === "tof") renderTOF(); else paintOrbit(); }
     async function switchEdition(year){
-      const gen=++editionGeneration;
+      const gen=++editionGeneration;editionLoading=true;plots.hidden=true;summary.textContent=T.loading;
       error.hidden=false;error.textContent=T.loading;
-      const e=controls.querySelector('[name=evaluation]');if(e)e.disabled=true;
+      const e=controls.querySelector('[name=evaluation]');if(e){e.value=year;e.disabled=true;}
+      root.querySelectorAll('.wb-actions button').forEach(b=>b.disabled=true);
       // Disable old calibrated results immediately to prevent 2020/2026 mixing.
       cat=null;model=null;ions=[];acquisition=null;fit=null;
       try{
@@ -321,25 +328,20 @@
         cat=next;edition=year;
         for(let i=0;i<ionRows;i++)syncStates(i,true);
         reportEdition();
-        if(calEl){
-          const selected=calEl.querySelector('[name=cal-evaluation]');
-          if(selected&&selected.value!==year){
-            selected.value=year;
-            selected.dispatchEvent(new Event('change',{bubbles:true}));
-          }
-        }
-        update();
+        if(calEl?.zgCal)await calEl.zgCal.setEvaluation(year);
+        if(gen!==editionGeneration)return;
+        editionLoading=false;update();
         if(kind==='tof'&&model){acquisition=P.acquire(ions,parameters,origin-model.span,origin+model.span);fit=P.fitSingle(acquisition.scan,parameters,origin);renderTOF();}
-        error.hidden=true;
       }catch(exc){
         if(gen!==editionGeneration)return;
         error.hidden=false;error.textContent=exc.message;
         editionStatus.textContent='AME'+year+' + NUBASE'+year+' · '+exc.message;
-      }finally{if(gen===editionGeneration&&e)e.disabled=false;}
+      }finally{if(gen===editionGeneration){editionLoading=false;if(e)e.disabled=false;}}
     }
     function update(clear = true) {
-      try { if (clear) { acquisition = null; fit = null; } clearViews(); ions = readIons(); if (kind === "mr") renderMR(); else if (kind === "tof") renderTOF(); else renderPenning(); error.hidden = true; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = false); }
-      catch (e) { error.hidden = false; error.textContent = e.message; model = null; summary.textContent = e.message; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = true); }
+      if(editionLoading)return;
+      try { if (clear) { acquisition = null; fit = null; } clearViews(); ions = readIons(); if (kind === "mr") renderMR(); else if (kind === "tof") renderTOF(); else renderPenning(); error.hidden = true; plots.hidden=false; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = false); }
+      catch (e) { error.hidden = false; error.textContent = e.message; model = null; plots.hidden=true; summary.textContent = e.message; root.querySelectorAll('.wb-actions button').forEach(b => b.disabled = true); }
     }
     function preset(name) {
       const xe = ["124", "126", "128", "129", "130", "131", "132", "133", "134", "136"].map(a => [a + "Xe", 0, 10]);
@@ -366,14 +368,15 @@
     const figureMetadata=(c)=>({tool:kind,figure:c.dataset.plot,title:c.dataset.title,
       species:descs.map((d,i)=>({legend:names[i],...d,mass:P.massToCharge(ions[i])})),
       evaluation:edition,parameters,view:{x:c._scene.xr,y:c._scene.yr},
-      legend:ui.legend,source:cat.metadata});
+      legend:ui.legend,source:cat.metadata,calibration:calEl?.zgCal?.record()??null,assumptions:[labelForYear(T.mass_note),T[`${kind}_note`]]});
     async function saveImage(c, type) {
       const svgText = W.toSVG(exportScene(c)), el = document.importNode(new DOMParser().parseFromString(svgText, "image/svg+xml").documentElement, true);
       await FS.exportSVG(el, type, kind + "-" + c.dataset.plot, ui.style, figureMetadata(c));
     }
     function saveCSV(c) {
-      const rows = c._series.flatMap(s => s.points.map(p => [c.dataset.title, s.label, s.meta?.kind ?? "", s.meta?.nuclide ?? "", s.meta?.state ?? "", s.meta?.excitation_keV ?? "", s.meta?.charge ?? "", p[0], p[1], p[2] ?? "", c._options.xlabel, c._options.ylabel]));
-      window.zgExport?.csv(["figure", "series", "kind", "nuclide", "nuclear_state", "excitation_keV", "charge", "x", "y", "sigma_y", "x_axis", "y_axis"], rows, FS.exportName(ui.style, kind + "-" + c.dataset.plot));
+      const calibrationSource=calEl?.zgCal?.record()?.mass_source??"";
+      const rows = c._series.flatMap(s => s.points.map(p => [c.dataset.title, s.label, s.meta?.kind ?? "", s.meta?.nuclide ?? "", s.meta?.state ?? "", s.meta?.excitation_keV ?? "", s.meta?.charge ?? "", p[0], p[1], p[2] ?? "", c._options.xlabel, c._options.ylabel, cat.metadata.mass_edition, cat.metadata.state_edition, s.meta?.mass_source??"", labelForYear(T.mass_note), calibrationSource]));
+      window.zgExport?.csv(["figure", "series", "kind", "nuclide", "nuclear_state", "excitation_keV", "charge", "x", "y", "sigma_y", "x_axis", "y_axis", "mass_edition", "state_edition", "mass_source", "mass_assumptions", "calibration_mass_source"], rows, FS.exportName(ui.style, kind + "-" + c.dataset.plot));
     }
     function saveMassAudit(){
       if(!ions.length||!window.zgExport)return;
@@ -391,13 +394,15 @@
       window.zgExport.csv(head,rows,kind+'-'+edition+'-ion-mass-moq');
     }
     function saveJSON(c, id) {
-      const series = c._series.map(s => ({ ...s })), data = { version: 2, evaluation: edition, tool: kind, figure: id, caption: c.dataset.title, axes: c._options, view: { x: c._scene.xr, y: c._scene.yr }, legend: ui.legend, figure_style: ui.style, species: descs.map((d, i) => ({ legend: names[i], ...d })), series, parameters, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, constants: P.C, source: cat.metadata, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed"), acquisition, fit: fit && { ...fit, predict: undefined } };
+      const series = c._series.map(s => ({ ...s })), data = { version: 2, evaluation: edition, tool: kind, figure: id, caption: c.dataset.title, axes: c._options, view: { x: c._scene.xr, y: c._scene.yr }, legend: ui.legend, figure_style: ui.style, species: descs.map((d, i) => ({ legend: names[i], ...d })), series, parameters, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, constants: P.C, source: cat.metadata, calibration:calEl?.zgCal?.record()??null, assumptions: [labelForYear(T.mass_note), T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed"), acquisition, fit: fit && { ...fit, predict: undefined } };
       download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), FS.exportName(ui.style, kind + "-" + id) + ".json");
     }
 
     root.addEventListener("click", e => {
       const b = e.target.closest("[data-wb]"); if (!b) return; const action = b.dataset.wb;
       try {
+        const isExport=action.startsWith('figure-')||['json','csv','png','video','mass-audit-csv'].includes(action);
+        if(isExport&&(editionLoading||!cat||!model||!ions.length))throw Error(error.textContent||T.loading);
         if (action === "generate") { update(); if (!model) return; acquisition = P.acquire(ions, parameters, origin - model.span, origin + model.span, val("points"), val("ions-point"), val("seed")); fit = null; renderTOF(); }
         if (action === "clear-fit") { fit = null; renderTOF(); }
         if (action === "fit") { if (!acquisition) throw new Error(T.generate); fit = P.fitSingle(acquisition.scan, parameters, origin); renderTOF(); }
@@ -424,12 +429,16 @@
         if (action === "video") { const was = paused; play = 0; paused = false; paintOrbit(); window.zgExport?.record(canvas("trajectory"), 6, "penning-advanced-" + view, r => { b.disabled = r; if (!r) paused = was; }); }
         if(action==='mass-audit-csv')saveMassAudit();
         if (action === "csv") window.zgExport?.csv(kind === "penning" ? ["time_s", "x_mm", "y_mm", "z_mm"] : kind === "mr" ? ["tof_offset_ns", ...ions.map((i, j) => names[j] + "_counts_per_bin"), "total_counts_per_bin"] : ["frequency_Hz", ...ions.map((i, j) => names[j] + "_mean_tof_us"), "mixture_mean_tof_us", ...(fit?.predict ? ["single_species_fit_us"] : [])], displayRows, kind + "-comparison");
-        if (action === "json") { const data = { version: 3, model: kind, evaluation: edition, ion_mass_records: ions.map(P.massToCharge), constants: P.C, source: cat.metadata, parameters, species: descs.map((d, i) => ({ legend: names[i], ...d })), units: kind === "mr" ? { referenceUs: "µs at mion/q=100 u/e", lapUs: "µs/lap at mion/q=100 u/e", delayUs: "µs", widthNs: "ns FWHM", broadeningNs: "ns/lap" } : kind === "tof" ? { B: "T", T: "s", frequency: "Hz", TOF: "µs" } : { B: "T", voltage: "V", d: "m", rp: "mm", rm: "mm", axial: "mm", duration: "s" }, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, modelResult: model, acquisition, fit: fit && { ...fit, predict: undefined }, assumptions: [T.mass_note, T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed") }; download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), kind + "-inputs-results.json"); }
+        if (action === "json") { const data = { version: 3, model: kind, evaluation: edition, ion_mass_records: ions.map(P.massToCharge), constants: P.C, source: cat.metadata, calibration:calEl?.zgCal?.record()??null, parameters, species: descs.map((d, i) => ({ legend: names[i], ...d })), units: kind === "mr" ? { referenceUs: "µs at mion/q=100 u/e", lapUs: "µs/lap at mion/q=100 u/e", delayUs: "µs", widthNs: "ns FWHM", broadeningNs: "ns/lap" } : kind === "tof" ? { B: "T", T: "s", frequency: "Hz", TOF: "µs" } : { B: "T", voltage: "V", d: "m", rp: "mm", rm: "mm", axial: "mm", duration: "s" }, controls: Object.fromEntries([...controls.querySelectorAll("[name]")].map(e => [e.name, e.type === "checkbox" ? e.checked : e.value])), ions, modelResult: model, acquisition, fit: fit && { ...fit, predict: undefined }, assumptions: [labelForYear(T.mass_note), T[`${kind}_note`]], seed: kind === "penning" ? null : val("seed") }; download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), kind + "-inputs-results.json"); }
         error.hidden = true;
       } catch (err) { error.hidden = false; error.textContent = err.message; }
     });
     for (let i = 0; i < ionRows; i++) syncStates(i, false, kind === "mr" && i === 1 ? 1 : 0);
-    if (calEl) calEl.addEventListener("zg-cal-change", () => update());
+    if (calEl) calEl.addEventListener("zg-cal-change", () => {
+      const selected=calEl.querySelector('[name=cal-evaluation]')?.value;
+      if(selected&&selected!==$('evaluation').value){void switchEdition(selected);return;}
+      if(cat)update();
+    });
     update();
     if (kind === "tof" && model) { acquisition = P.acquire(ions, parameters, origin - model.span, origin + model.span); fit = P.fitSingle(acquisition.scan, parameters, origin); renderTOF(); }
     new ResizeObserver(() => redraw()).observe(plots);

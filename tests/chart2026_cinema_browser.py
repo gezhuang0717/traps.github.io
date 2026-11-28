@@ -17,6 +17,24 @@ def console_watch(page):
     errors=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
     return errors
+def assert_edition_labels(chart,edition):
+    """Help and existing controls must follow the same evaluation as the plot."""
+    other="2020" if edition=="2026" else "2026"
+    labels=chart.locator("[data-nc-label]")
+    assert labels.count()>=15
+    for text in labels.all_text_contents():
+        if re.search(r"(?:AME|NUBASE)20(?:20|26)",text):
+            assert "AME"+edition in text or "NUBASE"+edition in text,text
+        assert "AME"+other not in text and "NUBASE"+other not in text,text
+    for canvas in chart.locator("[data-nc-aria-label]").all():
+        text=canvas.get_attribute("aria-label")
+        assert "AME"+edition in text and "AME"+other not in text,text
+    archive=chart.locator('a[href="https://www-nds.iaea.org/amdc/ame2020/"]')
+    # The source link is inside a collapsed <details>; innerText can be empty
+    # while its DOM content is correct. Assert the preserved text and URL.
+    assert archive.count()==1,archive.count()
+    assert archive.text_content().strip()=="AME2020 archive",archive.text_content()
+
 def await_chart(page,expected):
     root=page.locator("#nuclide-chart")
     root.wait_for(state="visible",timeout=30000)
@@ -56,6 +74,7 @@ with sync_playwright() as p:
     assert "AME2026" in chart.locator("h2").inner_text()
     edition=chart.locator(".nc-evaluation-provenance")
     assert "AME2026" in edition.inner_text()
+    assert_edition_labels(chart,"2026")
     assert chart.locator("[name=nc-colour] option").count()>15
     # A local measured-mass comparison must use the selected evaluation,
     # independently of the historical comparison in the Colour-by menu.
@@ -221,6 +240,7 @@ with sync_playwright() as p:
     assert historical.get_attribute("data-active-evaluation")=="2020"
     assert "2020" in historical.locator("h2").inner_text()
     assert "2020" in historical.locator(".nc-evaluation-provenance").inner_text()
+    assert_edition_labels(historical,"2020")
     page.wait_for_function(
         "() => document.querySelector('[data-nc-mass-evaluation]')?.dataset.evaluation==='AME2020'",
         timeout=18000)
@@ -231,6 +251,7 @@ with sync_playwright() as p:
     page.wait_for_url(lambda u:"evaluation=2020" not in u,timeout=25000)
     chart=await_chart(page,3700)
     assert chart.get_attribute("data-active-evaluation")=="2026"
+    assert_edition_labels(chart,"2026")
     page.wait_for_function(
         "() => document.querySelector('[data-nc-mass-evaluation]')?.dataset.evaluation==='AME2026'",
         timeout=18000)

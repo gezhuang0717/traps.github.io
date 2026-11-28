@@ -1,4 +1,4 @@
-/* Interactive chart of nuclides — AME2020 / NUBASE2020 (static/data/nubase2020.json).
+/* Interactive chart of nuclides — AME2026 / NUBASE2026 by default; explicit 2020 archive.
    Chart: zoom (wheel, ＋/−), drag to pan, click a box → zoom in + info card (all values with uncertainties;
    "#" = extrapolated / from systematics, as in AME and NUBASE). Colour modes, mass filters, search,
    mulberry periodic table. Chain plots (isotopic / isotonic / isobaric) with error bars.
@@ -46,6 +46,17 @@
     T[key]=evaluationYear==='2026'?
       T[key].replaceAll('AME2020','AME2026').replaceAll('NUBASE2020','NUBASE2026'):
       T[key].replaceAll('AME2026','AME2020').replaceAll('NUBASE2026','NUBASE2020');
+  }
+  // Hugo renders the initial control/help text before the evaluation is known.
+  // Bind only explicitly marked labels: comparison labels and archive/source
+  // links must keep both original evaluation identities and URLs intact.
+  for(const node of root.querySelectorAll('[data-nc-label]')){
+    const value=T[node.dataset.ncLabel];
+    if(typeof value==='string')node.textContent=value;
+  }
+  for(const node of root.querySelectorAll('[data-nc-aria-label]')){
+    const value=T[node.dataset.ncAriaLabel];
+    if(typeof value==='string')node.setAttribute('aria-label',value);
   }
   const title=root.querySelector('h2');if(title)title.textContent=T.title;
   const P=window.ZGPhysics; let catalog=null, selectedState=null;

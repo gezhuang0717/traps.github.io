@@ -126,7 +126,7 @@
   <div class="nc-bar"><label>{{ $t.line_width }} <select name="nc-line-width"><option value="0.5">0.50 px</option><option value="1" selected>1.00 px</option><option value="1.5">1.50 px</option><option value="2">2.00 px</option></select></label><small>{{ $t.export_hint }}</small></div>
   <p class="nc-mref zg-small zg-muted"></p>
   <div class="nc-stage">
-    <canvas class="nc-canvas" width="960" height="600" aria-label="{{ $t.title }}"></canvas>
+    <canvas class="nc-canvas" width="960" height="600" data-nc-aria-label="title" aria-label="{{ $t.title }}"></canvas>
     <aside class="nc-card" hidden></aside>
   </div>
   <p class="nc-legend"></p>
@@ -142,37 +142,37 @@
     <label>{{ $t.pchain }} <select name="nc-pchain"><option value="Z">{{ $t.p_iso }}</option><option value="N">{{ $t.p_isot }}</option><option value="A">{{ $t.p_isob }}</option></select></label>
     <label class="nc-chk"><input type="checkbox" name="nc-lines" checked> {{ $t.p_lines }}</label>
     <label class="nc-chk"><input type="checkbox" name="nc-err" checked> {{ $t.p_err }}</label>
-    <label>{{ $t.p_linemode }} <select name="nc-linemode"><option value="series">{{ $t.lm_series }}</option><option value="revised">{{ $t.lm_revised }}</option><option value="changed">{{ $t.lm_changed }}</option></select></label>
+    <label>{{ $t.p_linemode }} <select name="nc-linemode"><option value="series">{{ $t.lm_series }}</option><option value="revised" data-nc-label="lm_revised">{{ $t.lm_revised }}</option><option value="changed">{{ $t.lm_changed }}</option></select></label>
     <label>{{ $t.p_dodge }} <input type="number" name="nc-dodge" class="nc-num" min="0" max="0.4" step="0.02" value="0"></label>
-    <label class="nc-chk"><input type="checkbox" name="nc-muteame"> {{ $t.p_muteame }}</label>
+    <label class="nc-chk"><input type="checkbox" name="nc-muteame"> <span data-nc-label="p_muteame">{{ $t.p_muteame }}</span></label>
     <label class="nc-chk"><input type="checkbox" name="nc-merge" checked> {{ $t.p_merge }}</label>
     <label class="nc-chk"><input type="checkbox" name="nc-legendsplit"> {{ $t.p_legendsplit }}</label>
     <label>{{ $t.p_preset }} <select name="nc-pubpreset"><option value="">—</option><option value="publication">{{ $t.pp_publication }}</option><option value="default">{{ $t.pp_default }}</option></select></label>
     <span class="nc-prange"><label class="nc-chk"><input type="checkbox" name="nc-range"> {{ $t.p_range }}</label>
       <span class="nc-prange-in" hidden>{{ $t.p_chains }} <input type="number" name="nc-c0" class="nc-num"> – <input type="number" name="nc-c1" class="nc-num"> · {{ $t.p_x }} <input type="number" name="nc-x0" class="nc-num" placeholder="min"> – <input type="number" name="nc-x1" class="nc-num" placeholder="max"></span></span>
   </div>
-  <details class="nc-explanation nc-pub-help"><summary>{{ $t.loaded_hint_toggle }} · {{ $t.p_pub_title }}</summary><p class="zg-small">{{ $t.p_pub_hint }}</p><p class="zg-small">{{ $t.p_merge_hint }}</p></details>
+  <details class="nc-explanation nc-pub-help"><summary>{{ $t.loaded_hint_toggle }} · {{ $t.p_pub_title }}</summary><p class="zg-small" data-nc-label="p_pub_hint">{{ $t.p_pub_hint }}</p><p class="zg-small" data-nc-label="p_merge_hint">{{ $t.p_merge_hint }}</p></details>
   <p id="nc-filter-formula" class="nc-filter-formula zg-small" hidden></p>
-  <details class="nc-mass-filter-help nc-explanation"><summary>{{ $t.mf_title }}</summary><p>{{ $t.mf_intro }}</p><div class="nc-table-scroll nc-filter-definitions"></div><p>{{ $t.mf_pn_note }}</p><p>{{ $t.mf_convention }}</p><p>{{ $t.mf_missing }}</p><p><a href="https://doi.org/10.1103/PhysRevC.99.064313">Ayet San Andrés et al. (2019) · S₂ₙ</a> · <a href="https://doi.org/10.1103/PhysRevC.107.029901">Erratum (2023)</a> · <a href="https://doi.org/10.1103/PhysRevLett.94.092501">Cakirli et al. (2005) · δVpn</a></p></details>
+  <details class="nc-mass-filter-help nc-explanation"><summary>{{ $t.mf_title }}</summary><p data-nc-label="mf_intro">{{ $t.mf_intro }}</p><div class="nc-table-scroll nc-filter-definitions"></div><p>{{ $t.mf_pn_note }}</p><p>{{ $t.mf_convention }}</p><p>{{ $t.mf_missing }}</p><p><a href="https://doi.org/10.1103/PhysRevC.99.064313">Ayet San Andrés et al. (2019) · S₂ₙ</a> · <a href="https://doi.org/10.1103/PhysRevC.107.029901">Erratum (2023)</a> · <a href="https://doi.org/10.1103/PhysRevLett.94.092501">Cakirli et al. (2005) · δVpn</a></p></details>
   <fieldset class="nc-series"><legend>{{ $t.loaded_series }}</legend>
     <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p class="zg-small">{{ $t.loaded_select_hint }}</p></details>
     <div class="nc-series-choices">
-      <div class="nc-series-option"><label><input type="checkbox" data-series="ame" aria-describedby="nc-ame-hint" checked><span data-series-reference-label>● ○# AME2026</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-ame-hint">{{ $t.loaded_ame_hint }}</p></details></div>
+      <div class="nc-series-option"><label><input type="checkbox" data-series="ame" aria-describedby="nc-ame-hint" checked><span data-series-reference-label>● ○# AME2026</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-ame-hint" data-nc-label="loaded_ame_hint">{{ $t.loaded_ame_hint }}</p></details></div>
       <div class="nc-series-option"><label><input type="checkbox" data-series="mine" checked disabled><span data-series-mine-label>{{ $t.m_mine }}</span></label></div>
-      <div class="nc-series-option"><label><input type="checkbox" data-series="loaded" aria-describedby="nc-new-hint"><span>{{ $t.loaded_only }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-new-hint">{{ $t.loaded_new_hint }}</p></details></div>
-      <div class="nc-series-option"><label><input type="checkbox" data-series="hybrid" aria-describedby="nc-hybrid-hint"><span>{{ $t.loaded_hybrid }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-hybrid-hint">{{ $t.loaded_hybrid_hint }}</p></details></div>
+      <div class="nc-series-option"><label><input type="checkbox" data-series="loaded" aria-describedby="nc-new-hint"><span>{{ $t.loaded_only }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-new-hint" data-nc-label="loaded_new_hint">{{ $t.loaded_new_hint }}</p></details></div>
+      <div class="nc-series-option"><label><input type="checkbox" data-series="hybrid" aria-describedby="nc-hybrid-hint"><span data-nc-label="loaded_hybrid">{{ $t.loaded_hybrid }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-hybrid-hint" data-nc-label="loaded_hybrid_hint">{{ $t.loaded_hybrid_hint }}</p></details></div>
     </div>
-    <details class="nc-marker-settings"><summary>{{ $t.marker_title }}</summary><p class="zg-small">{{ $t.marker_hint }}</p><div class="nc-marker-rows"></div><p class="nc-marker-status zg-small" role="status"></p></details>
+    <details class="nc-marker-settings"><summary>{{ $t.marker_title }}</summary><p class="zg-small" data-nc-label="marker_hint">{{ $t.marker_hint }}</p><div class="nc-marker-rows"></div><p class="nc-marker-status zg-small" role="status"></p></details>
     <details><summary>{{ $t.loaded_models }}</summary><p class="zg-small">{{ $t.loaded_models_hint }}</p><div class="nc-bar"><button type="button" class="zg-btn zg-btn-ghost" data-model-all>{{ $t.loaded_all }}</button><button type="button" class="zg-btn zg-btn-ghost" data-model-none>{{ $t.loaded_none }}</button></div><div class="nc-model-series"></div><p class="nc-model-error zg-small" role="status"></p></details>
     <p><strong>{{ $t.loaded_overlay_title }}</strong></p>
     <div class="nc-series-choices">
       <div class="nc-series-option"><label><input type="checkbox" name="nc-band" aria-describedby="nc-band-hint"><span>{{ $t.loaded_band }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-band-hint">{{ $t.loaded_band_hint }}</p></details></div>
-      <div class="nc-series-option"><label><input type="checkbox" name="nc-residual" aria-describedby="nc-residual-hint"><span>{{ $t.loaded_residual }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-residual-hint">{{ $t.loaded_residual_hint }}</p></details></div>
+      <div class="nc-series-option"><label><input type="checkbox" name="nc-residual" aria-describedby="nc-residual-hint"><span data-nc-label="loaded_residual">{{ $t.loaded_residual }}</span></label><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }}</summary><p id="nc-residual-hint" data-nc-label="loaded_residual_hint">{{ $t.loaded_residual_hint }}</p></details></div>
     </div>
     <p class="nc-series-feedback zg-small zg-muted" data-nc-series-feedback role="status" aria-live="polite"></p>
   </fieldset>
   <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · {{ $t.loaded_reference_ring }}</summary><p id="nc-ring-hint">{{ $t.loaded_ring_hint }}</p></details>
-  <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · ● ○# ◆ ◇# ■ □#</summary><p class="zg-small nc-series-key">{{ $t.loaded_style_key }} {{ $t.loaded_requires_ground }}</p></details>
+  <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · ● ○# ◆ ◇# ■ □#</summary><p class="zg-small nc-series-key"><span data-nc-label="loaded_style_key">{{ $t.loaded_style_key }}</span> {{ $t.loaded_requires_ground }}</p></details>
   <div class="nc-bar nc-experiment-filter"><label>{{ $t.loaded_plotfilter }} <select name="nc-exp-filter"><option value="all">{{ $t.loaded_filter_all }}</option><option value="measured">{{ $t.loaded_filter_meas }}</option><option value="loaded">{{ $t.loaded_filter_centres }}</option><option value="affected">{{ $t.loaded_filter_affected }}</option></select></label><label>{{ $t.loaded_maxsigma }} <input type="number" name="nc-max-sigma" min="0" step="any" class="nc-num"></label></div>
   <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · {{ $t.loaded_plotfilter }}</summary><p class="zg-small zg-muted">{{ $t.loaded_filter_hint }}</p></details>
   <div class="nc-bar nc-axes">
@@ -190,8 +190,8 @@
   <div class="nc-bar nc-plot-toolbar" role="group" aria-label="{{ $t.plot_tools }}"><strong>{{ $t.plot_tools }}</strong><label class="nc-chk nc-ring-control"><input type="checkbox" name="nc-reference-ring" aria-describedby="nc-ring-hint" checked><span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border:2px solid #e5484d;border-radius:50%"></span> {{ $t.loaded_reference_ring }}</label><button type="button" class="zg-btn" data-nc="ppng">⤓ {{ $t.png }}</button><button type="button" class="zg-btn" data-nc="pcsv">⤓ {{ $t.csv }}</button><button type="button" class="zg-btn zg-btn-ghost" data-plot="in">＋</button><button type="button" class="zg-btn zg-btn-ghost" data-plot="out">−</button><button type="button" class="zg-btn zg-btn-ghost" data-plot="fit">{{ $t.plot_fit }}</button></div>
   <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · ＋ / − / ↔</summary><p class="zg-small">{{ $t.plot_navigation }}</p></details>
   <canvas class="nc-plot" width="960" height="480" tabindex="0" aria-label="{{ $t.plot }}" style="touch-action:none;cursor:grab"></canvas>
-  <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · ● ○ ◆ □</summary><p class="zg-small zg-muted">{{ $t.loaded_legend }}</p><p class="zg-muted zg-small"># {{ $t.hashnote }}; {{ $t.errnote }}.</p></details>
-  <div class="nc-residual-panel" hidden><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · Δ</summary><p class="zg-small">{{ $t.loaded_residual_hint }}</p></details><canvas class="nc-residual nc-plot" width="960" height="300" aria-label="{{ $t.loaded_residual }}"></canvas></div>
+  <details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · ● ○ ◆ □</summary><p class="zg-small zg-muted" data-nc-label="loaded_legend">{{ $t.loaded_legend }}</p><p class="zg-muted zg-small"># <span data-nc-label="hashnote">{{ $t.hashnote }}</span>; <span data-nc-label="errnote">{{ $t.errnote }}</span>.</p></details>
+  <div class="nc-residual-panel" hidden><details class="nc-explanation"><summary>{{ $t.loaded_hint_toggle }} · Δ</summary><p class="zg-small" data-nc-label="loaded_residual_hint">{{ $t.loaded_residual_hint }}</p></details><canvas class="nc-residual nc-plot" width="960" height="300" data-nc-aria-label="loaded_residual" aria-label="{{ $t.loaded_residual }}"></canvas></div>
   <p class="nc-point-detail zg-small" aria-live="polite"></p>
   <details class="nc-point-table"><summary>{{ $t.loaded_details }}</summary><div class="nc-bar zg-small"><label>{{ $t.pt_limit }} <input type="number" name="nc-pt-limit" class="nc-num" min="1" step="50" value="300"></label><label class="nc-chk"><input type="checkbox" name="nc-pt-all"> {{ $t.pt_all }}</label><span class="nc-pt-count zg-muted" role="status"></span></div><div class="nc-table-scroll"></div></details>
   {{- $h := index hugo.Data.chart_hints $k -}}
