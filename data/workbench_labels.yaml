@@ -9,6 +9,7 @@ en:
     3D views use the same ideal-trap frequencies and physical coordinates.
   loading: Loading evaluated nuclear data…
   species: Ion species
+  evaluation_label: "Mass evaluation"
   state: Nuclear state
   charge: Charge
   population: Detected population
@@ -68,7 +69,7 @@ en:
   ions_point: Ions per frequency point
   scan_span: Scan half-span about target (Hz; 0 = automatic)
   detuning: Distribution frequency offset from target (Hz)
-  mass_note: 'Masses: AME2020 ground state + NUBASE2020 excitation energy. # marks
+  mass_note: 'Masses: AME2026 ground state + NUBASE2026 excitation energy. # marks
     extrapolated properties. Unknown uncertainty is not zero; unavailable covariance
     uses an explicit diagonal approximation. Ionization and molecular binding energies
     are omitted.'
@@ -136,12 +137,12 @@ en:
   explain_fig: "Print the explanation of the symbols below saved figures"
   many: "Ten xenon isotopes (ten species)"
   hist_series: "Synthetic histogram"
-  ame_species_card: "AME2020 masses and energies of this species"
-  ame_loading: "Loading AME2020 …"
-  ame_unavailable: "The AME2020 table could not be loaded."
-  ame_missing_nuclide: "not in AME2020"
-  ame_excitation: "Excitation energy E* (NUBASE2020) / keV"
-  ame_ground_note: "AME2020 tabulates ground states. For an isomer the excitation energy E* from NUBASE2020 is added to the ground-state mass; the ion mass subtracts the electron masses."
+  ame_species_card: "AME2026 masses and energies of this species"
+  ame_loading: "Loading AME2026 …"
+  ame_unavailable: "The AME2026 table could not be loaded."
+  ame_missing_nuclide: "not in AME2026"
+  ame_excitation: "Excitation energy E* (NUBASE2026) / keV"
+  ame_ground_note: "AME2026 tabulates ground states. For an isomer the excitation energy E* from NUBASE2026 is added to the ground-state mass; the ion mass subtracts the electron masses."
   ame_constituent: "Constituent"
   ame_quantity: "Quantity"
 
@@ -154,6 +155,7 @@ zh:
   penning_intro: 改变离子、磁场或囚禁条件。俯视、侧视和三维视图共享理想阱频率与物理坐标。
   loading: 正在加载评估核数据…
   species: 离子种类
+  evaluation_label: "质量评价版本"
   state: 核态
   charge: 电荷态
   population: 探测到的占比
@@ -213,7 +215,7 @@ zh:
   ions_point: 每个频率点的离子数
   scan_span: 目标频率附近扫描半宽（Hz；0 为自动）
   detuning: 事件分布频率相对目标的偏移（Hz）
-  mass_note: 质量：AME2020 基态 + NUBASE2020 激发能。# 标记外推量。未知不确定度不等于零；关联未知时明确采用对角近似。忽略电离能及分子结合能。
+  mass_note: 质量：AME2026 基态 + NUBASE2026 激发能。# 标记外推量。未知不确定度不等于零；关联未知时明确采用对角近似。忽略电离能及分子结合能。
   mr_note: 飞行时间严格按 √(mion/q) 缩放，随后加上固定电子学延迟。峰宽采用唯象模型：FWHM² = 初始峰宽² +（圈数 × 每圈展宽）²。占比是探测到的比例；存活率提示不模拟衰变产物。
   tof_note: 教学响应：t(F) = t_offset + t_scale / √(1 + κF)。F 为无量纲模式转换比例，范围 0–1。默认值：t_offset
     = 62 µs，t_scale = 193 µs，κ = 1.876；未转换背景占 8%，事件宽度 σ 为 7 和 9 µs。混合平均飞行时间按布居加权，所示组分事件密度也包含布居权重。噪声仅为示意；局部
@@ -270,12 +272,12 @@ zh:
   explain_fig: "在保存的图片下方写出符号说明"
   many: "十种氙同位素（十个种类）"
   hist_series: "模拟直方图"
-  ame_species_card: "该离子种类的 AME2020 质量与能量"
-  ame_loading: "正在载入 AME2020 …"
-  ame_unavailable: "无法载入 AME2020 表。"
-  ame_missing_nuclide: "AME2020 中没有"
-  ame_excitation: "激发能 E*（NUBASE2020）/ keV"
-  ame_ground_note: "AME2020 给出基态数据。对于同核异能态，在基态质量上加 NUBASE2020 的激发能 E*；离子质量再减去电子质量。"
+  ame_species_card: "该离子种类的 AME2026 质量与能量"
+  ame_loading: "正在载入 AME2026 …"
+  ame_unavailable: "无法载入 AME2026 表。"
+  ame_missing_nuclide: "AME2026 中没有"
+  ame_excitation: "激发能 E*（NUBASE2026）/ keV"
+  ame_ground_note: "AME2026 给出基态数据。对于同核异能态，在基态质量上加 NUBASE2026 的激发能 E*；离子质量再减去电子质量。"
   ame_constituent: "组成"
   ame_quantity: "物理量"
 
@@ -286,6 +288,7 @@ fi:
   parameters: Parametrit
   advanced: Lisäparametrit ja oletukset
   species: Ionilaji
+  evaluation_label: "Massa-arvio"
   state: Ydintila
   charge: Varaus
   population: Havaittu osuus
@@ -363,7 +366,7 @@ fi:
   ions_point: "Ioneja taajuuspistettä kohden"
   scan_span: "Skannauksen puoliväli kohteen ympärillä (Hz; 0 = automaattinen)"
   detuning: "Jakauman taajuuspoikkeama kohteesta (Hz)"
-  mass_note: "Massat: AME2020-perustila + NUBASE2020-herätysenergia. # merkitsee ekstrapoloituja ominaisuuksia. Tuntematon epävarmuus ei ole nolla; kun kovarianssi ei ole saatavilla, käytetään nimenomaista diagonaaliapproksimaatiota. Ionisaatio- ja molekyylisidosenergioita ei oteta huomioon."
+  mass_note: "Massat: AME2026-perustila + NUBASE2026-herätysenergia. # merkitsee ekstrapoloituja ominaisuuksia. Tuntematon epävarmuus ei ole nolla; kun kovarianssi ei ole saatavilla, käytetään nimenomaista diagonaaliapproksimaatiota. Ionisaatio- ja molekyylisidosenergioita ei oteta huomioon."
   mr_note: "Lentoaika skaalautuu täsmälleen kuten √(mion/q); kiinteä elektroninen viive lisätään sen jälkeen. Leveys on fenomenologinen: FWHM² = alkuleveys² + (kierrokset × levenemä)². Populaatiot ovat havaittuja osuuksia; näytetty selviytyminen ei simuloi hajoamistuotteita."
   separated: "Erottuneet naapurit"
   overlapping: "Limittyvät isobaarit"
@@ -407,12 +410,12 @@ fi:
   explain_fig: "Tulosta symbolien selitys tallennettujen kuvien alle"
   many: "Kymmenen ksenonisotooppia (kymmenen lajia)"
   hist_series: "Synteettinen histogrammi"
-  ame_species_card: "Tämän lajin AME2020-massat ja energiat"
-  ame_loading: "Ladataan AME2020 …"
-  ame_unavailable: "AME2020-taulukkoa ei voitu ladata."
-  ame_missing_nuclide: "ei AME2020:ssä"
-  ame_excitation: "Virityksen energia E* (NUBASE2020) / keV"
-  ame_ground_note: "AME2020 taulukoi perustilat. Isomeerille NUBASE2020:n virityksen energia E* lisätään perustilan massaan; ionin massasta vähennetään elektronien massat."
+  ame_species_card: "Tämän lajin AME2026-massat ja energiat"
+  ame_loading: "Ladataan AME2026 …"
+  ame_unavailable: "AME2026-taulukkoa ei voitu ladata."
+  ame_missing_nuclide: "ei AME2026:ssä"
+  ame_excitation: "Virityksen energia E* (NUBASE2026) / keV"
+  ame_ground_note: "AME2026 taulukoi perustilat. Isomeerille NUBASE2026:n virityksen energia E* lisätään perustilan massaan; ionin massasta vähennetään elektronien massat."
   ame_constituent: "Osa"
   ame_quantity: "Suure"
 
@@ -423,6 +426,7 @@ de:
   parameters: Parameter
   advanced: Erweiterte Parameter und Annahmen
   species: Ionenspezies
+  evaluation_label: "Massenbewertung"
   state: Kernzustand
   charge: Ladung
   population: Detektierter Anteil
@@ -502,7 +506,7 @@ de:
   ions_point: "Ionen pro Frequenzpunkt"
   scan_span: "Halbe Scanbreite um das Ziel (Hz; 0 = automatisch)"
   detuning: "Frequenzabstand der Verteilung vom Ziel (Hz)"
-  mass_note: "Massen: AME2020-Grundzustand + NUBASE2020-Anregungsenergie. # kennzeichnet extrapolierte Eigenschaften. Eine unbekannte Unsicherheit ist nicht null; fehlende Kovarianz wird durch eine ausdrückliche Diagonalnäherung ersetzt. Ionisations- und Molekülbindungsenergien sind weggelassen."
+  mass_note: "Massen: AME2026-Grundzustand + NUBASE2026-Anregungsenergie. # kennzeichnet extrapolierte Eigenschaften. Eine unbekannte Unsicherheit ist nicht null; fehlende Kovarianz wird durch eine ausdrückliche Diagonalnäherung ersetzt. Ionisations- und Molekülbindungsenergien sind weggelassen."
   mr_note: "Die Flugzeit skaliert exakt mit √(mion/q); die feste elektronische Verzögerung wird danach addiert. Die Breite ist phänomenologisch: FWHM² = Anfangsbreite² + (Runden × Verbreiterung)². Populationen sind detektierte Anteile; die angezeigte Überlebenswahrscheinlichkeit simuliert keine Zerfallsprodukte."
   separated: "Getrennte Nachbarn"
   overlapping: "Überlappende Isobare"
@@ -546,12 +550,12 @@ de:
   explain_fig: "Symbolerklärung unter gespeicherten Abbildungen drucken"
   many: "Zehn Xenon-Isotope (zehn Spezies)"
   hist_series: "Synthetisches Histogramm"
-  ame_species_card: "AME2020-Massen und Energien dieser Spezies"
-  ame_loading: "AME2020 wird geladen …"
-  ame_unavailable: "Die AME2020-Tabelle konnte nicht geladen werden."
-  ame_missing_nuclide: "nicht in AME2020"
-  ame_excitation: "Anregungsenergie E* (NUBASE2020) / keV"
-  ame_ground_note: "AME2020 tabelliert Grundzustände. Bei einem Isomer wird die Anregungsenergie E* aus NUBASE2020 zur Grundzustandsmasse addiert; die Ionenmasse zieht die Elektronenmassen ab."
+  ame_species_card: "AME2026-Massen und Energien dieser Spezies"
+  ame_loading: "AME2026 wird geladen …"
+  ame_unavailable: "Die AME2026-Tabelle konnte nicht geladen werden."
+  ame_missing_nuclide: "nicht in AME2026"
+  ame_excitation: "Anregungsenergie E* (NUBASE2026) / keV"
+  ame_ground_note: "AME2026 tabelliert Grundzustände. Bei einem Isomer wird die Anregungsenergie E* aus NUBASE2026 zur Grundzustandsmasse addiert; die Ionenmasse zieht die Elektronenmassen ab."
   ame_constituent: "Bestandteil"
   ame_quantity: "Größe"
 
@@ -562,6 +566,7 @@ ja:
   parameters: パラメータ
   advanced: 詳細パラメータと仮定
   species: イオン種
+  evaluation_label: "質量評価版"
   state: 核状態
   charge: 電荷
   population: 検出割合
@@ -636,7 +641,7 @@ ja:
   ions_point: "周波数点あたりのイオン数"
   scan_span: "目標を中心とした走査の半幅 (Hz; 0 = 自動)"
   detuning: "分布の周波数の目標からのずれ (Hz)"
-  mass_note: "質量：AME2020 の基底状態 + NUBASE2020 の励起エネルギー。# は外挿された性質を示します。不確かさが不明なことは 0 を意味せず、共分散が利用できない場合は明示的な対角近似を使います。電離エネルギーと分子の結合エネルギーは含みません。"
+  mass_note: "質量：AME2026 の基底状態 + NUBASE2026 の励起エネルギー。# は外挿された性質を示します。不確かさが不明なことは 0 を意味せず、共分散が利用できない場合は明示的な対角近似を使います。電離エネルギーと分子の結合エネルギーは含みません。"
   mr_note: "飛行時間は √(mion/q) に厳密に比例し、固定の電子回路遅延はその後に加えます。幅は現象論的で、FWHM² = 初期幅² + (周回数 × 広がり)² です。存在比は検出された割合で、表示される生存率は崩壊生成物をシミュレートしません。"
   separated: "分離した隣接イオン"
   overlapping: "重なる同重体"
@@ -680,12 +685,12 @@ ja:
   explain_fig: "保存した図の下に記号の説明を入れる"
   many: "キセノン同位体 10 種（10 種類）"
   hist_series: "模擬ヒストグラム"
-  ame_species_card: "このイオン種の AME2020 の質量とエネルギー"
-  ame_loading: "AME2020 を読み込み中 …"
-  ame_unavailable: "AME2020 表を読み込めませんでした。"
-  ame_missing_nuclide: "AME2020 にありません"
-  ame_excitation: "励起エネルギー E*（NUBASE2020）/ keV"
-  ame_ground_note: "AME2020 は基底状態を表にしています。アイソマーでは NUBASE2020 の励起エネルギー E* を基底状態の質量に加え、イオン質量は電子の質量を引きます。"
+  ame_species_card: "このイオン種の AME2026 の質量とエネルギー"
+  ame_loading: "AME2026 を読み込み中 …"
+  ame_unavailable: "AME2026 表を読み込めませんでした。"
+  ame_missing_nuclide: "AME2026 にありません"
+  ame_excitation: "励起エネルギー E*（NUBASE2026）/ keV"
+  ame_ground_note: "AME2026 は基底状態を表にしています。アイソマーでは NUBASE2026 の励起エネルギー E* を基底状態の質量に加え、イオン質量は電子の質量を引きます。"
   ame_constituent: "構成要素"
   ame_quantity: "量"
 
@@ -700,6 +705,7 @@ fr:
     et coordonnées physiques du piège idéal.
   loading: Chargement des données nucléaires évaluées…
   species: Espèce ionique
+  evaluation_label: "Évaluation de masse"
   state: État nucléaire
   charge: Charge
   population: Population détectée
@@ -759,7 +765,7 @@ fr:
   ions_point: Ions par fréquence
   scan_span: Demi-plage autour de la cible (Hz ; 0 = automatique)
   detuning: Décalage de fréquence de la distribution (Hz)
-  mass_note: 'Masses : fondamental AME2020 et excitation NUBASE2020. # indique une extrapolation. Une erreur inconnue
+  mass_note: 'Masses : fondamental AME2026 et excitation NUBASE2026. # indique une extrapolation. Une erreur inconnue
     ne vaut pas zéro ; la covariance indisponible est remplacée explicitement par une approximation diagonale. Ionisation
     et liaison moléculaire sont omises.'
   mr_note: 'Le temps de vol suit exactement √(mion/q), puis on ajoute le retard électronique. La largeur est phénoménologique
@@ -824,11 +830,11 @@ fr:
   explain_fig: "Imprimer l’explication des symboles sous les figures enregistrées"
   many: "Dix isotopes du xénon (dix espèces)"
   hist_series: "Histogramme synthétique"
-  ame_species_card: "Masses et énergies AME2020 de cette espèce"
-  ame_loading: "Chargement d’AME2020 …"
-  ame_unavailable: "Impossible de charger la table AME2020."
-  ame_missing_nuclide: "absent d’AME2020"
-  ame_excitation: "Énergie d’excitation E* (NUBASE2020) / keV"
-  ame_ground_note: "AME2020 tabule les états fondamentaux. Pour un isomère, l’énergie d’excitation E* de NUBASE2020 s’ajoute à la masse de l’état fondamental ; la masse de l’ion retranche les masses des électrons."
+  ame_species_card: "Masses et énergies AME2026 de cette espèce"
+  ame_loading: "Chargement d’AME2026 …"
+  ame_unavailable: "Impossible de charger la table AME2026."
+  ame_missing_nuclide: "absent d’AME2026"
+  ame_excitation: "Énergie d’excitation E* (NUBASE2026) / keV"
+  ame_ground_note: "AME2026 tabule les états fondamentaux. Pour un isomère, l’énergie d’excitation E* de NUBASE2026 s’ajoute à la masse de l’état fondamental ; la masse de l’ion retranche les masses des électrons."
   ame_constituent: "Constituant"
   ame_quantity: "Grandeur"
