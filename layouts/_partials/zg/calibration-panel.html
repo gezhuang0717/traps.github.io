@@ -6,7 +6,7 @@
 {{- $trap := .trap | default "2" -}}
 {{- $id := printf "zg-cal-%s" .scope -}}
 <div class="zg-cal" data-cal-panel data-full-precision data-scope="{{ .scope }}" data-trap="{{ $trap }}"{{ if .full }} data-full{{ end }}
-  data-catalogue="{{ "data/nuclear-states.json" | relURL }}" data-ame="{{ "data/ame2020.json" | relURL }}" data-labels="{{ $L | jsonify }}">
+  data-catalogue="{{ "data/nuclear-states2026.json" | relURL }}" data-ame="{{ "data/ame2026.json" | relURL }}" data-catalogue-2020="{{ "data/nuclear-states.json" | relURL }}" data-ame-2020="{{ "data/ame2020.json" | relURL }}" data-labels="{{ $L | jsonify }}">
   <div class="zg-cal-bar">
     <button type="button" class="zg-btn zg-btn-ghost zg-cal-toggle" data-cal="toggle" aria-expanded="false" aria-controls="{{ $id }}">⚙ {{ $L.title }} <span class="zg-cal-badge">{{ $L.off }}</span></button>
     <p class="zg-cal-out" aria-live="polite"></p>
@@ -21,12 +21,14 @@
     <div class="zg-cal-dialog-status zg-small" role="status"></div>
     <div class="g-opts-row">
       <label>{{ $L.preset }} <select name="cal-preset"><option value="jyfltrap" selected>{{ $L.preset_jyfl }}</option><option value="custom">{{ $L.custom }}</option></select></label>
-      <label>{{ $L.source }} <select name="cal-source"><option value="ame" selected>AME2020</option><option value="nubase">NUBASE2020</option></select></label>
+      <label>{{ $L.evaluation_label }} <select name="cal-evaluation" aria-label="{{ $L.evaluation_label }}"><option value="2026" selected>AME2026 + NUBASE2026</option><option value="2020">AME2020 + NUBASE2020</option></select></label>
+      <label>{{ $L.source }} <select name="cal-source"><option value="ame" selected>AME2026</option><option value="nubase">NUBASE2026</option></select></label>
       <label>{{ $L.mode }} <select name="cal-mode"><option value="fixed-minus" selected>{{ $L.fixed }}</option><option value="ideal">{{ $L.ideal }}</option></select></label>
       {{- if .choose }}<label>{{ $L.trap_used }} <select name="cal-trap"><option value="1"{{ if eq $trap "1" }} selected{{ end }}>{{ $L.trap1 }}</option><option value="2"{{ if eq $trap "2" }} selected{{ end }}>{{ $L.trap2 }}</option></select></label>
       {{- else }}<span class="zg-muted zg-small">{{ $L.trap_used }}: {{ if eq $trap "1" }}{{ $L.trap1 }}{{ else }}{{ $L.trap2 }}{{ end }}</span>{{ end }}
     </div>
     <p class="zg-muted zg-small zg-cal-example">ⓘ {{ $L.example }}</p>
+    <p class="zg-muted zg-small" data-cal-edition-status aria-live="polite">AME2026 + NUBASE2026 · {{ $L.ion_mass_limit }}</p>
     <details class="g-hints"><summary>{{ $L.step_help }}</summary><p>{{ $L.step_hint }}</p><div class="g-opts-row">
       <label>{{ $L.frequency_step }} <select name="cal-frequency-step">{{ range slice "1" "0.1" "0.001" "0.000001" }}<option value="{{ . }}">{{ . }} Hz</option>{{ end }}</select></label>
       <label>{{ $L.uncertainty_step }} <select name="cal-uncertainty-step">{{ range slice "0.001" "0.000001" "0.1" "1" }}<option value="{{ . }}">{{ . }} Hz</option>{{ end }}</select></label>
