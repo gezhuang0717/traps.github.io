@@ -12,6 +12,33 @@ test('the four stated voltage conventions produce the same field and q',()=>{
  for(const bad of [NaN,Infinity,-1,'150',null])assert.throws(()=>H.toRodPeak(bad));
  assert.throws(()=>H.toRodPeak(150,'Vpp'));assert.throws(()=>H.fromRodPeak(Number.MAX_VALUE,'differential-pp'));
 });
+test('trajectory presets invert the canonical Mathieu conversion in every voltage convention',()=>{
+ for(const voltage_convention of Object.keys(H.factors))for(const [a,q] of [[0,.12],[-.015,.3],[.025,.55],[0,1.12],[0,0]]){
+  const input={mass_u:132.904903,charge:2,r0_mm:4.2,f_MHz:1.4,a,q,voltage_convention};
+  const v=H.voltagesForPoint(input);
+  const p=M.parameters(input.mass_u,input.charge,v.U_V,H.toRodPeak(v.V_input_V,voltage_convention),input.r0_mm,input.f_MHz);
+  close(p.a,a);close(p.q,q);close(v.V_input_V,v.V_rod_peak_V*H.factors[voltage_convention]);
+ }
+ for(const input of [{a:0,q:-.3},{a:NaN,q:.3},{a:0,q:Infinity}])
+  assert.throws(()=>H.voltagesForPoint({...point,...input}));
+});
+test('physical edits change Mathieu parameters and ideal trajectory coordinates after a preset',()=>{
+ const X=require('../static/js/rfq-extended-core.js');
+ const baseline={mass_u:100,charge:1,r0_mm:10,f_MHz:.7,a:.01,q:.3};
+ const voltage=H.voltagesForPoint(baseline);
+ const run=input=>{
+  const p=M.parameters(input.mass_u,input.charge,input.U_V,input.V_rod_peak_V,input.r0_mm,input.f_MHz);
+  return{p,rows:X.motion({a:p.a,q:p.q,r0_mm:input.r0_mm,cycles:8,x_mm:1,y_mm:.4,
+    z_mm:0,vx_mm_per_tau:0,vy_mm_per_tau:0,vz_mm_per_tau:0,phase_rad:0,steps_per_rf_cycle:128}).samples};
+ };
+ const physical={...baseline,...voltage},first=run(physical);
+ for(const [key,value,ratio] of [['V_rod_peak_V',voltage.V_rod_peak_V*1.5,1.5],['r0_mm',12,100/144],['f_MHz',1, .49],['mass_u',150,2/3],['charge',2,2]]){
+  const changed=run({...physical,[key]:value});close(changed.p.q,first.p.q*ratio);
+  assert.ok(changed.rows.slice(1).some((row,i)=>Math.abs(row.x_mm-first.rows[i+1]?.x_mm)>1e-4),key+' must affect x(t)');
+ }
+ const dc=run({...physical,U_V:voltage.U_V*2});close(dc.p.a,first.p.a*2);close(dc.p.q,first.p.q);
+ assert.ok(dc.rows.slice(1).some((row,i)=>Math.abs(row.y_mm-first.rows[i+1]?.y_mm)>1e-4));
+});
 test('first-order uncertainty agrees with analytic scaling and independent finite differences',()=>{
  const sigma={mass_u:.1,V_rod_peak_V:1.5,r0_mm:.02,f_MHz:.0007};
  const r=H.uncertainty(point,sigma);

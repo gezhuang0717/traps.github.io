@@ -17,6 +17,7 @@ on:
       - 'tests/ame2026_chart.test.cjs'
       - 'tests/chart2026_cinema_browser.py'
       - 'tests/workbench_2026_browser.py'
+      - 'tests/rfq_controls_browser.py'
       - 'tests/workbench_2026_catalogue.test.cjs'
       - 'static/js/workbenches.js'
       - 'static/js/calibration.js'
@@ -92,6 +93,8 @@ jobs:
         run: python tests/chart2026_cinema_browser.py
       - name: Real Chromium Penning, MR-TOF and calibration year switching and m/q CSV
         run: python tests/workbench_2026_browser.py
+      - name: Real Chromium RFQ physical controls and synchronized trajectories
+        run: python tests/rfq_controls_browser.py
       - name: Prove AME2026 chart loads before delayed evaluated rct1/rct2, then hydrates
         run: python tests/chart_progressive_browser.py
       - name: Databases lookup current/archival evaluation and other tab controls

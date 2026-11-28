@@ -175,7 +175,8 @@ def motion_workflows(page, root, evidence):
         page.wait_for_function("([q])=>Math.abs(Number(document.querySelector('[name=\"ms-q\"]').value)-q)<1e-12", arg=[q])
         wait_scene(panel, 'motion')
         saved = model(page, root, 'motion', name, evidence)
-        assert saved['inputs']['ms-mode'] == 'direct'
+        assert saved['inputs']['ms-mode'] == 'voltage'
+        assert saved['result']['shared']['V_rod_peak_V'] > 0
         assert abs(saved['result']['shared']['q'] - q) < 1e-12
         if name == 'flight':
             samples = saved['result']['samples']; z0 = samples[0]['z_mm']; vz = samples[0]['vz_mm_per_us']

@@ -135,9 +135,10 @@
     scanLabels(); queueAll();
   }
   function motionPreset(name) {
+    try {
     const r0 = value('ms-r0'), f = value('ms-f');
-    if (!(r0 > 0 && f > 0)) return;
-    const p = { 'ms-geometry': 'linear', 'ms-mode': 'direct', 'ms-a': 0, 'ms-q': .25,
+    if (!(r0 > 0 && f > 0)) throw Error('r₀ / f');
+    const p = { 'ms-geometry': 'linear', 'ms-mode': 'voltage', 'ms-a': 0, 'ms-q': .25,
       'rx-cycles': 48, 'rx-steps': 128, 'rx-x': .1*r0, 'rx-y': .04*r0,
       'rx-z': 0, 'rx-vx': 0, 'rx-vy': 0, 'rx-vz': 0, 'rx-phase': 0, 'rx-motion-view': 'filtered' };
     if (name === 'gentle') p['ms-q'] = .12;
@@ -146,7 +147,12 @@
     if (name === 'flight') Object.assign(p, { 'ms-q': .3, 'rx-cycles': 24, 'rx-z': -2*r0, 'rx-vz': 4*r0*f/24, 'rx-motion-view': 'spatial' });
     if (name === 'phases') Object.assign(p, { 'ms-q': .4, 'rx-cycles': 24, 'rx-motion-view': 'comparison' });
     if (name === 'unstable') Object.assign(p, { 'ms-q': 1.05, 'rx-cycles': 24, 'rx-motion-view': 'orbit' });
+    const voltage=H.voltagesForPoint({mass_u:value('ms-mass'),charge:value('ms-charge'),
+      a:p['ms-a'],q:p['ms-q'],r0_mm:r0,f_MHz:f,
+      voltage_convention:field('ms-voltage-convention').value});
+    p['ms-U']=voltage.U_V;p['ms-V']=voltage.V_input_V;
     applyInputs(p);
+    } catch (_) { render('motion'); }
   }
   function render(kind) {
     const out = root.querySelector('[data-rfx-output="' + kind + '"]');
@@ -175,7 +181,12 @@
           vx_mm_per_us: r.vx_mm_per_tau * Math.PI * s.fMHz, vy_mm_per_us: r.vy_mm_per_tau * Math.PI * s.fMHz,
           vz_mm_per_us: r.vz_mm_per_tau * Math.PI * s.fMHz }));
         rows = physicalRows(run.samples);
-        report = { ...run, transit, shared: { mass_u: s.mass, charge: s.charge, a: s.p.a, q: s.p.q, f_MHz: s.fMHz }, samples: rows };
+        report = { ...run, transit, shared: { mass_u: s.mass, charge: s.charge, a: s.p.a, q: s.p.q,
+          f_MHz: s.fMHz,r0_mm:s.r0,mode:s.direct?'direct':'voltage',
+          U_V:s.direct?null:value('ms-U'),U_rod_DC_V:s.direct?null:value('ms-U'),
+          V_rod_peak_V:s.rodPeak,V_input_V:s.direct?null:value('ms-V'),
+          voltage_convention:field('ms-voltage-convention').value,
+          mass_source:root.zgRFQSource?.()||{label:root.querySelector('[data-ms-source]')?.textContent||''}}, samples: rows };
         metrics(out, [[msg('current'), run.alive ? msg('yes_ideal') : msg('no_loss'), run.alive ? 'ok' : 'warn'],
           ['a', s.p.a], ['q', s.p.q], [msg('first_loss'), run.loss_cycle ?? msg('none_observed')],
           [msg('samples'), rows.length], [msg('integrator'), run.steps_per_rf_cycle], [msg('duration_us'), value('rx-cycles') / s.fMHz],

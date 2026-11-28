@@ -1,0 +1,27 @@
+{{- $zh := hasPrefix site.Language.Lang "zh" -}}
+<fieldset class="rfq-trajectory-controls" data-rfq-shared-controls>
+  <legend>{{ if $zh }}直接调整轨迹参数{{ else }}Adjust trajectory parameters{{ end }}</legend>
+  <div class="zg-form">
+    <label>{{ if $zh }}输入方式{{ else }}Input mode{{ end }} <select data-rfq-shared-field="ms-mode"><option value="voltage">{{ if $zh }}电压 → a、q{{ else }}Voltages → a, q{{ end }}</option><option value="direct">{{ if $zh }}直接输入 a、q{{ else }}Direct a, q{{ end }}</option></select></label>
+    <label>{{ if $zh }}四极直流{{ else }}Quadrupole DC{{ end }} U₀ (V) <input data-rfq-shared-field="ms-U" type="number" step="any"></label>
+    <label>{{ if $zh }}RF 幅值约定{{ else }}RF amplitude convention{{ end }} <select data-rfq-shared-field="ms-voltage-convention"><option value="rod-peak">{{ if $zh }}单杆峰值{{ else }}Single-rod peak{{ end }}</option><option value="rod-pp">{{ if $zh }}单杆峰峰值{{ else }}Single-rod peak-to-peak{{ end }}</option><option value="differential-peak">{{ if $zh }}相邻杆差分峰值{{ else }}Between rod pairs: differential peak{{ end }}</option><option value="differential-pp">{{ if $zh }}相邻杆差分峰峰值{{ else }}Between rod pairs: differential peak-to-peak{{ end }}</option></select></label>
+    <label>{{ if $zh }}RF 幅值{{ else }}RF amplitude{{ end }} (V) <input data-rfq-shared-field="ms-V" type="number" min="0" step="any"></label>
+    <label>{{ if $zh }}孔径半径{{ else }}Aperture radius{{ end }} r₀ (mm) <input data-rfq-shared-field="ms-r0" type="number" min="0.001" step="any"></label>
+    <label>{{ if $zh }}RF 频率{{ else }}RF frequency{{ end }} f (MHz) <input data-rfq-shared-field="ms-f" type="number" min="0.000001" step="any"></label>
+    <label>{{ if $zh }}离子质量{{ else }}Ion mass{{ end }} (u) <input data-rfq-shared-field="ms-mass" type="number" min="0.000001" step="any"></label>
+    <label>{{ if $zh }}电荷态{{ else }}Charge state{{ end }} z <input data-rfq-shared-field="ms-charge" type="number" min="1" max="100" step="1"></label>
+    <label data-rfq-local-direct hidden>a <input data-rfq-shared-field="ms-a" type="number" step="any"></label>
+    <label data-rfq-local-direct hidden>q <input data-rfq-shared-field="ms-q" type="number" min="-12" max="12" step="any"></label>
+  </div>
+  <p class="rfq-active-point" data-rfq-local-point role="status" aria-live="polite"></p>
+  <p class="zg-muted zg-small" data-rfq-local-mode-note></p>
+  <p class="zg-muted zg-small">{{ if $zh }}U₀ 是四极横向直流项，不是轴向或平台电压。a = 8zeU₀/(mr₀²Ω²)，q = 4zeV杆峰值/(mr₀²Ω²)，Ω = 2πf。修改后自动更新轨迹；两页使用相同参数。{{ else }}U₀ is the transverse quadrupole DC term, not an axial or platform voltage. a = 8zeU₀/(mr₀²Ω²), q = 4zeVrod,peak/(mr₀²Ω²), Ω = 2πf. Edits update the trajectories automatically; both tabs share these parameters.{{ end }}</p>
+  <details><summary>{{ if $zh }}从质量评价填入离子{{ else }}Fill ion from evaluated masses{{ end }}</summary>
+    <div class="zg-form">
+      <label>{{ if $zh }}离子{{ else }}Ion{{ end }} <input data-rfq-shared-field="ms-species" type="text" placeholder="133Cs+" maxlength="100"></label>
+      <label>{{ if $zh }}质量与核态评价{{ else }}Mass and state evaluation{{ end }} <select data-rfq-shared-field="ms-evaluation"><option value="2026">AME2026 / NUBASE2026</option><option value="2020">AME2020 / NUBASE2020</option></select></label>
+      <button type="button" class="zg-btn zg-btn-ghost" data-rfq-local-fill>{{ if $zh }}填入离子质量{{ else }}Fill ion mass{{ end }}</button>
+    </div>
+  </details>
+  <p class="zg-muted zg-small" data-rfq-local-source></p>
+</fieldset>

@@ -12,6 +12,15 @@
  function toRodPeak(value,convention='rod-peak'){return nonnegative(value)/factor(convention);}
  function fromRodPeak(value,convention='rod-peak'){const result=nonnegative(value)*factor(convention);if(!finite(result))throw Error('RF voltage range');return result;}
  function conversions(peak){return Object.fromEntries(Object.keys(factors).map(c=>[c,fromRodPeak(peak,c)]));}
+ function voltagesForPoint(input){
+  // Invert the existing ideal-field conversion; presets remain editable in
+  // physical voltage mode and never introduce another trajectory model.
+  if(!finite(input.a)||!finite(input.q)||input.q<0)throw Error('Mathieu preset point');
+  const unit=M.parameters(input.mass_u,input.charge,1,1,input.r0_mm,input.f_MHz);
+  const U_V=input.a/unit.a,V_rod_peak_V=input.q/unit.q;
+  if(!finite(U_V)||!finite(V_rod_peak_V))throw Error('Mathieu preset voltage range');
+  return{U_V,V_rod_peak_V,V_input_V:fromRodPeak(V_rod_peak_V,input.voltage_convention||'rod-peak')};
+ }
  function evaluationSources(year,urls){
   const edition=String(year);
   if(!['2020','2026'].includes(edition))throw Error('nuclear evaluation edition');
@@ -83,6 +92,6 @@
    sensitivities:{mass_u:-1,V_rod_peak_V:1,r0_mm:-2,f_MHz:-2},contributions,
    assumptions:'Independent absolute 1-sigma input uncertainties; charge is exact. Zero sigma means treated as exact. No covariance, geometry-model error, higher-order terms or stability probability. Linearization may fail for large relative errors.'};
  }
- const api={factors,voltageFields,toRodPeak,fromRodPeak,conversions,evaluationSources,normalizeSettings,sourceForInputs,uncertainty};
+ const api={factors,voltageFields,toRodPeak,fromRodPeak,conversions,voltagesForPoint,evaluationSources,normalizeSettings,sourceForInputs,uncertainty};
  host.ZGRFQWorkbench=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

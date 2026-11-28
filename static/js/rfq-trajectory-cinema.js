@@ -26,10 +26,12 @@ function source(){
   const mass=val('ms-mass'),charge=val('ms-charge'),radius=val('ms-r0'),f=val('ms-f');
   if(!(mass>0&&Number.isInteger(charge)&&charge>0&&radius>0&&f>0))throw Error('ion parameters');
   if(field('ms-geometry').value!=='linear')throw Error('four-rod linear geometry required');
-  const p=field('ms-mode').value==='direct'?{a:val('ms-a'),q:val('ms-q')}:
-    M.parameters(mass,charge,val('ms-U'),H.toRodPeak(val('ms-V'),
-      field('ms-voltage-convention').value),radius,f);
-  return{mass,charge,radius,f,p};
+  const mode=field('ms-mode').value,voltage_convention=field('ms-voltage-convention').value;
+  const U_V=mode==='direct'?null:val('ms-U'),V_input_V=mode==='direct'?null:val('ms-V');
+  const V_rod_peak_V=mode==='direct'?null:H.toRodPeak(V_input_V,voltage_convention);
+  const p=mode==='direct'?{a:val('ms-a'),q:val('ms-q')}:
+    M.parameters(mass,charge,U_V,V_rod_peak_V,radius,f);
+  return{mass,charge,radius,f,p,mode,U_V,V_input_V,V_rod_peak_V,voltage_convention};
 }
 function combined(){
   if(!left||!right)return null;
@@ -66,8 +68,11 @@ function render(){
     const data=model.samples.map(t=>Object.assign({},t,{time_us:t.cycle/s.f,
       vx_mm_per_us:t.vx_mm_per_tau*omega,vy_mm_per_us:t.vy_mm_per_tau*omega,
       vz_mm_per_us:t.vz_mm_per_tau*omega}));
-    const report=Object.assign({},model,{samples:data,shared:{mass_u:s.mass,
-      charge:s.charge,a:s.p.a,q:s.p.q,f_MHz:s.f}});
+    const shared={mass_u:s.mass,charge:s.charge,a:s.p.a,q:s.p.q,f_MHz:s.f,
+      r0_mm:s.radius,mode:s.mode,U_V:s.U_V,U_rod_DC_V:s.U_V,V_input_V:s.V_input_V,
+      V_rod_peak_V:s.V_rod_peak_V,voltage_convention:s.voltage_convention,
+      mass_source:root.zgRFQSource?.()||{label:root.querySelector('[data-ms-source]')?.textContent||''}};
+    const report=Object.assign({},model,{samples:data,shared});
     dispose();
     const settings={root,rows:data,report,r0:s.radius,fMHz:s.f,onPreset:preset};
     left=host.ZGRFQMotionView.mount(Object.assign({chart:leftBox,
@@ -77,19 +82,19 @@ function render(){
     player=host.ZGRFQPlayback.mount({container:playerBox,renderFrame:frames,getSVG:combined,
       filename:'rfq-ideal-trajectory-2d3d',durationSeconds:8,
       metadata:{schema:'rfq-cinema-v1',evidence:'ideal Mathieu RK4 and free axial drift, not native SIMION',
-        mass_u:s.mass,charge:s.charge,a:s.p.a,q:s.p.q,r0_mm:s.radius,
-        f_MHz:s.f,cycles,steps:model.steps_per_rf_cycle}});
+        ...shared,cycles,steps:model.steps_per_rf_cycle}});
     const zvals=data.map(d=>d.z_mm),distance=Math.max(...zvals)-Math.min(...zvals);
     status.textContent=L.ready+'; a='+Number(s.p.a.toPrecision(5))+'; q='+Number(s.p.q.toPrecision(5))+
       '; '+L.pts+'='+data.length+'; '+L.flight+'='+Number(distance.toPrecision(5))+' mm; '+
       L.alive+'='+(model.alive?L.yes:L.no);
     warn.textContent=L.warning;result={data,report};panel.dataset.cinemaIteration=String(++count);
-  }catch(error){dispose();status.textContent='';warn.textContent=L.error+': '+error.message;}
+  }catch(error){dispose();result=null;status.textContent='';warn.textContent=L.error+': '+error.message;}
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(render,170);}
 function preset(name){
+  try{
   const r0=val('ms-r0'),f=val('ms-f');
-  const p={'ms-geometry':'linear','ms-mode':'direct','ms-a':0,'ms-q':.3,'rx-cycles':24,
+  const p={'ms-geometry':'linear','ms-mode':'voltage','ms-a':0,'ms-q':.3,'rx-cycles':24,
     'rx-steps':128,'rx-x':.17*r0,'rx-y':.07*r0,'rx-z':0,
     'rx-vx':0,'rx-vy':0,'rx-vz':0,'rx-phase':0};
   if(name==='flight')Object.assign(p,{'rx-z':-2*r0,'rx-vz':4*r0*f/24});
@@ -98,9 +103,14 @@ function preset(name){
   if(name==='strong')Object.assign(p,{'ms-q':.56,'rx-cycles':32});
   if(name==='gentle')Object.assign(p,{'ms-q':.11,'rx-cycles':60});
   if(name==='phases')Object.assign(p,{'ms-q':.40,'rx-phase':Math.PI/2});
+  const voltage=H.voltagesForPoint({mass_u:val('ms-mass'),charge:val('ms-charge'),
+    a:p['ms-a'],q:p['ms-q'],r0_mm:r0,f_MHz:f,
+    voltage_convention:field('ms-voltage-convention').value});
+  p['ms-U']=voltage.U_V;p['ms-V']=voltage.V_input_V;
   for(const [key,value]of Object.entries(p))set(key,value);
   field('ms-mode').dispatchEvent(new Event('change',{bubbles:true}));
   schedule();
+  }catch(error){clearTimeout(timer);dispose();result=null;status.textContent='';warn.textContent=L.error+': '+error.message;}
 }
 panel.addEventListener('click',e=>{
   const button=e.target.closest('[data-rfq-cinema-preset]');
@@ -108,6 +118,7 @@ panel.addEventListener('click',e=>{
   if(e.target.closest('[data-rfq-cinema-run]'))render();
 });
 find('[data-rfq-cinema-left-view]')?.addEventListener('change',render);
+root.addEventListener('rfq:statechange',schedule);
 root.addEventListener('click',e=>{
   if(e.target.closest('[data-local-tab="cinema"]'))setTimeout(render,70);
 });

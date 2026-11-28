@@ -14,6 +14,9 @@
     });
   }
   function sourceIsManual(){source={label:T.manual};if(sourceLabel)sourceLabel.textContent=T.manual;}
+  root.zgRFQSource=()=>H.sourceForInputs(source,{
+    'ms-mass':field('mass').value,'ms-charge':field('charge').value,
+    'ms-evaluation':field('evaluation')?.value||'2026'},T.manual);
   async function fillEvaluatedIon(){
     const current=++ionLookupGeneration,selector=editionURLs(),species=field('species')?.value||'';
     err.textContent=T.loading;
