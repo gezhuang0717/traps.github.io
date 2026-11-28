@@ -16,6 +16,14 @@ on:
       - 'static/css/rfq-*'
       - 'tests/ame2026_chart.test.cjs'
       - 'tests/chart2026_cinema_browser.py'
+      - 'tests/workbench_2026_browser.py'
+      - 'tests/workbench_2026_catalogue.test.cjs'
+      - 'static/js/workbenches.js'
+      - 'static/js/calibration.js'
+      - 'layouts/_partials/zg/measurement-workbench.html'
+      - 'layouts/_partials/zg/calibration-panel.html'
+      - 'data/workbench_labels.yaml'
+      - 'data/calibration_labels.yaml'
       - 'tests/chart_progressive_browser.py'
       - 'tests/public_sections_browser.py'
       - 'tests/games_2026_browser.py'
@@ -55,6 +63,9 @@ jobs:
           node --check static/js/nuclide-chart.js
           node --check static/js/rfq-trajectory-cinema.js
           node --check static/js/physics.js
+          node --check static/js/workbenches.js
+          node --check static/js/calibration.js
+          node --test tests/workbench_2026_catalogue.test.cjs
           node --check static/js/ame-evaluated.js
           node --test tests/ame2026_chart.test.cjs tests/ame_evaluated.test.cjs \
             tests/chain_plot.test.cjs
@@ -79,6 +90,8 @@ jobs:
           for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8770/lab/ >/dev/null && break; sleep 1; done
       - name: Real Chromium checkboxes, actual 2026/2020 dataset switch, 2D/3D motion and mobile
         run: python tests/chart2026_cinema_browser.py
+      - name: Real Chromium Penning, MR-TOF and calibration year switching and m/q CSV
+        run: python tests/workbench_2026_browser.py
       - name: Prove AME2026 chart loads before delayed evaluated rct1/rct2, then hydrates
         run: python tests/chart_progressive_browser.py
       - name: Databases lookup current/archival evaluation and other tab controls

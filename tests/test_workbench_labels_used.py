@@ -21,3 +21,9 @@ def test_plot_engine_is_loaded_before_workbenches():
         html = (ROOT / "layouts/_shortcodes" / page).read_text(encoding="utf8")
         order = [html.index(name) for name in ("js/wb-plot.js", "js/workbenches.js")]
         assert order == sorted(order), page
+        if page == "games.html":
+            # Historical regression: Games advanced MR-TOF/TOF-ICR silently
+            # returned before drawing because FigureStyle was not loaded.
+            fig = html.index("js/figure-style.js")
+            assert fig < html.index("js/wb-plot.js") < html.index("js/workbenches.js")
+
