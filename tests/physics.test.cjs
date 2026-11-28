@@ -52,3 +52,47 @@ test('charge by electron count, negative ions and colon-separated molecules with
  assert.ok(fp.stable&&!fn.stable&&fneg.stable);near(fneg.nz,fp.nz*Math.sqrt(a.ionMassU/c.ionMassU),1e-6);
  near(P.frequency(c,7)/P.frequency(a,7),a.ionMassU/c.ionMassU,1e-12);
 });
+
+test('2026 NUBASE isomer identity and m/q are paired to 2026 AME with correct correlated mass separation',()=>{
+  const states=read('nuclear-states2026.json'),newMass=read('ame2026.json');
+  const current=P.catalogue(states,newMass);
+  assert.equal(current.metadata.mass_edition,'AME2026');
+  assert.equal(current.metadata.state_edition,'NUBASE2026');
+  const ground=current.resolve('133Xe'),isomer=current.resolve('133Xem');
+  assert.ok(isomer.atoms[0].state.source_state_index>0);
+  assert.ok(isomer.atoms[0].state.excitation.value>0);
+  assert.ok(isomer.ionMassU>ground.ionMassU);
+  const stateShift=P.combine([1,isomer.value],[-1,ground.value]);
+  near(stateShift.v*P.C.uKeV,isomer.atoms[0].state.excitation.value,1e-6);
+  const q2=current.resolve('133Xe',{q:2});
+  const rho=P.massToCharge(q2);
+  near(rho.massOverChargeUe,q2.ionMassU/2,1e-14);
+  near(rho.sigmaMassOverChargeUe,q2.e/(2*P.C.uKeV),1e-15);
+  assert.equal(rho.signedCharge,2);
+  assert.match(rho.massEdition,/AME2026/);
+  assert.throws(()=>P.catalogue(states,read('ame2020.json')),/Mixed mass\/state evaluations/);
+  assert.throws(()=>P.catalogue(read('nuclear-states.json'),newMass),/Mixed mass\/state evaluations/);
+});
+test('missing ion-mass uncertainty stays null, charge magnitude and sign remain independent',()=>{
+  const fake={ionMassU:100,q:2,sign:-1,e:null,atoms:[],est:true,uncertainty_extrapolated:true};
+  const rho=P.massToCharge(fake);
+  assert.equal(rho.massOverChargeUe,50);
+  assert.equal(rho.sigmaMassOverChargeUe,null);
+  assert.equal(rho.signedCharge,-2);
+  assert.equal(rho.estimate,true);
+  assert.equal(rho.uncertainty_extrapolated,true);
+  assert.throws(()=>P.massToCharge({...fake,q:0}),/nonzero integer/);
+});
+test('paired AME/NUBASE public asset selection rejects missing and fabricated edition URLs',()=>{
+  const attrs={
+    'data-catalogue':'/data/nuclear-states2026.json',
+    'data-ame':'/data/ame2026.json',
+    'data-catalogue-2020':'/data/nuclear-states.json',
+    'data-ame-2020':'/data/ame2020.json'
+  }, el={getAttribute:key=>attrs[key]||null};
+  const current=P.evaluationSources(el,'2026'),old=P.evaluationSources(el,'2020');
+  assert.deepEqual({...current},{edition:'2026',catalogue:attrs['data-catalogue'],ame:attrs['data-ame'],massEdition:'AME2026',stateEdition:'NUBASE2026'});
+  assert.deepEqual({...old},{edition:'2020',catalogue:attrs['data-catalogue-2020'],ame:attrs['data-ame-2020'],massEdition:'AME2020',stateEdition:'NUBASE2020'});
+  assert.throws(()=>P.evaluationSources(el,'2027'),/Unsupported/);
+  assert.throws(()=>P.evaluationSources({getAttribute:()=>null},'2026'),/Missing paired/);
+});
