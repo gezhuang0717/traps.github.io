@@ -136,12 +136,12 @@
         `<div class="zg-cal-tablewrap"><table class="zg-table"><thead><tr><th>${esc(L.ion)}</th><th>q</th><th>${esc(L.mion)}</th><th>${esc(L.nc1)}</th><th>${esc(L.nc2)}</th><th>σνc (Hz)</th><th>ν+ (Hz)</th><th>ν− (Hz)</th><th>νz (Hz)</th><th>${esc(L.periods)}</th><th>${esc(L.kevhz)}</th><th>${esc(L.tof_rfq)}</th><th>${esc(L.tof_t12)}</th><th>${esc(L.ratio)}</th><th>${esc(L.src)}</th><th>m/|q| (u/e)</th><th>σ(m/q) (u/e)</th></tr></thead><tbody>` +
         computed.map(({ ion, f }) => { const t2 = f.trap2, p = f.periodsUs;
           return `<tr><td>${esc(ion.label)}</td><td>${ion.q}</td><td>${ion.ionMassU.toFixed(9)}${ion.est ? "#" : ""}</td><td>${f.trap1 ? fmt(f.trap1.nc) : "—"}</td><td>${t2 ? fmt(t2.nc) : "—"}</td><td>${t2 ? sig(t2.snc) : "—"}</td><td>${t2 ? fmt(t2.np) : "—"}</td><td>${t2 ? fmt(t2.nm) : "—"}</td><td>${t2 ? fmt(t2.nz) : "—"}</td>` +
-            `<td>${p ? `${fmt(p.axial)} / ${fmt(p.cyclotron)} / ${fmt(p.magnetron)}` : "—"}</td><td>${f.keVperHz == null ? "—" : f.keVperHz.toFixed(2)}</td><td>${fmt(f.tofRfqT1)}</td><td>${fmt(f.tofT1T2)}</td><td>${t2 ? (ref2.nc / t2.nc).toFixed(12) : "—"}</td><td class="zg-muted">${esc(ion.source)}</td><td>${fmt(P.massToCharge(ion).massOverChargeUe,9)}</td><td>${P.massToCharge(ion).sigmaMassOverChargeUe==null?'—':sig(P.massToCharge(ion).sigmaMassOverChargeUe,6)}</td></tr>`; }).join("") +
+            `<td>${p ? `${fmt(p.axial)} / ${fmt(p.cyclotron)} / ${fmt(p.magnetron)}` : "—"}</td><td>${f.keVperHz == null ? "—" : f.keVperHz.toFixed(2)}</td><td>${fmt(f.tofRfqT1)}</td><td>${fmt(f.tofT1T2)}</td><td>${t2 ? (ref2.nc / t2.nc).toFixed(12) : "—"}</td><td class="zg-muted">${esc(ion.source)}${t2?.confinement_reason?" · "+esc(t2.confinement_reason):""}</td><td>${fmt(P.massToCharge(ion).massOverChargeUe,9)}</td><td>${P.massToCharge(ion).sigmaMassOverChargeUe==null?'—':sig(P.massToCharge(ion).sigmaMassOverChargeUe,6)}</td></tr>`; }).join("") +
         `</tbody></table></div><p class="zg-muted zg-small">${esc(dt.traps["2"]?.convention || dt.traps["1"].convention)} · ${esc(dt.mode === "ideal" ? L.ideal : L.fixed)}</p>`;
     }
     function record() {
       if (!on() || !dt) return null;
-      const trap = c => c && { calibrants: c.list.map((x, i) => ({ ion: x.label, q: x.q, signed_charge_e:x.ion.charge, ion_mass_u:x.m, sigma_ion_mass_u:x.ion.e==null?null:x.ion.e/P.C.uKeV, mass_source:x.ion.source, nu_c_Hz: x.nc, sigma_nu_c_Hz: x.snc, nu_minus_Hz: x.nm, sigma_nu_minus_Hz: x.snm, B_T: x.B, sigma_B_T: x.sB, weight: c.weights[i], deviation_ppb: c.ppb[i] })), B_T: c.B, sigma_B_T: c.sB, birge: c.birge };
+      const trap = c => c && { calibrants: c.list.map((x, i) => ({ ion: x.label, q: x.q, signed_charge_e:x.ion.charge, ion_mass_u:x.m, sigma_ion_mass_u:x.ion.e==null?null:x.ion.e/P.C.uKeV, mass_source:x.ion.source, nu_c_Hz: x.nc, sigma_nu_c_Hz: x.snc, nu_minus_Hz: x.nm, sigma_nu_minus_Hz: x.snm, B_T: x.B, sigma_B_T: x.sB, weight: c.weights[i], deviation_ppb: c.ppb[i] })), B_T: c.B, sigma_B_T: c.sB, charge_polarity:c.polarity, birge: c.birge };
       return {model:"JYFLTRAP double Penning trap, calibrant-based frequencies (PyMassScanner ame_legacy)",
         mode:dt.mode,evaluation:edition,mass_edition:catalog.metadata.mass_edition,
         state_edition:catalog.metadata.state_edition,mass_source:dt.source,
@@ -154,6 +154,7 @@
           signed_charge_e:P.massToCharge(ion).signedCharge,
           uncertainty_extrapolated:!!ion.uncertainty_extrapolated,
           extrapolated:!!ion.est,mass_source:ion.source,
+          trap1_confinement_valid:f.trap1?.stable??null,trap2_confinement_valid:f.trap2?.stable??null,confinement_reason:f.trap2?.confinement_reason??f.trap1?.confinement_reason??null,
           trap1_nu_c_Hz: f.trap1?.nc ?? null, trap2_nu_c_Hz: f.trap2?.nc ?? null, trap2_sigma_nu_c_Hz: f.trap2?.snc ?? null, trap2_nu_plus_Hz: f.trap2?.np ?? null, trap2_nu_minus_Hz: f.trap2?.nm ?? null, trap2_nu_z_Hz: f.trap2?.nz ?? null,
           periods_us: f.periodsUs, keV_per_Hz: f.keVperHz, tof_rfq_t1_us: f.tofRfqT1, tof_t1_t2_us: f.tofT1T2 })) };
     }

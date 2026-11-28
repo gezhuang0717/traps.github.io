@@ -95,3 +95,32 @@ test('identical unknown mass cancels in self calibration; real charge-state sens
   assert.equal(P.calibratedPenning(independent,cal).snc,null);
  }
 });
+
+test('calibrated confinement requires matching charge polarity; field-derived cyclotron magnitude remains usable',()=>{
+ const positive=ion('133Cs'),negative=ion('133Cs-');
+ for(const mode of ['fixed-minus','ideal']){
+  const cal=P.trapCalibration([{...CS,ion:positive}],mode),same=P.calibratedPenning(positive,cal),opposite=P.calibratedPenning(negative,cal);
+  assert.equal(same.stable,true);assert.equal(opposite.stable,false);assert.equal(opposite.polarityCompatible,false);
+  assert.equal(opposite.np,null);assert.equal(opposite.nm,null);assert.equal(opposite.nz,null);assert.equal(opposite.snm,null);
+  assert.match(opposite.confinement_reason,/Opposite charge polarity/);near(opposite.nc,P.frequency(negative,cal.B),1e-9);
+  const negativeCal=P.trapCalibration([{...CS,ion:negative}],mode);
+  assert.equal(P.calibratedPenning(negative,negativeCal).stable,true);
+  assert.equal(P.calibratedPenning(positive,negativeCal).stable,false);
+  assert.throws(()=>P.trapCalibration([{...CS,ion:positive},{...CS,ion:negative}],mode),/Mixed charge polarities/);
+  assert.match(cal.convention,/q_signed/);assert.match(cal.convention,/\|q\|/);
+ }
+});
+test('equal-mass opposite charges require reversed DC and have opposite Penning rotation at fixed +B',()=>{
+ // Independent ideal point-charge benchmark: equal inertial mass, opposite q.
+ const positive={q:1,sign:1,ionMassU:100},negative={...positive,sign:-1};
+ const p={x0:0,y0:0,z0:0,rp:.4,rm:1.2,axial:1};
+ const a=P.penning(positive,7,100,.02605),b=P.penning(negative,7,-100,.02605);
+ assert.equal(a.stable,true);assert.equal(b.stable,true);assert.equal(P.penning(negative,7,100,.02605).stable,false);
+ for(const fraction of [.03,.17,.42]){
+  const t=fraction/a.np,pa=P.penningPoint(positive,a,p,t),pb=P.penningPoint(negative,b,p,t);
+  near(pa[1],pb[1],1e-12);near(pa[2],-pb[2],1e-12);near(pa[3],pb[3],1e-12);
+ }
+ assert.ok(P.penningPoint(positive,a,p,.03/a.np)[2]<0);
+ assert.ok(P.penningPoint(negative,b,p,.03/b.np)[2]>0);
+ assert.throws(()=>P.penningPoint(negative,P.penning(negative,7,100,.02605),p,0),/Confined/);
+});

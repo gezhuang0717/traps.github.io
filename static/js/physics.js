@@ -171,6 +171,16 @@
     const nm = np > 0 ? nz * nz / (2 * np) : null;
     return { nc, nz, np, nm, stable, marginal: D === 0 || voltage === 0, convention: "Phi=U0(2z²−x²−y²)/(4d²)" };
   }
+  // B is a positive field magnitude along +z. Both radial mode magnitudes
+  // rotate with signed q: a negative ion reverses their laboratory chirality.
+  function penningPoint(ion, modes, p, time) {
+    if(!modes?.stable)throw Error('Confined Penning modes required for a trajectory.');
+    const sign=ion.sign===-1?-1:1,plus=2*Math.PI*modes.np*time,minus=2*Math.PI*modes.nm*time;
+    return [time,
+      p.x0+p.rp*Math.cos(plus)+p.rm*Math.cos(minus),
+      p.y0-sign*(p.rp*Math.sin(plus)+p.rm*Math.sin(minus)),
+      p.z0+p.axial*Math.cos(2*Math.PI*modes.nz*time)];
+  }
   function mrtof(ions, p) {
     if (!(p.laps >= 0 && Number.isInteger(p.laps)) || !(p.referenceUs > 0 && p.lapUs > 0 && p.widthNs > 0 && p.broadeningNs >= 0 && p.delayUs >= 0)) throw new Error("Invalid MR-TOF time, width or lap count.");
     const norm = ions.reduce((s, i) => s + i.w, 0); if (!(norm > 0)) throw new Error("At least one population must be positive.");
@@ -348,6 +358,9 @@
       const np = nc - nm, nz2 = 2 * np * nm;
       return { ion, label: ion.label, q: ion.q, m, nc, snc, nm, snm, np, nz: Math.sqrt(nz2), k: nz2 * m / ion.q, B, sB: relB == null ? null : B * relB, terms };
     });
+    const polarity=list[0].ion.sign===-1?-1:1;
+    if(list.some(c=>(c.ion.sign===-1?-1:1)!==polarity))
+      throw Error('Mixed charge polarities need separate trap/DC calibrations.');
     const known = list.every(c => c.sB > 0);
     const w = list.map(c => known ? 1 / c.sB ** 2 : 1), W = w.reduce((a, b) => a + b, 0), a = w.map(x => x / W);
     const B = list.reduce((s, c, i) => s + a[i] * c.B, 0);
@@ -364,9 +377,9 @@
     const ppb = list.map(c => (c.B - B) / B * 1e9);
     const chi2 = known && !correlatedMasses && list.length > 1 ? list.reduce((s, c) => s + ((c.B - B) / c.sB) ** 2, 0) : null;
     const k = list.reduce((s, c, i) => s + a[i] * c.k, 0), nm = list.reduce((s, c, i) => s + a[i] * c.nm, 0);
-    return { mode, list, weights: a, B, sB, ppb, chi2, birge: chi2 == null ? null : Math.sqrt(chi2 / (list.length - 1)), k, nm,
+    return { mode, polarity, list, weights: a, B, sB, ppb, chi2, birge: chi2 == null ? null : Math.sqrt(chi2 / (list.length - 1)), k, nm,
       correlatedMasses, uncertaintyModel: "fixed nominal weights; shared mass primitives; independent frequency measurements",
-      convention: "nc ∝ q/m_ion (m_ion = M_atom − q·m_e); ν+ + ν− = νc; ν+² + ν−² + νz² = νc²" };
+      convention: "νc ∝ |q|/m_ion; m_ion = M_atom − q_signed·m_e; binding energies omitted. Confinement transfer requires the calibrant charge polarity at unchanged trap DC; ν+ + ν− = νc; ν+² + ν−² + νz² = νc²" };
   }
   function calibratedPenning(ion, cal) {
     if (!cal || !cal.list) throw new Error("Calibration unavailable.");
@@ -385,11 +398,15 @@
     for(const [id,t]of Object.entries(g))if(Math.abs(t.c)<=8*Number.EPSILON*t.scale)delete g[id];
     const unknown=Object.values(g).some(t=>!numeric(t.e));
     const rel = unknown ? null : Math.sqrt(Object.values(g).reduce((s, t) => s + (t.c * t.e) ** 2, 0) + cal.list.reduce((s, c, i) => s + (b[i] * c.snc / c.nc) ** 2, 0));
+    const polarity=ion.sign===-1?-1:1,calibrantPolarity=cal.polarity??(cal.list[0].ion.sign===-1?-1:1);
+    const polarityCompatible=polarity===calibrantPolarity;
     let np, nm, nz, stable;
-    if (cal.mode === "fixed-minus") { nm = cal.nm; np = nc - nm; nz = np > 0 ? Math.sqrt(2 * np * nm) : NaN; stable = np > nm && nm > 0; }
+    if(!polarityCompatible){np=null;nm=null;nz=null;stable=false;}
+    else if (cal.mode === "fixed-minus") { nm = cal.nm; np = nc - nm; nz = np > 0 ? Math.sqrt(2 * np * nm) : NaN; stable = np > nm && nm > 0; }
     else { const nz2 = cal.k * q / m, D = nc * nc - 2 * nz2; nz = Math.sqrt(nz2); stable = D > 0; np = D >= 0 ? (nc + Math.sqrt(D)) / 2 : null; nm = np > 0 ? nz2 / (2 * np) : null; }
-    const snm = cal.mode === "fixed-minus" ? Math.sqrt(cal.list.reduce((s, c, i) => s + (cal.weights[i] * c.snm) ** 2, 0)) : null;
+    const snm = polarityCompatible && cal.mode === "fixed-minus" ? Math.sqrt(cal.list.reduce((s, c, i) => s + (cal.weights[i] * c.snm) ** 2, 0)) : null;
     return { nc, snc: rel == null ? null : nc * rel, relSigma: rel, np, nm, nz, snm, stable, marginal: false, B: cal.B, mode: cal.mode, calibrated: true,
+      polarity,calibrantPolarity,polarityCompatible,confinement_reason:polarityCompatible?null:"Opposite charge polarity: calibrate the reversed trap DC before transferring confinement modes.",
       keVperHz: m * C.uKeV / nc, convention: cal.convention };
   }
   /* time of flight ∝ √(m/q) relative to a calibrant time (same flight path, same energy per charge) */
@@ -471,6 +488,6 @@
     if (g === 0) return Math.sqrt(A0 * A0 + Dd * t);
     if(2*g*t>700)return Infinity; const e = Math.exp(2 * g * t); return Math.sqrt(Math.max(0, A0 * A0 * e + Dd * Math.expm1(2*g*t) / (2*g)));
   }
-  const api = { C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
+  const api = { C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, penningPoint, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
   host.ZGPhysics = api; if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);

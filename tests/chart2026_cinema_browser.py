@@ -30,7 +30,10 @@ def assert_edition_labels(chart,edition):
         text=canvas.get_attribute("aria-label")
         assert "AME"+edition in text and "AME"+other not in text,text
     archive=chart.locator('a[href="https://www-nds.iaea.org/amdc/ame2020/"]')
-    assert archive.count()==1 and archive.inner_text()=="AME2020 archive"
+    # The source link is inside a collapsed <details>; innerText can be empty
+    # while its DOM content is correct. Assert the preserved text and URL.
+    assert archive.count()==1,archive.count()
+    assert archive.text_content().strip()=="AME2020 archive",archive.text_content()
 
 def await_chart(page,expected):
     root=page.locator("#nuclide-chart")

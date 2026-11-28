@@ -260,7 +260,7 @@
       return `<p>⚙ ${esc(c.list.map(x => x.label).join(", "))} · ${esc(c.mode)} · B = ${fmt(c.B, 10)} T</p><p>${esc(ion.label)}: ` +
         (f.trap1 ? `νc(T1) = ${fmt(f.trap1.nc, 10)} Hz; ` : "") + (t2 ? `νc(T2) = ${fmt(t2.nc, 10)}${t2.snc != null ? ` ± ${fmt(t2.snc, 3)}` : ""} Hz; ν+ = ${fmt(t2.np, 10)} Hz; ν− = ${fmt(t2.nm, 7)} Hz; νz = ${fmt(t2.nz, 8)} Hz; ` : "") +
         (p ? `T(axial/cyc/mag) = ${fmt(p.axial, 4)} / ${fmt(p.cyclotron, 4)} / ${fmt(p.magnetron, 4)} µs; ` : "") + (f.keVperHz != null ? `${fmt(f.keVperHz, 4)} keV/Hz; ` : "") +
-        (f.tofRfqT1 != null ? `TOF RFQ→T1 ${fmt(f.tofRfqT1, 4)} µs; ` : "") + (f.tofT1T2 != null ? `TOF T1→T2 ${fmt(f.tofT1T2, 4)} µs` : "") + `</p>`;
+        (f.tofRfqT1 != null ? `TOF RFQ→T1 ${fmt(f.tofRfqT1, 4)} µs; ` : "") + (f.tofT1T2 != null ? `TOF T1→T2 ${fmt(f.tofT1T2, 4)} µs` : "") + `</p>`+(t2?.confinement_reason?`<p class="g-warn">${esc(t2.confinement_reason)}</p>`:"");
     }
     function tofParameters() { const c = calOf(); return { B: c ? c.B : val("B"), T: val("T") / 1000, scheme: $("scheme").value, calibrated: !!c }; }
     function renderTOF() {
@@ -296,9 +296,9 @@
     function renderPenning() {
       parameters = { B: val("B"), voltage: val("voltage"), d: val("d") / 1000, rp: val("rp"), rm: val("rm"), axial: val("axial"), duration: val("duration") * 1e-6, x0: val("x0"), y0: val("y0"), z0: val("z0") };
       { const c = calOf(); if (c) { parameters.B = c.B; parameters.calibrated = c.list.map(x => x.label).join(", ") + " · " + c.mode; } model = c ? P.calibratedPenning(ions[0], c) : P.penning(ions[0], parameters.B, parameters.voltage, parameters.d); }
-      if (!model.stable) { orbit = []; displayRows = []; draw("trajectory", [], { x: [-1, 1], y: [-1, 1], xlabel: "x (mm)", ylabel: "y (mm)" }); summary.replaceChildren(U.group(model.marginal ? "Marginal confinement" : "Unconfined / invalid ideal-trap parameters", "bad", [], [node("p", "", "νc² − 2νz² > 0, U₀·sign(q) > 0")])); return; }
+      if (!model.stable) { orbit = []; displayRows = []; draw("trajectory", [], { x: [-1, 1], y: [-1, 1], xlabel: "x (mm)", ylabel: "y (mm)" }); summary.replaceChildren(U.group(model.marginal ? "Marginal confinement" : "Unconfined / invalid ideal-trap parameters", "bad", [], [node("p", "", model.confinement_reason || "νc² − 2νz² > 0, U₀·sign(q) > 0")])); return; }
       const count = Math.max(200, Math.ceil(model.np * parameters.duration * 24)); if (count > 60000) throw new Error("Shorten the trajectory duration: at least 24 samples per cyclotron cycle are required.");
-      orbit = Array.from({ length: count + 1 }, (_, i) => { const time = parameters.duration * i / count; return [time, parameters.x0 + parameters.rp * Math.cos(2 * Math.PI * model.np * time) + parameters.rm * Math.cos(2 * Math.PI * model.nm * time), parameters.y0 - parameters.rp * Math.sin(2 * Math.PI * model.np * time) - parameters.rm * Math.sin(2 * Math.PI * model.nm * time), parameters.z0 + parameters.axial * Math.cos(2 * Math.PI * model.nz * time)]; });
+      orbit = Array.from({ length: count + 1 }, (_, i) => P.penningPoint(ions[0],model,parameters,parameters.duration*i/count));
       const nodes = []; if (parameters.calibrated) { const holder = node("div"); holder.innerHTML = calibrationNote(ions[0]); nodes.push(holder); }
       nodes.push(U.group(labels[0], "info", [{ k: "νc", v: fmt(model.nc, 10), u: "Hz", note: "ν+ + ν− = νc" }, { k: "ν+", v: fmt(model.np, 10), u: "Hz", note: T.cyclotron_radius }, { k: "ν−", v: fmt(model.nm, 10), u: "Hz", note: T.magnetron_radius }, { k: "νz", v: fmt(model.nz, 10), u: "Hz", note: T.axial }, { k: "t", v: fmt(parameters.duration * 1e6), u: "µs", note: `${count + 1} samples` }]));
       nodes.push(node("p", "zg-muted zg-small", "ν+² + ν−² + νz² = νc²"), U.fold(T.advanced, node("p", "", T.penning_note)));

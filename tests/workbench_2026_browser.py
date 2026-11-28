@@ -8,6 +8,9 @@ Native SIMION and measured calibration are explicitly out of scope.
 from __future__ import annotations
 import os
 import json
+import math
+import csv
+import io
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -135,6 +138,54 @@ def check_calibrator(page,selector):
         assert not wb.locator('[data-wb=json]').is_disabled()
     print("PASS calibrator",selector,flush=True)
 
+def check_penning_polarity(page):
+    wb=page.locator('#penning-motion')
+    enabled=wb.locator('[name=cal-on]')
+    if enabled.count():enabled.evaluate("(e)=>{e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}))}")
+    def set_control(name,value):
+        wb.locator('.wb-controls [name="'+name+'"]').evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('change',{bubbles:true}))}",value)
+    set_control('duration',0.1)
+    set_control('ion-0','133Cs')
+    set_control('voltage',100)
+    def exported():
+        with page.expect_download(timeout=20000) as download:
+            wb.locator('[data-wb=json]').evaluate('(e)=>e.click()')
+        data=json.loads(Path(download.value.path()).read_text())
+        with page.expect_download(timeout=20000) as download:
+            wb.locator('[data-wb=csv]').evaluate('(e)=>e.click()')
+        rows=list(csv.reader(io.StringIO(Path(download.value.path()).read_text(encoding='utf-8-sig'))))
+        return data,[float(v) for v in rows[2]]
+    positive,a=exported()
+    set_control('ion-0','133Cs-')
+    assert 'Unconfined' in wb.locator('.wb-summary').text_content()
+    assert wb.locator('[data-plot=trajectory]').evaluate('(e)=>e._series.length')==0
+    set_control('voltage',-100)
+    negative,b=exported()
+    assert positive['modelResult']['stable'] and negative['modelResult']['stable']
+    assert a[2]<0<b[2],(a,b)
+    for result,point in [(positive,a),(negative,b)]:
+        p=result['parameters'];f=result['modelResult'];sign=result['ions'][0]['sign'];t=point[0]
+        expected=p['y0']-sign*(p['rp']*math.sin(2*math.pi*f['np']*t)+p['rm']*math.sin(2*math.pi*f['nm']*t))
+        assert math.isclose(point[2],expected,rel_tol=1e-11,abs_tol=1e-12)
+    # Transfer of confinement from unchanged positive-calibrant DC is invalid.
+    cal=wb.locator('[data-cal-panel]')
+    if cal.count():
+        cal.locator('[name=cal-on]').evaluate("(e)=>{e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}")
+        assert 'Opposite charge polarity' in wb.locator('.wb-summary').text_content()
+        cal.locator('[name=cal-on]').evaluate("(e)=>{e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}))}")
+    set_control('ion-0','133Cs');set_control('voltage',100);set_control('duration',50)
+    fancy=page.locator('#penning-motion-fancier')
+    fancy.locator('[name=cal-on]').evaluate("(e)=>{e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}")
+    fancy.locator('.wb-controls [name=ion-0]').evaluate("(e)=>{e.value='133Cs-';e.dispatchEvent(new Event('change',{bubbles:true}))}")
+    assert 'Opposite charge polarity' in fancy.locator('.wb-summary').text_content()
+    with page.expect_download(timeout=20000) as download:
+        fancy.locator('[data-wb=json]').evaluate('(e)=>e.click()')
+    incompatible=json.loads(Path(download.value.path()).read_text())['modelResult']
+    assert incompatible['nc']>0 and incompatible['stable'] is False
+    assert incompatible['np'] is None and incompatible['nm'] is None and incompatible['nz'] is None
+    fancy.locator('.wb-controls [name=ion-0]').evaluate("(e)=>{e.value='133Cs';e.dispatchEvent(new Event('change',{bubbles:true}))}")
+    print('PASS Penning signed rotation, reversed DC and confinement polarity',flush=True)
+
 def check_primary_calculator(page):
     calc=page.locator('[data-cyclotron]')
     year=calc.locator('[name=cyclotron-evaluation]')
@@ -180,6 +231,7 @@ with sync_playwright() as playwright:
         if route=='lab/':check_primary_calculator(page)
         for sel,kind in workbenches:check_workbench(page,sel,kind)
         for sel in calibrators:check_calibrator(page,sel)
+        if route=='lab/':check_penning_polarity(page)
         page.screenshot(path=str(ART/('ame2026-'+route.strip('/')+'-workbenches.png')),
                         animations='disabled')
         assert not errors,errors
