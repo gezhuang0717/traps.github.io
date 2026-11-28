@@ -91,6 +91,18 @@ test('2026−2020 evaluation comparison has real localised quantities and no fab
  assert.match(script,/Cross-edition covariance unavailable/);
  assert.match(script,/e:null/,'Mass differences are not assigned fake uncertainties');
 });
+test('the 2026 colour-combobox never rewrites AME2026 − AME2020 as AME2026 − AME2026',()=>{
+ const script=fs.readFileSync(path.join(root,'static/js/nuclide-chart.js'),'utf8');
+ assert.match(script,/if\(key==='m_dame20'\)continue;/,
+   'Two-edition label must be excluded from single-edition global replacement');
+ const labels=fs.readFileSync(path.join(root,'data/nuclide_chart_labels.yaml'),'utf8');
+ const values=[...labels.matchAll(/^  m_dame20: "([^"]+)"/gm)].map(x=>x[1]);
+ assert.equal(values.length,6);
+ for(const value of values){
+   assert.match(value,/AME2026.*AME2020/);
+   assert.doesNotMatch(value,/AME2026.*AME2026/);
+ }
+});
 test('changes to user-adopted measured masses invalidate automatic colour range and derived cache',()=>{
  const script=fs.readFileSync(path.join(root,'static/js/nuclide-chart.js'),'utf8');
  assert.match(script,/src = s; memo\.clear\(\); autoCache\.clear\(\); dripCache\.clear\(\)/);

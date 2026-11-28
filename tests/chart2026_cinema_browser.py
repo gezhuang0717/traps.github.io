@@ -86,7 +86,12 @@ with sync_playwright() as p:
     # AME2026 versus AME2020 uses the *actual* archived ground-mass table,
     # not an empty metadata-only edition list or an assumed mass covariance.
     colours=chart.locator('[name=nc-colour]')
-    assert colours.locator('option[value=dame20]').count()==1
+    option=colours.locator('option[value=dame20]')
+    assert option.count()==1
+    option_label=option.inner_text()
+    assert 'AME2026' in option_label and 'AME2020' in option_label,option_label
+    assert 'AME2026 − AME2026' not in option_label,option_label
+    assert 'AME2026 - AME2026' not in option_label,option_label
     colours.select_option('dame20')
     page.wait_for_function(
         "()=>{const x=document.querySelector('#nuclide-chart .nc-edhint');"

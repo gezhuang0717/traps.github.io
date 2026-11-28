@@ -3,6 +3,34 @@
   if (host.ZGPhysics) { if (typeof module !== "undefined" && module.exports) module.exports = host.ZGPhysics; return; }
   const C = Object.freeze({ uKeV: 931494.10242, uKg: 1.66053906660e-27, electronU: 5.48579909065e-4, e: 1.602176634e-19, version: "CODATA2018/AME2020" });
   const FWHM = 2 * Math.sqrt(2 * Math.log(2));
+  /* One physical evaluation applies to both ground-state masses and isomer
+     excitation energies. The URL parameter is the same as Chart of Nuclides.
+     A missing 2020 asset must cause a visible error, never a silent 2026 mix. */
+  function evaluationSources(el, year = '2026') {
+    const edition=String(year);
+    if(!['2020','2026'].includes(edition))throw Error('Unsupported AME/NUBASE edition: '+edition);
+    const suffix=edition==='2020'?'-2020':'';
+    const catalogue=el.getAttribute('data-catalogue'+suffix),ame=el.getAttribute('data-ame'+suffix);
+    if(!catalogue||!ame)throw Error('Missing paired '+edition+' AME/NUBASE source URLs');
+    return Object.freeze({edition,catalogue,ame,massEdition:'AME'+edition,stateEdition:'NUBASE'+edition});
+  }
+  /* |q| is in elementary-charge units. For TOF the relevant quantity is
+     m/|q/e| in u per elementary charge; sign is reported separately.
+     Published mass covariance is not silently assigned zero. */
+  function massToCharge(ion){
+    if(!ion||!(ion.ionMassU>0)||!Number.isInteger(ion.q)||ion.q<=0)
+      throw Error('Positive ion mass and nonzero integer |q/e| required');
+    const sigmaMassU=ion.e==null?null:ion.e/C.uKeV;
+    return {
+      massOverChargeUe:ion.ionMassU/ion.q,
+      sigmaMassOverChargeUe:sigmaMassU==null?null:sigmaMassU/ion.q,
+      ionMassU:ion.ionMassU,sigmaIonMassU:sigmaMassU,
+      signedCharge:ion.sign===-1?-ion.q:ion.q,
+      massEdition:ion.atoms?.map(a=>a.source).join('; ')||ion.source||'',
+      estimate:!!ion.est,uncertainty_extrapolated:!!ion.uncertainty_extrapolated,
+      uncertainty_model:'AME ground mass + NUBASE E*: diagonal primitive covariance; ionization and binding energies omitted'
+    };
+  }
   const numeric = x => typeof x === "number" && Number.isFinite(x);
   function primitive(id, v, e, est = false, sigmaEst = false) { return { v, e, est, sigmaEst, offset: 0, terms: { [id]: { c: 1, e, v, est, sigmaEst } } }; }
   function combine(...terms) {
@@ -31,6 +59,9 @@
   function catalogue(data, ameData) {
     const massEdition=/AME2026/i.test(ameData?.metadata?.name||ameData?.source||'')?'AME2026':'AME2020';
     const stateEdition=/NUBASE2026/i.test(data?.source?.name||'')?'NUBASE2026':'NUBASE2020';
+    if(massEdition.slice(3)!==stateEdition.slice(6))
+      throw Error('Mixed mass/state evaluations: '+massEdition+' with '+stateEdition+
+        '. Choose matching AME/NUBASE year.');
     const states = new Map(data.states.map(s => [s.id, s])), groups = new Map(), ground = new Map();
     data.states.forEach(s => { const k = s.element.toLowerCase() + s.A; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); if (!s.source_state_index) ground.set(k, s); });
     const ame = new Map(ameData.rows.map(r => [r[2].toLowerCase() + r[1], r]));
@@ -435,6 +466,6 @@
     if (g === 0) return Math.sqrt(A0 * A0 + Dd * t);
     if(2*g*t>700)return Infinity; const e = Math.exp(2 * g * t); return Math.sqrt(Math.max(0, A0 * A0 * e + Dd * Math.expm1(2*g*t) / (2*g)));
   }
-  const api = { C, FWHM, numeric, primitive, combine, constant, pairingIndicator, catalogue, load, frequency, penning, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
+  const api = { C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
   host.ZGPhysics = api; if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);

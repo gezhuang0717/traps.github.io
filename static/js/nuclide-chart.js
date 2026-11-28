@@ -39,6 +39,10 @@
   const T = JSON.parse(root.dataset.labels || "{}");
   for(const key of Object.keys(T)){
     if(typeof T[key]!=='string')continue;
+    // This key intentionally names TWO distinct evaluations. Replacing every
+    // occurrence of AME2020 would produce the false "AME2026 − AME2026" label.
+    // The 2020 chart does not offer this 2026−2020 comparison.
+    if(key==='m_dame20')continue;
     T[key]=evaluationYear==='2026'?
       T[key].replaceAll('AME2020','AME2026').replaceAll('NUBASE2020','NUBASE2026'):
       T[key].replaceAll('AME2026','AME2020').replaceAll('NUBASE2026','NUBASE2020');
