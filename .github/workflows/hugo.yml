@@ -152,9 +152,9 @@ jobs:
           path: public
   deploy:
     needs: validate
-    # Owner request 2026-11-23: traps must not publish a public Pages website.
-    # Validation remains available; only the public main site and IGISOL may deploy.
-    if: always() && github.repository != 'gezhuang0717/traps.github.io' && (github.repository == format('{0}/{0}.github.io', github.repository_owner) || github.repository == 'gezhuang0717/igisol.github.io') && github.ref == 'refs/heads/main' && needs.validate.result == 'success' && github.event_name != 'pull_request'
+    # Owner requested re-enabling traps GitHub Pages on 2026-11-28.
+    # Publish only the validated main branch. Keep privacy, data and link gates.
+    if: always() && (github.repository == format('{0}/{0}.github.io', github.repository_owner) || github.repository == 'gezhuang0717/igisol.github.io' || github.repository == 'gezhuang0717/traps.github.io') && github.ref == 'refs/heads/main' && needs.validate.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
