@@ -92,6 +92,175 @@
       "verification_status": "feed-collected"
     },
     {
+      "date": "2026-12-01",
+      "type": "preprint",
+      "title": "Structural response of $^{64}$Ge and $^{130}$Cd to superstrong magnetic fields: A covariant density functional study",
+      "summary": "I. Mavroudis et al. — Superstrong magnetic fields, potentially present in magnetars or transient astrophysical events, break time-reversal symmetry and may modify single-particle levels and bulk nuclear structure. We investigate the magnetic response of $^{64}$Ge and…",
+      "url": "https://arxiv.org/abs/2611.41152v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "arxiv": "2611.41152v1",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "news",
+      "title": "Could gravity ever be flipped? New study suggests it could be possible—in the quantum realm",
+      "summary": "Fundamentally, gravity attracts. But what if it could repel? A new paper published Dec. 1 in Physical Review A suggests this could be possible. The idea relies on the phenomenon of quantum superposition, where a particle can exist in a combination of two different locations at…",
+      "url": "https://phys.org/news/2026-12-gravity-flipped-quantum-realm.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-01",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "news",
+      "title": "Sound intuition: How the brain uses familiar sound patterns to make sense of unseen events",
+      "summary": "When you hear an unexpected thump from another room, you might have a good idea of what's happened, even without looking. A ball bounced against the wall sounds different from a plate falling to the floor, and it's not hard to tell which is which. You can probably even guess at…",
+      "url": "https://phys.org/news/2026-12-intuition-brain-familiar-patterns-unseen.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-01",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "news",
+      "title": "By thinking laterally, scientists create new, inexpensive infrared sensor",
+      "summary": "Sometimes, a step to the side is what you need to move forward. A new study from University of Chicago chemists shows a new way to make surprisingly efficient infrared light sensors using quantum dots—by arranging the components side by side rather than stacking them vertically.",
+      "url": "https://phys.org/news/2026-12-laterally-scientists-inexpensive-infrared-sensor.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-01",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "news",
+      "title": "Dark matter could have its own periodic table",
+      "summary": "Dark matter is thought to make up around 85% of all the matter in the universe, but its true nature still eludes astronomers after decades of searching. One possible answer comes from the \"Mirror Twin Higgs\" model. Originally suggested to explain why the Higgs boson is so much…",
+      "url": "https://phys.org/news/2026-11-dark-periodic-table.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-01",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "news",
+      "title": "A new portable technology for faster detection of respiratory viruses",
+      "summary": "Rapid, reliable detection of respiratory viruses is essential for controlling infectious diseases and responding to future outbreaks. Polymerase chain reaction (PCR) is widely recognized as a reliable method for identifying viruses, but conventional PCR systems often require…",
+      "url": "https://phys.org/news/2026-11-portable-technology-faster-respiratory-viruses.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "paper",
+      "title": "Experimental Demonstration of the Timelike Unruh Effect with a Trapped-Ion System",
+      "summary": "Author(s): Zhenghao Luo, Yi Li, Xingyu Zhao, Zihan Xie, Zehua Tian, and Yiheng Lin A phenomenon thought for decades to require an unattainable acceleration has been reproduced by modulating the internal clock of a trapped ion. [Phys. Rev. Lett. 137, 230201] Published Mon Nov…",
+      "url": "http://link.aps.org/doi/10.1103/fckc-3kbv",
+      "source": "Physical Review Letters — traps, masses & astrophysics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "paper",
+      "title": "Solid-State Nuclear Clock Based on VUV Absorption Spectroscopy of $^{229}\\mathrm{Th}$",
+      "summary": "Author(s): Pengfei Wang, Xu-Fei Yin, Hanlin Wang, Jinming Liu, Qichen Qin, Zhouzhi Tan, Chengrun Leng, Mingxuan Zhang, Zixuan Li, Wenxin Bu, Xuan Fan, Yihang Liu, Kjeld Beeks, Luca Toscani De Col, Benedikt Gerstenecker, Sebastian Lahs, Meng Wang, Tung-Hsun Chung, Yong-Heng Huo,…",
+      "url": "http://link.aps.org/doi/10.1103/kpbs-7d6l",
+      "source": "Physical Review Letters — traps, masses & astrophysics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "paper",
+      "title": "Evolution of chiral geometry along the odd-odd $^{74–84}\\mathrm{Rb}$ isotopic chain: A triaxial projected shell model analysis",
+      "summary": "Author(s): Meena Sharma, Aneeqa Basheer, Manvi Rajput, Suram Singh, Naresh Sharma, G. H. Bhat, S. Jehangir, Arun Bharti, and J. A. Sheikh The positive-parity rotational bands in odd-odd $^{74–84}\\mathrm{Rb}$ isotopes are investigated within the framework of the triaxial…",
+      "url": "http://link.aps.org/doi/10.1103/wcsg-lzkz",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "paper",
+      "title": "Tilted geometry of the pion emission source in $\\mathrm{Au}+\\mathrm{Au}$ collisions in the beam energy scan at the BNL Relativistic Heavy Ion Collider",
+      "summary": "Author(s): B. E. Aboona et al. (STAR Collaboration) We present the first systematic measurement of the tilt of the pion emission source in relativistic $\\mathrm{Au}+\\mathrm{Au}$ collisions at center-of-mass energies per nucleon pair, $\\sqrt{{s}_{\\mathrm{NN}}}=7.7$, 14.5, 17.3,…",
+      "url": "http://link.aps.org/doi/10.1103/zzcf-hysy",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "paper",
+      "title": "$^{3}\\mathrm{He}(α,γ)^{7}\\mathrm{Be} γ$-ray angular distribution: Measured, and calculated by effective field theory",
+      "summary": "Author(s): S. Turkat et al. The $^{3}\\mathrm{He}(α,γ)^{7}\\mathrm{Be}$ reaction takes place in several distinct astrophysical scenarios. First, in solar hydrogen burning, $^{3}\\mathrm{He}(α,γ)^{7}\\mathrm{Be}$ controls the competition between the $\\mathit{pp}$-I chain, on the one…",
+      "url": "http://link.aps.org/doi/10.1103/f2lz-s7l7",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-11-30",
+      "collected_at": "2026-12-01",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-11-30",
       "type": "preprint",
       "title": "Kilonova Signatures of Nuclear Mass Model and Composition Variations",
@@ -11447,7 +11616,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-01T06:05:06+00:00",
+    "checked_at": "2026-12-01T18:05:43+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -11458,7 +11627,7 @@
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 1,
+        "matched": 2,
         "new": 1
       },
       {
@@ -11488,14 +11657,14 @@
       {
         "source": "Physical Review Letters — traps, masses & astrophysics",
         "status": "PASS",
-        "matched": 0,
-        "new": 0
+        "matched": 2,
+        "new": 2
       },
       {
         "source": "Physical Review C",
         "status": "PASS",
-        "matched": 9,
-        "new": 0
+        "matched": 11,
+        "new": 3
       },
       {
         "source": "Nature Physics",

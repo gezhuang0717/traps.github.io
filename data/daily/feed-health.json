@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T06:05:06+00:00",
+  "checked_at": "2026-12-01T18:05:43+00:00",
   "feeds": [
     {
       "source": "arXiv — ion traps & mass spectrometry",
@@ -10,7 +10,7 @@
     {
       "source": "arXiv — nuclear masses, Q-values & astrophysics",
       "status": "PASS",
-      "matched": 1,
+      "matched": 2,
       "new": 1
     },
     {
@@ -40,14 +40,14 @@
     {
       "source": "Physical Review Letters — traps, masses & astrophysics",
       "status": "PASS",
-      "matched": 0,
-      "new": 0
+      "matched": 2,
+      "new": 2
     },
     {
       "source": "Physical Review C",
       "status": "PASS",
-      "matched": 9,
-      "new": 0
+      "matched": 11,
+      "new": 3
     },
     {
       "source": "Nature Physics",
