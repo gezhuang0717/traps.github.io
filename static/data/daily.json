@@ -143,6 +143,111 @@
       "verification_status": "feed-collected"
     },
     {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "Modeling Radiation Damage in Nuclear Fusion Reactors",
+      "summary": "Author(s): Michael Schirber Researchers have created a fusion-reactor model that helps to identify the effects of neutron irradiation on structural components. [Physics 19, s155] Published Thu Dec 03, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.s155",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "X Rays Expose Entanglement",
+      "summary": "Author(s): Ryan Wilkinson Experiments establish x-ray spectroscopy as a new way to investigate many-body quantum entanglement in solids. [Physics 19, s156] Published Thu Dec 03, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.s156",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "Researchers engineer giant atom that reshapes how light and matter interact",
+      "summary": "Researchers at EPFL have demonstrated the first \"giant atom\" in a controlled light environment, opening new possibilities for quantum simulation, quantum communication and the study of complex light-matter interactions.",
+      "url": "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "Microscopy in extreme conditions reveals hidden quantum edge channels in a layered crystal",
+      "summary": "Scientists at the U.S. Department of Energy (DOE) Ames National Laboratory have expanded their ability to explore and understand materials that are of interest for potential spintronics and quantum computing applications. Using a custom microscope they developed, the scientists…",
+      "url": "https://phys.org/news/2026-12-microscopy-extreme-conditions-reveals-hidden.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "Breaking the intensity barrier for heavy-ion beams",
+      "summary": "One of the biggest challenges in building a heavy-ion accelerator is that ions of heavy atoms are packed with positive charges. They're the nuclei of atoms—just protons and neutrons—with all their negatively charged electrons stripped away. Without the electrons, those…",
+      "url": "https://phys.org/news/2026-12-intensity-barrier-heavy-ion.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "New strategy enables scalable cryopreservation of therapeutic organoids",
+      "summary": "A newly developed thermodynamics-guided cryopreservation strategy, called CRYSTL, enables large solid organoids to be cryopreserved and recovered with high viability in clinical-grade cryobags. The approach achieved 24-hour recovery viabilities of 86.9% for human liver cell…",
+      "url": "https://phys.org/news/2026-12-strategy-enables-scalable-cryopreservation-therapeutic.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "news",
+      "title": "Ultrathin coatings enable faster, longer-lasting water electrolysis catalysts",
+      "summary": "A research team has developed a technology that simultaneously enhances the performance and durability of water electrolysis catalysts by applying an ultrathin surface coating approximately 5 nanometers (nm) thick. Through a simple surface treatment, the researchers achieved…",
+      "url": "https://phys.org/news/2026-12-ultrathin-coatings-enable-faster-longer.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-04",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-03",
       "type": "preprint",
       "title": "Unified deep neural network for $β$-decay rates and $β$-delayed neutron emission probabilities",
@@ -12340,7 +12445,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-04T02:32:58+00:00",
+    "checked_at": "2026-12-04T06:37:40+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -12352,19 +12457,19 @@
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
         "matched": 5,
-        "new": 1
+        "new": 0
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
         "matched": 8,
-        "new": 1
+        "new": 0
       },
       {
         "source": "APS Physics — news",
         "status": "PASS",
         "matched": 24,
-        "new": 0
+        "new": 2
       },
       {
         "source": "Phys.org — nuclear physics",
@@ -12376,7 +12481,7 @@
         "source": "Physical Review Letters — Nuclear Physics",
         "status": "PASS",
         "matched": 30,
-        "new": 1
+        "new": 0
       },
       {
         "source": "Physical Review Letters — traps, masses & astrophysics",
@@ -12387,8 +12492,8 @@
       {
         "source": "Physical Review C",
         "status": "PASS",
-        "matched": 10,
-        "new": 1
+        "matched": 9,
+        "new": 0
       },
       {
         "source": "Nature Physics",
