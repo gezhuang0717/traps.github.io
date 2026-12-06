@@ -130,7 +130,7 @@
   const surface=window.ZGMassSurface.create(s=>getter(s),{get MEn(){return MEn;},get MEH(){return MEH;},get MEa(){return MEa;}},(s,z,n)=>{const b=MOD[s]?.map.get(key(z,n))?.[1];return b==null?null:{v:b,e:null,est:false};},(z,n,q)=>evaluated?.get(z,n,q));
   const derivedZN=(z,n,s='ame')=>surface.derive(z,n,s);
   /* ME(AME) − ME(model) for the chosen (or default FRDM) model */
-  const modelKey = () => src !== "ame" ? src : MOD.frdm2012 ? "frdm2012" : MOD.frdm1995 ? "frdm1995" : Object.keys(MOD)[0];
+  const modelKey = () => src !== "ame" ? src : "frdm2012";
   const dmod = r => { const mk = modelKey(), a = get(r[0], r[1]), b = mk && getM(mk, r[0], r[1]); return a && b ? { v: a.v - b.v, e: a.e, est: a.est } : null; };
   const decayClass = r => {
     const b = r[10] || "";
@@ -341,6 +341,43 @@
   };
   const pass = r => (r.mo ? filt === "all" : FILTERS[filt][1](r)) && CL.parityOk(r[0], zpar) && CL.parityOk(r[1], npar);
   const allRows = () => src === "ame" ? rows : rows.concat(extraRows);
+  const sourceLabelsByLang={"en":["Mass source (and drip lines)","Color data","Cell coverage","Reference nuclide catalogue","Reference + selected model (model-only cells marked *)","Drip boundaries","Geometry only (N = Z / magic numbers)","r-process: fixed ETFSI literature path","rp-process: illustrative fixed path","crossing segments","no confirmed crossing","model loading / unavailable","Reference data (not a theoretical prediction)","External nuclear-property data","Evaluation comparison","User-supplied values","Residual (reference − model)","Theoretical mass table","Evaluated masses / derived energies","Reference metadata / filters remain tied to the evaluated catalogue. Missing values are not filled from another mass source. Drip lines require a positive-to-nonpositive separation-energy crossing; a table edge is not a drip line."],"zh":["质量来源（及滴线）","颜色数据来源","核素格点范围","评价核素目录","评价目录 + 所选模型（仅模型核素标 *）","滴线来源","仅几何参考（N = Z／幻数）","r 过程：ETFSI 文献固定路径","rp 过程：示意固定路径","交叉线段","无确认零交叉","模型加载中／不可用","评价参考数据（非理论预测）","外部核性质数据","评价版本比较","用户输入值","残差（评价 − 模型）","理论质量表","评价质量／导出能量","参考核性质及筛选仍基于评价目录。缺失值不以其他质量源填充。滴线要求分离能从正变为非正；表格边界不等于滴线。"],"fi":["Massalähde (ja tippurajat)","Värityksen tietolähde","Nuklidien kattavuus","Arvioitu nuklidiluettelo","Viite + valittu malli (vain mallin nuklidit *)","Tippurajat","Vain geometria (N = Z / maagiset luvut)","r-prosessi: kiinteä ETFSI-kirjallisuuspolku","rp-prosessi: havainnollistava kiinteä polku","ylityssegmenttiä","ei vahvistettua nollanylitystä","malli latautuu / ei saatavilla","Viitetiedot (ei teoriaennuste)","Ulkoiset ydinominaisuustiedot","Arviointien vertailu","Käyttäjän arvot","Erotus (viite − malli)","Teoreettinen massataulukko","Arvioidut massat / johdetut energiat","Viitetiedot ja suodattimet perustuvat arvioituun luetteloon. Puuttuvia arvoja ei täytetä toisesta massalähteestä. Tippuraja edellyttää positiivisen erotusenergian muuttumista ei-positiiviseksi."],"de":["Massenquelle (und Abbruchlinien)","Farbdaten","Nuklidabdeckung","Evaluierter Nuklidkatalog","Referenz + gewähltes Modell (reine Modellnuklide *)","Abbruchlinien","Nur Geometrie (N = Z / magische Zahlen)","r-Prozess: fester ETFSI-Literaturpfad","rp-Prozess: illustrativer fester Pfad","Übergangssegmente","kein bestätigter Nulldurchgang","Modell lädt / nicht verfügbar","Referenzdaten (keine Theorievorhersage)","Externe Kerneigenschaftsdaten","Evaluationsvergleich","Benutzerwerte","Residuum (Referenz − Modell)","Theoretische Massentabelle","Evaluierte Massen / abgeleitete Energien","Referenzdaten und Filter bleiben am evaluierten Katalog orientiert. Fehlende Werte werden nicht aus anderen Massenquellen ergänzt. Abbruchlinien erfordern einen Übergang der Separationsenergie von positiv zu nichtpositiv."],"ja":["質量データ源（およびドリップ線）","色のデータ源","核種の範囲","評価済み核種カタログ","評価カタログ＋選択モデル（モデルのみの核種は *）","ドリップ線","幾何学的基準のみ（N = Z／魔法数）","r 過程：ETFSI 文献の固定経路","rp 過程：例示的な固定経路","交差区間","確認されたゼロ交差なし","モデル読込中／利用不可","評価データ（理論予測ではない）","外部核特性データ","評価版の比較","ユーザー入力値","残差（評価 − モデル）","理論質量表","評価質量／導出エネルギー","参照核特性とフィルタは評価カタログに基づきます。欠損値を別の質量源で補完しません。ドリップ線には分離エネルギーの正から非正への交差が必要です。"],"fr":["Source des masses (et limites de liaison)","Source des couleurs","Couverture des nucléides","Catalogue évalué","Référence + modèle sélectionné (nucléides du modèle seul : *)","Limites de liaison","Géométrie uniquement (N = Z / nombres magiques)","Processus r : trajet ETFSI fixe de la littérature","Processus rp : trajet fixe illustratif","segments de croisement","aucun passage par zéro confirmé","modèle en cours de chargement / indisponible","Données de référence (pas une prédiction théorique)","Données externes de propriétés nucléaires","Comparaison des évaluations","Valeurs fournies par l’utilisateur","Résidu (référence − modèle)","Table de masses théoriques","Masses évaluées / énergies dérivées","Les métadonnées et filtres de référence restent liés au catalogue évalué. Les valeurs manquantes ne sont pas complétées par une autre source. Une limite exige un passage de l’énergie de séparation de positive à non positive."]};
+  const sourceLabels=sourceLabelsByLang[(document.documentElement.lang||"en").split("-")[0]]||sourceLabelsByLang.en;
+  function chartSourceInfo(mode,src,edition,modelName,modelReady,labels){
+    let color;
+    if(mode==='eo')color=labels[6];
+    else if(['hl','decay','iso','spinb','year'].includes(mode))color=edition.nubase+' — '+labels[12];
+    else if(['dme','est','precb'].includes(mode))color=edition.ame+' — '+labels[12];
+    else if(['rms','mu','qmom','e2p','be2','beta2e'].includes(mode))color=labels[13];
+    else if(/^dame\d+$/.test(mode))color=labels[14]+' · '+edition.ame+' − AME'+(mode==='dame95'?'1995':'20'+mode.slice(-2));
+    else if(mode==='mine')color=labels[15];
+    else if(['beta2','dmod','dmodb'].includes(mode))color=(mode==='beta2'?labels[17]:labels[16]+' · '+edition.ame)+' · '+modelName+(modelReady?'':' ('+labels[11]+')');
+    else color=src==='ame'?edition.ame+' — '+labels[18]:modelName+' — '+labels[17]+(modelReady?'':' ('+labels[11]+')');
+    return {color,coverage:labels[src==='ame'?3:4],drip:src==='ame'?edition.ame:modelName};
+  }
+  function chartProvenance(){
+    const node=root.querySelector('[data-nc-source-info]');
+    const labels=sourceLabels;
+    const mk=src==='ame'?modelKey():src;
+    const modelName=MOD[mk]?.name||modelIndex?.[mk]?.name||(mk==='frdm2012'?'FRDM2012':mk||'—');
+    const info=chartSourceInfo(mode,src,EDITION,modelName,!!MOD[mk],labels);
+    const active=[...ovl?.querySelectorAll('input[data-drip]:checked,input[data-opt]:checked,input[data-path]:checked')||[]];
+    const parts=[];
+    for(const box of active){
+      const d=box.dataset;
+      if(d.drip){
+        const q=d.drip,name='S'+(q.startsWith('s2')?'₂':'')+(q.endsWith('n')?'ₙ':'ₚ');
+        const n=chartReady&&(src==='ame'||MOD[src])?dripLine(q).length:null;
+        parts.push(name+' = 0: '+(n==null?'…':n+' '+labels[9])+(n===0?' ('+labels[10]+')':''));
+      }else if(d.opt){parts.push(d.opt==='nz'?'N = Z':T.magic_lines);}
+      else if(d.path){parts.push(labels[d.path==='r'?7:8]);}
+    }
+    const overlayText=parts.join(' · ');
+    if(node){node.textContent=labels[1]+': '+info.color+' | '+labels[2]+': '+info.coverage+' | '+labels[5]+': '+info.drip+(overlayText?' | '+overlayText:'');}
+    return labels[1]+': '+info.color+' | '+labels[5]+': '+info.drip+(overlayText?' | '+overlayText:'');
+  }
+
+
   function colour(r) {
     const m=MODES[mode];
     if(mode==='hl'){
@@ -370,7 +407,7 @@
     else if (mode === "eo") legend.innerHTML = [["#0ea5e9", T.fl_ee], ["#f59e0b", T.fl_eo], ["#22c55e", T.fl_oe], ["#ef4444", T.fl_oo]].map(([c, l]) => `<span><i style="background:${c}"></i>${escape(l)}</span>`).join("");
     else if (m.bins) legend.innerHTML = legendItems([...m.bins.list, ...(m.bins.none ? [m.bins.none] : [])].map(([c, l], i) => ({ key: i === m.bins.list.length ? "none" : i, c, l }))) + (m.need && MOD[modelKey()] ? `<span class="nc-mnote">${escape(MOD[modelKey()].name)}</span>` : "");
     else if (classOn && m.v) legend.innerHTML = classLegend(m);
-    else { const bd = bounds(m), numeric = !!m.v, lo = numeric ? rangeLabel(bd.lo) : m.range ? m.range[0] : m.rng ? m.rng[0] : m.lo, hi = numeric ? rangeLabel(bd.hi, true) : m.range ? m.range[1] : m.rng ? m.rng[1] : m.hi; legend.innerHTML = `<span>${lo}</span><span class="nc-ramp${m.div ? " nc-ramp-div" : ""}" style="background:${colourGradient(m)}"></span><span>${hi} ${m.u || ""}</span>` + (m.need || src !== "ame" ? `<span class="nc-mnote">${MOD[modelKey()] ? MOD[modelKey()].name : ""}</span>` : ""); }
+    else { const bd = bounds(m), numeric = !!m.v, lo = numeric ? rangeLabel(bd.lo) : m.range ? m.range[0] : m.rng ? m.rng[0] : m.lo, hi = numeric ? rangeLabel(bd.hi, true) : m.range ? m.range[1] : m.rng ? m.rng[1] : m.hi; legend.innerHTML = `<span>${lo}</span><span class="nc-ramp${m.div ? " nc-ramp-div" : ""}" style="background:${colourGradient(m)}"></span><span>${hi} ${m.u || ""}</span>` + (m.need ? `<span class="nc-mnote">${MOD[modelKey()] ? MOD[modelKey()].name : ""}</span>` : ""); }
     if(mode==='hl')legend.innerHTML+=`<span><i style="background:#111827"></i>${escape(T.stable)}</span><span><i style="background:#e2e8f0"></i>${escape(T.lg_nodata)}</span>`;
      drawStats();
   }
@@ -394,7 +431,7 @@
     for (const r of allRows()) {
       const [x, y] = P(r[0], r[1]);
       if (x < -s || y < -s || x > Wd || y > Hd) continue;
-      const ok = pass(r) && (!iso || iso.has(classOf(r))); c.globalAlpha = ok ? (r.mo ? 0.5 : 1) : 0.1;
+      const ok = pass(r) && (!iso || iso.has(classOf(r))); c.globalAlpha = ok ? (r.mo && (src==="ame" || MODES[mode].f || ["hl","dme","year","rms","mu","qmom","e2p","be2","beta2e","mine"].includes(mode) || mode.startsWith("dame")) ? 0.5 : 1) : 0.1;
       const fill = r.mo && (mode === "decay" || MODES[mode].f) ? "#cbd5e1" : colour(r); c.fillStyle = fill; c.fillRect(x, y, s - (s > 3 ? sc : 0.3), s - (s > 3 ? sc : 0.3));
       if (isoMark && ok && r[11].length && s >= 5 * sc) { const t = Math.min(s * 0.38, 9 * sc), e = s > 3 ? sc : 0.3; c.fillStyle = "#7c3aed"; c.beginPath(); c.moveTo(x + s - e - t, y); c.lineTo(x + s - e, y); c.lineTo(x + s - e, y + t); c.closePath(); c.fill(); }
       if(ok&&s>=10*sc&&measured?.marked(r[0],r[1])){c.strokeStyle="#a71984";c.lineWidth=2*sc;c.strokeRect(x+sc,y+sc,s-3*sc,s-3*sc);}
@@ -409,6 +446,7 @@
     }
     c.globalAlpha = 1;
     drawOverlays(c, v, Hd, sc);
+    if(c===g)chartProvenance();
     [[hover, ink], [pin, "#e5484d"]].forEach(([r, col]) => { if (!r || sc > 1 && r === hover) return; const [x, y] = P(r[0], r[1]); c.strokeStyle = col; c.lineWidth = 2 * sc; c.strokeRect(x - sc, y - sc, s + sc, s + sc); });
     c.fillStyle = sc > 1 ? '#222' : ink; c.font = `${12 * sc}px system-ui`; c.textAlign = "left"; c.fillText("N →", Wd - 36 * sc, Hd - 8 * sc); c.fillText("Z ↑", 6 * sc, 14 * sc);
   }
@@ -607,7 +645,7 @@
       root.querySelector(".nc-mref").innerHTML = s === "ame" ? "" : `${T.modnote} <a href="${MOD[s].url}" target="_blank" rel="noopener">${MOD[s].ref}</a>`;
       drawLegend(); draw(); syncColourControls(); plotChain(); if (pin) showCard(pin);
     };
-    if (s === "ame") go();
+    if (s === "ame") { go(); if(MODES[mode].need&&!MOD[modelKey()])loadModels(modelKey()).then(()=>{drawLegend();draw();}).catch(modelFailure); }
     else {
       if (msel) msel.disabled = true;
       loadModels(s).then(go).catch(() => {
@@ -1378,7 +1416,7 @@
     o.height=h+footer+keyHeight;
     draw(ctx,o.width,h,sc);ctx.fillStyle='#fff';ctx.fillRect(0,h,o.width,footer+keyHeight);
     ctx.fillStyle='#222';ctx.font=(11*sc)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillText(EDITION.ame+' / '+EDITION.nubase+' · '+MODES[mode].label+(MOD[src]?' · '+MOD[src].name:''),8*sc,h+footer/2,o.width-16*sc);
+    ctx.fillText(MODES[mode].label+' · '+chartProvenance(),8*sc,h+footer/2,o.width-16*sc);
     if(E)E.drawKey(ctx,o.width,sc,key,include,true,h+footer);
     return o;
   }, "chart-of-nuclides-"+EDITION.year, 6);
@@ -1456,7 +1494,7 @@
     manualRange=rangeByQuantity.has(mode)?{...rangeByQuantity.get(mode)}:null;
     isolate.clear();isolateMode="";
     const refresh = () => { memo.clear(); drawLegend(); draw(); syncColourControls(); };
-    if (MODES[mode].need && !Object.keys(MOD).length) loadModels().then(refresh).catch(modelFailure);
+    if (MODES[mode].need && !MOD[modelKey()]) loadModels().then(refresh).catch(modelFailure);
     const au = MODES[mode].aux;
     if (au && !AUX[au]) loadAux(au).then(refresh).catch(() => {});
     refresh();
