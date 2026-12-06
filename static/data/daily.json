@@ -1,6 +1,51 @@
 {
   "entries": [
     {
+      "date": "2026-12-06",
+      "type": "news",
+      "title": "Scientists demonstrate elusive rarefaction shock waves that were predicted more than 80 years ago",
+      "summary": "Compression shock waves are a well-known physical phenomenon. Put simply, they involve a sudden, sharp increase in pressure. They occur, for example, around the nose and along the leading edges of the wings of a supersonic aircraft such as the Concorde. Because the aircraft…",
+      "url": "https://phys.org/news/2026-12-scientists-elusive-rarefaction-years.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-06",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "news",
+      "title": "Researchers develop high-gain tunable single-frequency laser amplifier",
+      "summary": "A research team led by professor Zhang Tianshu at the Hefei Institutes of Physical Science of the Chinese Academy of Sciences has developed a single-frequency cascaded fiber–Innoslab hybrid laser amplification system. The system amplifies a 13 mW seed laser to an average output…",
+      "url": "https://phys.org/news/2026-12-high-gain-tunable-frequency-laser.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-06",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "news",
+      "title": "Tiny optical device brings hidden details in human cells into focus by using a metasurface to manipulate light",
+      "summary": "Researchers from the ARC Centre of Excellence for Transformative Meta-Optical Systems (TMOS) at the University of Melbourne, working with colleagues at the Peter MacCallum Cancer Center, have developed an ultrathin optical device that reveals the structure of biological cells,…",
+      "url": "https://phys.org/news/2026-12-tiny-optical-device-hidden-human.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-03",
+      "collected_at": "2026-12-06",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-05",
       "type": "news",
       "title": "Midpoint amplifier could overcome a key barrier to long-distance quantum communication",
@@ -12745,7 +12790,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-05T22:27:34+00:00",
+    "checked_at": "2026-12-06T14:11:28+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -12756,13 +12801,13 @@
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 4,
+        "matched": 3,
         "new": 0
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
-        "matched": 5,
+        "matched": 3,
         "new": 0
       },
       {
@@ -12775,7 +12820,7 @@
         "source": "Phys.org — nuclear physics",
         "status": "PASS",
         "matched": 30,
-        "new": 5
+        "new": 3
       },
       {
         "source": "Physical Review Letters — Nuclear Physics",
