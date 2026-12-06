@@ -462,7 +462,7 @@ html.dark .zg-cal-pop{background:#1c1c24;color:#e8e8ef}
 #g-laser-p .g-laser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){#g-laser-p .g-laser-grid{grid-template-columns:1fr}}
 
 /* Cooling workspace: readable multi-panel frames and an explicit export toolbar. */
-.max-w-prose:has(> .zg-games){max-width:none!important;width:100%}
+.max-w-prose:has(> .zg-games),.max-w-prose:has(> .zg-lab),.max-w-prose:has(> [data-nuclide-chart]){max-width:none!important;width:100%;min-width:0}
 .g-laser-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .g-laser figure{border:1px solid #cad7e7;border-radius:14px;box-shadow:0 4px 14px #1635590a;padding:12px;background:linear-gradient(145deg,#ffffff,#f8fbff)}
 .g-laser figcaption{opacity:1!important;letter-spacing:.01em;padding-bottom:8px;border-bottom:1px solid #e3eaf3}
@@ -624,3 +624,8 @@ html.dark .zg-cal-pop{background:#1c1c24;color:#e8e8ef}
 /* Touch chart toolbar. */
 .nc [data-nc="search-zoom"],.nc [data-nc="in"],.nc [data-nc="out"],.nc [data-nc="fit"],.nc [data-nc="random"],.nc [data-plot="in"],.nc [data-plot="out"],.nc [data-plot="fit"],.pt-select-result{min-height:44px;touch-action:manipulation}
 @media (max-width:640px){.nc input[name="nc-search"]{font-size:16px;flex:1 1 100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}.nc [data-nc="search-zoom"]{flex:1 1 100%}.nc .nc-chk{min-height:36px}.nc .nc-canvas{scroll-margin-top:1rem}}
+
+/* Keep the expanded Lab within the viewport, including narrow touch screens. */
+.zg-lab,.nc{min-width:0;max-width:100%;box-sizing:border-box}
+.nc .nc-bar>*,.nc .nc-export>*,.nc .nc-ovl{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:640px){.nc .nc-bar select,.nc .nc-bar input:not([type=checkbox]):not([type=radio]),.nc .nc-export button{max-width:100%}.nc .nc-card table{white-space:normal;overflow-wrap:anywhere}.nc .nc-card th{white-space:normal}.zg-learning-links{flex-wrap:wrap}}
