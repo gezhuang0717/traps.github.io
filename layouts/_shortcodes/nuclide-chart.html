@@ -52,9 +52,11 @@
     <label>{{ $t.filter }} <select name="nc-filter"></select></label> <small class="nc-fcount"></small>
     <label>{{ $t.par_z }} <select name="nc-zpar"><option value="all">{{ $t.par_all }}</option><option value="odd">{{ $t.par_odd }}</option><option value="even">{{ $t.par_even }}</option></select></label>
     <label>{{ $t.par_n }} <select name="nc-npar"><option value="all">{{ $t.par_all }}</option><option value="odd">{{ $t.par_odd }}</option><option value="even">{{ $t.par_even }}</option></select></label>
-    <input type="search" name="nc-search" placeholder="{{ $t.search }} (100Sn)" aria-label="{{ $t.search }}">
-    <button type="button" class="zg-btn" data-nc="in" aria-label="{{ $t.in }}">＋</button>
-    <button type="button" class="zg-btn" data-nc="out" aria-label="{{ $t.out }}">−</button>
+  {{- $searchZoom := index (dict "en" "Search & zoom" "zh" "搜索并放大" "fi" "Hae ja lähennä" "de" "Suchen & zoomen" "ja" "検索して拡大" "fr" "Rechercher et zoomer") $k | default "Search & zoom" -}}
+    <input type="search" name="nc-search" enterkeyhint="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="{{ $t.search }} (100Sn)" aria-label="{{ $t.search }}">
+    <button type="button" class="zg-btn" data-nc="search-zoom">{{ $searchZoom }}</button>
+    <button type="button" class="zg-btn" data-nc="in" aria-label="{{ $t.in }}">＋ {{ $t.in }}</button>
+    <button type="button" class="zg-btn" data-nc="out" aria-label="{{ $t.out }}">− {{ $t.out }}</button>
     <button type="button" class="zg-btn zg-btn-ghost" data-nc="fit">{{ $t.fit }}</button>
     <button type="button" class="zg-btn zg-btn-ghost" data-nc="random">🎲 {{ $t.random }}</button>
   </div>
@@ -114,12 +116,12 @@
       <label class="nc-chk"><input type="checkbox" data-drip="s2n"><i style="border-color:#1e3a8a"></i>S₂ₙ = 0</label>
       <label class="nc-chk"><input type="checkbox" data-drip="sp"><i style="border-color:#ef4444;border-style:dashed"></i>Sₚ = 0</label>
       <label class="nc-chk"><input type="checkbox" data-drip="s2p"><i style="border-color:#991b1b"></i>S₂ₚ = 0</label>
-      <label class="nc-chk"><input type="checkbox" data-opt="nz" checked><i style="border-color:#8e4ec6;border-style:dashed"></i>N = Z</label>
+      <label class="nc-chk"><input type="checkbox" data-opt="nz"><i style="border-color:#8e4ec6;border-style:dashed"></i>N = Z</label>
       <label class="nc-chk"><input type="checkbox" data-opt="magic"><i style="border-color:rgba(127,127,160,.7)"></i>{{ $t.magic_lines }}</label>
       <label class="nc-chk"><input type="checkbox" data-path="r"><i style="background:#d97706;border-radius:50%"></i>{{ $t.rpath }}</label>
       <label class="nc-chk"><input type="checkbox" data-path="rp"><i style="background:#00873e;border-radius:50%"></i>{{ $t.rppath }}</label>
     </span>
-    <button type="button" class="zg-btn zg-btn-ghost" data-nc-overlay-default>{{ if hasPrefix site.Language.Lang "zh" }}恢复 N=Z{{ else }}Reset overlays{{ end }}</button>
+    <button type="button" class="zg-btn zg-btn-ghost" data-nc-overlay-default>{{ if hasPrefix site.Language.Lang "zh" }}恢复默认（全部关闭）{{ else }}Reset overlays{{ end }}</button>
     <button type="button" class="zg-btn zg-btn-ghost" data-nc-overlay-clear>{{ if hasPrefix site.Language.Lang "zh" }}清除叠加{{ else }}Clear overlays{{ end }}</button>
   </div>
   <p class="nc-overlay-status zg-small zg-muted" data-nc-overlay-feedback role="status" aria-live="polite"></p>

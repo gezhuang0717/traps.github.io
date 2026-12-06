@@ -621,3 +621,7 @@ html.dark .zg-cal-pop{background:#1c1c24;color:#e8e8ef}
 .zg-fig-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin:.5rem 0 .2rem}.zg-fig-tools .zg-muted{font-size:.78rem;flex:1 1 14rem}
 [data-ms-figure] svg{touch-action:none;cursor:grab}
 .zg-chips .zg-chip-row b{color:var(--zg-violet)}
+
+/* Touch chart toolbar. */
+.nc [data-nc="search-zoom"],.nc [data-nc="in"],.nc [data-nc="out"],.nc [data-nc="fit"],.nc [data-nc="random"],.nc [data-plot="in"],.nc [data-plot="out"],.nc [data-plot="fit"],.pt-select-result{min-height:44px;touch-action:manipulation}
+@media (max-width:640px){.nc input[name="nc-search"]{font-size:16px;flex:1 1 100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}.nc [data-nc="search-zoom"]{flex:1 1 100%}.nc .nc-chk{min-height:36px}.nc .nc-canvas{scroll-margin-top:1rem}}
