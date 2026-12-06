@@ -70,14 +70,20 @@ def test_actual_hugo_standalone_and_lab_chart_have_unique_scripts_and_safe_order
     i18n = {p.relative_to(ROOT).as_posix() for p in (ROOT / "i18n").iterdir()
             if p.is_file() and not p.name.startswith("._")}
     inputs = templates | data_files | hash_files | i18n
-    # The official AME2026 evaluated reaction table is substantial (~9.5 MB).
-    # Retain exact data bytes when checking Hugo's sha256 shortcode expressions:
-    # this is published scientific data, not executable template growth.
-    evaluated_2026 = {p for p in inputs if p.startswith("static/data/ame2026")}
-    original_inputs = inputs - evaluated_2026
-    assert sum((ROOT / rel).stat().st_size for rel in original_inputs) < 12 * 1024 * 1024
-    assert sum((ROOT / rel).stat().st_size for rel in inputs) < 24 * 1024 * 1024
-    assert evaluated_2026, "New official published AME2026 data must be included in template verification"
+    # These are published scientific input tables, not executable/template growth.
+    # Preserve the actual bytes: template hash expressions must see the real data.
+    scientific_names = {
+        "ame2020.json", "ame2026.json", "ame2020-reactions.json",
+        "ame2026-reactions.json", "nuclear-states.json", "nuclear-states2026.json",
+        "nubase2020.json", "nubase2026.json",
+    }
+    scientific = {p for p in inputs if p.startswith("static/data/")
+                  and Path(p).name in scientific_names}
+    assert "static/data/ame2026-reactions.json" in scientific
+    assert "static/data/ame2020-reactions.json" in scientific
+    assert sum((ROOT / rel).stat().st_size for rel in inputs - scientific) < 12 * 1024 * 1024
+    assert all((ROOT / rel).stat().st_size < 12 * 1024 * 1024 for rel in scientific)
+    assert sum((ROOT / rel).stat().st_size for rel in inputs) < 48 * 1024 * 1024
     for rel in inputs:
         target = tmp_path / rel
         target.parent.mkdir(parents=True, exist_ok=True)
