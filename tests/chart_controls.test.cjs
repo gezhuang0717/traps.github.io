@@ -6,6 +6,7 @@ const path = require('node:path');
 const C = require('../static/js/chart-classes.js');
 const UD = require('../static/js/chart-user-data.js');
 const TD = require('../static/js/chart-typed-data.js');
+const E = require('../static/js/chart-export.js');
 const source = fs.readFileSync(path.join(__dirname, '../static/js/nuclide-chart.js'), 'utf8');
 const template = fs.readFileSync(path.join(__dirname, '../layouts/_shortcodes/nuclide-chart.html'), 'utf8');
 const cut = (a,b) => { const i=source.indexOf(a), j=source.indexOf(b,i); assert.ok(i>=0&&j>i,a); return source.slice(i,j); };
@@ -28,7 +29,7 @@ function harness(initial='decay') {
     emptyColour:'#e5e7eb',src:'ame',MOD:{frdm:{name:'FRDM'}},AUX:{ed:null},rows:[{value:-10},{value:0},{value:10},{value:90}],extraRows:[],USER:{map:new Map(),parsed:null},EL:[],M:new Map(),CL:C,RNG_UNIT:{dme:'keV'},DC:{},
     T:{cl_off_mode:'Fixed colours',cl_invalid_edges:'Enter 1-19 ascending valid class edges',range_active:'Manual range applied',range_auto_info:'Automatic range',range_clip:'out-of-range values clipped',range_off_mode:'Choose a numerical quantity',range_bad:'min must be smaller than max',range_log:'log10',cl_note_zero:'{n} classes',mine_status:'{m}/{n}/{e}',mine_unknown_count:'{n} unknown sigma',mine_custom:'Custom',mine_duplicates:'{n} duplicate identities',mine_unknown:'unknown',cl_none:'no edges'},
     fill:(t,o)=>String(t||'').replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),escape:s=>String(s),ramp:x=>'hsl('+270*(1-Math.max(0,Math.min(1,x)))+',85%,52%)',modelKey:()=> 'frdm',pass:()=>true,memo:{clear(){}},drawStats(){},modelFailure(){},
-    window:{ZGChartUserData:UD,ZGChartTypedData:TD},document:{createElement:()=>({})},key:(z,n)=>z*1000+n,chain:null,chainInput:n=>get('nc-'+n),pq:{value:'mine',onchange(){}},PQ:{mine:['My data',()=>null,'counts']},plotChain(){},loads:[],allRows(){return ctx.rows.concat(ctx.src==='ame'?[]:ctx.extraRows);},loadModels:()=>Promise.resolve(),loadAux:name=>{ctx.loads.push(name);return Promise.resolve().then(()=>{ctx.AUX[name]=true;ctx.rows=[{value:-800},{value:0},{value:1450}];});}
+    window:{ZGChartUserData:UD,ZGChartTypedData:TD,ZGChartExport:E},document:{createElement:()=>({})},key:(z,n)=>z*1000+n,chain:null,chainInput:n=>get('nc-'+n),pq:{value:'mine',onchange(){}},PQ:{mine:['My data',()=>null,'counts']},plotChain(){},loads:[],allRows(){return ctx.rows.concat(ctx.src==='ame'?[]:ctx.extraRows);},loadModels:()=>Promise.resolve(),loadAux:name=>{ctx.loads.push(name);return Promise.resolve().then(()=>{ctx.AUX[name]=true;ctx.rows=[{value:-800},{value:0},{value:1450}];});}
   };
   const numerical={label:'ME',v:r=>r.value,lo:-30,hi:30};
   ctx.MODES={decay:{label:'decay',f:()=> '#111'},me:numerical,
@@ -180,7 +181,16 @@ test('own-table Apply enters the numeric mode through the same control synchroni
 test('asymmetric signed legend places zero where the cell colour function does',()=>{
   const h=harness();h.ctx.AUX.ed=true;h.setMode('dame16');h.ctx.manualRange={lo:-10,hi:90};
   const gradient=h.ctx.colourGradient(h.ctx.MODES.dame16);assert.match(gradient,/hsl\(0,80%,96%\) 10%/);assert.notEqual(h.ctx.colour({value:-10}),h.ctx.colour({value:90}));
-  assert.match(source,/draw\(o\.getContext\("2d"\), o\.width, o\.height, sc\)/); // PNG reuses the exact cell renderer.
+  vm.runInContext(cut('  function exportColorKey(){','  root.querySelector("[data-nc=png]")'),h.ctx);
+  const exported=h.ctx.exportColorKey();
+  assert.equal(exported.bar.zero,.1);
+  assert.equal(exported.bar.stops.find(([t])=>t===.1)[1],h.ctx.colour({value:0}));
+  assert.equal(exported.bar.stops[0][1],h.ctx.colour({value:-10}));
+  assert.equal(exported.bar.stops.at(-1)[1],h.ctx.colour({value:90}));
+  assert.match(source,/draw\(ctx,o\.width,h,sc\)/); // PNG reuses the exact cell renderer at unchanged chart height.
+  h.get('nc-classes').checked=true;h.get('nc-classes').fire('change');
+  const classified=h.ctx.exportColorKey();assert.equal(classified.bar,undefined);
+  assert.deepEqual(Array.from(classified.items.slice(0,-1),item=>item[0]),Array.from(h.ctx.classState.centres,v=>h.ctx.colourOfValue(h.ctx.MODES.dame16,v)));
 });
 
 test('disabled range explanations exist in every supported language',()=>{
