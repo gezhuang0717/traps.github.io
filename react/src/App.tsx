@@ -53,7 +53,7 @@ function IonTrace() {
 }
 
 
-type Lang = "en" | "zh" | "fi" | "de" | "ja";
+type Lang = "en" | "zh" | "fi" | "de" | "ja" | "fr";
 const tabs = ["about", "research", "projects", "publications", "talks", "facilities", "daily", "group", "blog", "cv"];
 const labels: Record<string, string> = {about:"简介",research:"研究",projects:"项目",publications:"论文",talks:"主要报告",facilities:"设施",daily:"每日",group:"团队",blog:"博客",cv:"简历"};
 const siteRoot = new URL(site.config.base_url).pathname.replace(/\/?$/, "/");
@@ -98,14 +98,14 @@ function NobelView({lang}:{lang:Lang}){
 }
 export default function App(){
  const initialLang=new URLSearchParams(location.search).get("lang")||"en";
- const [lang,setLang]=useState<Lang>((["en","zh","fi","de","ja"].includes(initialLang)?initialLang:"en") as Lang);
+ const [lang,setLang]=useState<Lang>((site.config.languages.some(l=>l.code===initialLang)?initialLang:"en") as Lang);
  const [tab,setTab]=useState(tabs.includes(location.hash.slice(1))?location.hash.slice(1):"about");
  const cfg=site.config,zh=lang==="zh",language=cfg.languages.find(l=>l.code===lang)||cfg.languages[0];
- const pages=site.pages[lang]||site.pages.en;
+ const pages=(site.pages as Record<string,typeof site.pages.en>)[lang]||site.pages.en;
  const go=(value:string)=>{setTab(value);history.replaceState(null,"","?lang="+lang+"#"+value);};
  const pageKey=tab==="about"?"_index":tab;
  const page=(pages as Record<string,{title:string;html?:string;markdown:string}>)[pageKey];
- const pubLabels=site.publication_labels[lang];
+ const pubLabels=(site.publication_labels as Record<string,typeof site.publication_labels.en>)[lang]||site.publication_labels.en;
  const publicationRole=(p:{role:string;corresponding?:boolean})=>[p.role==="first"?pubLabels.zg_first_author_tag:p.role==="coauthor"?pubLabels.zg_coauthor_tag:zh?pubLabels.zg_corresponding_author:"",...(zh&&p.role!=="corresponding"&&p.corresponding?[pubLabels.zg_corresponding_author]:[])].filter(Boolean).join(" · ");
  const rowLink=(p:{doi?:string;arxiv?:string;url?:string})=>p.doi?"https://doi.org/"+p.doi:p.arxiv?"https://arxiv.org/abs/"+p.arxiv:p.url;
  return <div className="shell"><aside className="side"><div className="side-top"><div className="trace-box"><IonTrace/><div className="monogram">ZG</div></div><div><h1 className="name">{cfg.author}</h1><p className="role">{language.headline}</p></div></div><p><a href={"mailto:"+cfg.email}>{cfg.email}</a></p><div className="links">{cfg.links.map(l=><a className="chip" key={l.icon} href={l.url} rel="noopener">{l.icon}</a>)}</div><label className="language">{zh?"语言":"Language"}<select value={lang} onChange={e=>{const value=e.target.value as Lang;setLang(value);history.replaceState(null,"","?lang="+value+"#"+tab);}}>{cfg.languages.map(l=><option key={l.code} value={l.code}>{l.name}</option>)}</select></label><p className="note">{zh?"内容来自 Hugo 的统一数据与页面。":"Content generated from the canonical Hugo data and pages."}</p></aside>
@@ -116,6 +116,6 @@ export default function App(){
  {page&&!["publications","talks","facilities","daily"].includes(tab)&&<div className="prose" dangerouslySetInnerHTML={{__html:canonicalHtml(page.html||"")}}/>}
  {tab==="about"&&<NobelView key={lang} lang={lang}/>}
  {tab==="blog"&&<a href={prefix(lang)+"posts/"}>{zh?"阅读博客":"Read the blog"}</a>}
- {(tab==="about"||tab==="research")&&<div className="canonical-gallery">{site.gallery.images.filter(i=>tab==="research"||("home" in i&&i.home)).map((i,index)=><figure key={index}>{"file" in i?<img src={localPath("img/gallery/"+i.file)} alt={i.caption[lang]||i.caption.en} loading="lazy"/>:"video" in i?<video controls preload="none" poster={localPath("img/gallery/"+i.poster)}><source src={localPath("img/gallery/"+i.video)}/></video>:null}<figcaption>{i.caption[lang]||i.caption.en}{"url" in i&&<><br/><a href={i.url}>{"source" in i?i.source:zh?"来源":"Source"}</a></>}</figcaption></figure>)}</div>}
+ {(tab==="about"||tab==="research")&&<div className="canonical-gallery">{site.gallery.images.filter(i=>tab==="research"||("home" in i&&i.home)).map((i,index)=><figure key={index}>{"file" in i?<img src={localPath("img/gallery/"+i.file)} alt={(i.caption as Record<string,string>)[lang]||i.caption.en} loading="lazy"/>:"video" in i?<video controls preload="none" poster={localPath("img/gallery/"+i.poster)}><source src={localPath("img/gallery/"+i.video)}/></video>:null}<figcaption>{(i.caption as Record<string,string>)[lang]||i.caption.en}{"url" in i&&<><br/><a href={i.url}>{"source" in i?i.source:zh?"来源":"Source"}</a></>}</figcaption></figure>)}</div>}
  </section></main></div>;
 }
