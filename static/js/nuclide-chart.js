@@ -1342,7 +1342,35 @@
     return ['Z', 'N', 'A', 'El', 'ME_keV', 'dME_keV', 'ME_flag', ...info('ME'), ...['BE/A', 'Sn', 'S2n', 'Sp', 'S2p', 'Qbeta-', 'QEC', 'Qalpha', 'D3n', 'D3p', 'dVpn'].flatMap(f), ...Object.keys(window.ZGMassSurface.filters).flatMap(f), ...window.ZGMassSurface.quantities.filter(k=>k.startsWith('q')&&!['qbm','qec','qa'].includes(k)).flatMap(f), ...['BE','d2n','d2p','d5n','d5p','wig'].flatMap(f), 'T1/2', 'Jpi', 'decay_modes', 'discovery_year', 'isomers', ...(src !== 'ame' ? ['ME_keV_'+src, 'beta2_'+src, ...info('ME_'+src)] : [])];
   };
   root.querySelector("[name=nc-line-width]").onchange = () => { draw(); drawPlot(); drawResidual(); };
-  root.querySelector("[data-nc=png]").onclick = () => X.png(sc => { const o = document.createElement("canvas"); o.width = W() * sc; o.height = H() * sc; draw(o.getContext("2d"), o.width, o.height, sc); return o; }, "chart-of-nuclides", 6);
+  function exportColorKey(){
+    const m=MODES[mode],E=window.ZGChartExport;
+    if(mode==='decay')return {items:[...CATS.decay.list,['other',T.lg_unknown]].map(([k,l])=>[DC[k],l])};
+    if(mode==='est')return {items:[['#0ea5e9',T.measured],['#f59e0b',T.extrap],['#868e96',T.lg_unknown]]};
+    if(mode==='iso')return {items:['#e5e7eb','#a78bfa','#7c3aed','#4c1d95'].map((c,i)=>[c,i===3?'3+':String(i)])};
+    if(mode==='eo')return {items:[['#0ea5e9',T.fl_ee],['#f59e0b',T.fl_eo],['#22c55e',T.fl_oe],['#ef4444',T.fl_oo]]};
+    if(m.bins)return {items:[...m.bins.list,...(m.bins.none?[m.bins.none]:[])]};
+    const items=mode==='hl'?[['#111827',T.stable],['#e2e8f0',T.lg_nodata]]:[[emptyColour,T.lg_nodata]];
+    if(classOn&&m.v&&classState&&classState.mode===mode){
+      const st=classState,f=v=>String(Number((m.rng?Math.pow(10,v):v).toPrecision(4))),unit=rngUnit(m);
+      const classes=CL.classLabels(st.edges,f).map((label,i)=>[colourOfValue(m,st.centres[i]),label+(unit?' '+unit:'')]);
+      return {items:classes.concat(items)};
+    }
+    const bd=bounds(m),unit=m.rng?'log₁₀('+rngUnit(m)+')':m.u||'';
+    return {bar:E.makeContinuous(bd.lo,bd.hi,v=>colourOfValue(m,v),rangeLabel(bd.lo),rangeLabel(bd.hi,true)+(unit?' '+unit:''),!!m.div),items};
+  }
+  root.querySelector("[data-nc=png]").onclick = () => X.png(sc => {
+    const o=document.createElement('canvas'),h=Math.round(H()*sc),footer=30*sc;
+    o.width=Math.round(W()*sc);o.height=h+footer;
+    const ctx=o.getContext('2d'),E=window.ZGChartExport;
+    const include=root.querySelector('[name=nc-export-colorbar]')?.checked!==false;
+    const key=include&&E?exportColorKey():{},keyHeight=E?E.drawKey(ctx,o.width,sc,key,include,false):0;
+    o.height=h+footer+keyHeight;
+    draw(ctx,o.width,h,sc);ctx.fillStyle='#fff';ctx.fillRect(0,h,o.width,footer+keyHeight);
+    ctx.fillStyle='#222';ctx.font=(11*sc)+'px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText(EDITION.ame+' / '+EDITION.nubase+' · '+MODES[mode].label+(MOD[src]?' · '+MOD[src].name:''),8*sc,h+footer/2,o.width-16*sc);
+    if(E)E.drawKey(ctx,o.width,sc,key,include,true,h+footer);
+    return o;
+  }, "chart-of-nuclides-"+EDITION.year, 6);
   root.querySelector("[data-nc=csv]").onclick = () => X.csv(csvHead(), allRows().filter(pass).map(csvRow), (EDITION.ame+"-"+EDITION.nubase).toLowerCase() + (filt === "all" ? "" : "-" + filt) + (src === "ame" ? "" : "-with-" + src));
   root.querySelector("[data-nc=video]").onclick = e => {
     const b = e.currentTarget, tour = [rows.find(r => r[0] === 50 && r[1] === 50), rows.find(r => r[0] === 55 && r[1] === 78), rows.find(r => r[0] === 82 && r[1] === 126)].filter(Boolean);
