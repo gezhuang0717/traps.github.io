@@ -38,3 +38,13 @@ test('No private research manuals or credentials added to public source',()=>{
  assert.ok(!js.includes('PRIVATE'));
  assert.ok(html.includes('https://amdc.impcas.ac.cn/masstables/Ame2026/filel.html'));
 });
+
+test('Games rejects mismatched calibrations and unlabelled sources',()=>{
+ const cal=fs.readFileSync(path.join(dir,'static/js/calibration.js'),'utf8');
+ assert.ok(js.includes('calEl.dataset.activeEvaluation!==editionYear'));
+ assert.ok(js.includes('c.metadata.mass_edition!==AME'));
+ assert.ok(cal.includes("el.closest('[data-games]')"));
+ assert.throws(()=>P.catalogue({...load('nuclear-states2026.json'),source:{name:'unverified'}},load('ame2026.json')),/edition metadata/);
+ const lab=fs.readFileSync(path.join(dir,'layouts/_shortcodes/lab.html'),'utf8');
+ for(const name of ['physics','calibration','workbenches'])assert.ok(lab.includes('readFile "static/js/'+name+'.js" | sha256'));
+});

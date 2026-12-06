@@ -524,7 +524,7 @@
   function piicrGame(boxId = "g-pi-classic") {
     const box = $("#" + boxId); if (!box) return;   /* g-pi-classic (original) and g-pi-fancier (double-trap tab) are independent instances */
     const TL = T, [cv, cvh] = box.querySelectorAll("canvas"), sel = n => box.querySelector(`[name=${n}]`), V = n => +sel(n).value;
-    /* CODATA 2018 / AME2020 constants */
+    /* CODATA 2018 constants */
     const UKEV = 931494.10242, QE = 1.602176634e-19, U = 1.66053906660e-27, MEU = 5.48579909065e-4, UNIT = { ys: 1e-24, zs: 1e-21, as: 1e-18, fs: 1e-15, ps: 1e-12, ns: 1e-9, us: 1e-6, "μs": 1e-6, ms: 1e-3, s: 1, m: 60, h: 3600, d: 86400, y: 3.156e7, ky: 3.156e10, My: 3.156e13, Gy: 3.156e16 };
     const COL = ["#3e63dd", "#e5484d", "#30a46c", "#f76b15", "#8e4ec6", "#0090ff", "#d6409f", "#978365", "#12a594", "#ffb224"];
     const hl = t => { const m = String(t || "").replace("#", "").match(/^([\d.]+)\s*([a-zA-Zμ]+)/); return m && UNIT[m[2]] ? +m[1] * UNIT[m[2]] : t === "stable" ? Infinity : null; };
@@ -570,7 +570,7 @@
       return [{...ground,w:1-r,col:COL[0],src:ground.source},{...excited,w:r,col:COL[1],src:excited.source}];
     }
     /* Fancier tab only: with a double-trap calibration panel in this box, νc/ν±/νz come from the trap-2 calibrant(s); the original box has no panel, so calOf() is always null there. */
-    const calEl = box.querySelector("[data-cal-panel]"), calOf = () => (calEl && window.ZGCal ? window.ZGCal.active(calEl) : null);
+    const calEl = box.querySelector("[data-cal-panel]"), calOf = () => {if(!calEl?.querySelector("[name=cal-on]")?.checked)return null;const c=window.ZGCal?.active(calEl);if(!c||calEl.dataset.activeEvaluation!==editionYear)throw Error(calEl.zgCal?.state()?.error||"Calibration loading or evaluation mismatch");return c;};
     const fieldB = () => { const c = calOf(); return c ? c.B : V("B"); };
     function freqs(sp) { const c=calOf(); return c ? P.calibratedPenning(sp,c) : P.penning(sp,V("B"),V("u0"),V("dch")/1000); }
     if (calEl) calEl.addEventListener("zg-cal-change", () => { hits = []; phaseOffsets = []; try { draw(); } catch (e) { /* redrawn on next input */ } });
@@ -760,7 +760,7 @@
     next();
   }
 
-  Promise.all([fetch(root.dataset.src).then(r => {if(!r.ok)throw new Error("Nuclear data unavailable");return r.json();}), P.load(root.dataset.catalogue,root.dataset.ame)]).then(([d,c])=>{rows=d.rows;catalog=c;hlGame();quiz(d.elements);tofGame();mrtofGame();rfqGame();piicrGame("g-pi-classic");piicrGame("g-pi-fancier");}).catch(e=>{root.insertAdjacentHTML("afterbegin",`<p role="alert">${e.message}</p>`);});
+  Promise.all([fetch(root.dataset.src).then(r => {if(!r.ok)throw new Error("Nuclear data unavailable");return r.json();}), P.load(root.dataset.catalogue,root.dataset.ame)]).then(([d,c])=>{if(c.metadata.mass_edition!==AME||c.metadata.state_edition!==NUBASE||!Array.isArray(d.rows)||!String(d.source).includes(AME)||!String(d.source).includes(NUBASE))throw Error("Nuclear data do not match selected evaluation");rows=d.rows;catalog=c;hlGame();quiz(d.elements);tofGame();mrtofGame();rfqGame();piicrGame("g-pi-classic");piicrGame("g-pi-fancier");}).catch(e=>{root.insertAdjacentHTML("afterbegin",`<p role="alert">${e.message}</p>`);});
   /* number boxes next to sliders: typing a value moves the slider (and widens its range if needed) */
   root.querySelectorAll(".g-num[data-for]").forEach(n => {
     const box = n.closest(".g-box"), r = box && box.querySelector(`input[type=range][name="${n.dataset.for}"]`); if (!r) return;

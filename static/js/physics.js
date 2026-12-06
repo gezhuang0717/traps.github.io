@@ -57,8 +57,10 @@
     return combine(...weights.map((w, i) => [parity * w, getMass(Z + (axis === "Z" ? i - half : 0), N + (axis === "N" ? i - half : 0))]));
   }
   function catalogue(data, ameData) {
-    const massEdition=/AME2026/i.test(ameData?.metadata?.name||ameData?.source||'')?'AME2026':'AME2020';
-    const stateEdition=/NUBASE2026/i.test(data?.source?.name||'')?'NUBASE2026':'NUBASE2020';
+    const edition=(name,kind)=>{const match=String(name||'').match(new RegExp('\\b'+kind+'(2020|2026)\\b'));if(!match)throw Error('Missing or unsupported '+kind+' edition metadata');return kind+match[1];};
+    const massEdition=edition(ameData?.metadata?.name||ameData?.source,'AME');
+    const stateEdition=edition(data?.source?.name,'NUBASE');
+    if(data.source.mass_sha256&&ameData.metadata?.sha256&&data.source.mass_sha256!==ameData.metadata.sha256)throw Error('Nuclear-state catalogue and AME mass-source checksums disagree');
     if(massEdition.slice(3)!==stateEdition.slice(6))
       throw Error('Mixed mass/state evaluations: '+massEdition+' with '+stateEdition+
         '. Choose matching AME/NUBASE year.');

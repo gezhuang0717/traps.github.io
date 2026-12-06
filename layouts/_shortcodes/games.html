@@ -1,4 +1,4 @@
-{{- /* Games page: {{< games >}} — code in static/js/games.js, data static/data/nubase2020.json */ -}}
+{{- /* Games page: {{< games >}} — code in static/js/games.js, paired current and historical nuclear data */ -}}
 {{- $lang := site.Language.Lang -}}
 {{- $k := cond (hasPrefix $lang "zh") "zh" $lang -}}
 {{- $en := dict "hl" "Which lives longer?" "hl_n" "Two nuclei from NUBASE2026 — pick the one with the longer half-life. Keep the streak going!" "hl_q" "longer half-life?"
@@ -42,12 +42,12 @@
 {{- with hugo.Data.games_labels }}{{ $t = merge $t (index . "en") (index . $k | default dict) }}{{ end -}}
 {{- $t = merge $t (index hugo.Data.game_additions $k) -}}
 <div class="zg-games" data-games data-edition="2026"
-  data-catalogue="{{ "data/nuclear-states2026.json" | relURL }}"
-  data-src="{{ "data/nubase2026.json" | relURL }}"
-  data-ame="{{ "data/ame2026.json" | relURL }}"
-  data-catalogue-2020="{{ "data/nuclear-states.json" | relURL }}"
-  data-src-2020="{{ "data/nubase2020.json" | relURL }}"
-  data-ame-2020="{{ "data/ame2020.json" | relURL }}"
+  data-catalogue="{{ "data/nuclear-states2026.json" | relURL }}?v={{ readFile "static/data/nuclear-states2026.json" | sha256 }}"
+  data-src="{{ "data/nubase2026.json" | relURL }}?v={{ readFile "static/data/nubase2026.json" | sha256 }}"
+  data-ame="{{ "data/ame2026.json" | relURL }}?v={{ readFile "static/data/ame2026.json" | sha256 }}"
+  data-catalogue-2020="{{ "data/nuclear-states.json" | relURL }}?v={{ readFile "static/data/nuclear-states.json" | sha256 }}"
+  data-src-2020="{{ "data/nubase2020.json" | relURL }}?v={{ readFile "static/data/nubase2020.json" | sha256 }}"
+  data-ame-2020="{{ "data/ame2020.json" | relURL }}?v={{ readFile "static/data/ame2020.json" | sha256 }}"
   data-labels="{{ $t | jsonify }}">
   <div class="zg-card zg-games-edition" role="group" aria-label="Nuclear evaluation edition">
     <label>{{ if eq $k "zh" }}核数据评价版本{{ else if eq $k "fi" }}Ydindatan arviointiversio{{ else if eq $k "de" }}Kerndatenausgabe{{ else if eq $k "ja" }}核データ評価版{{ else if eq $k "fr" }}Édition de l’évaluation nucléaire{{ else }}Nuclear evaluation{{ end }}

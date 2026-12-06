@@ -16,8 +16,8 @@
   Labels come from i18n/<lang>.yaml (keys zg_lab_*); English is the fallback.
   Styles: .zg-lab in assets/css/extended/zg-rainbow.css
 */ -}}
-<script defer src="{{ "js/trap-motion.js" | relURL }}"></script>
-<script defer src="{{ "js/trap2d.js" | relURL }}"></script>
+<script defer src="{{ "js/trap-motion.js" | relURL }}?v={{ readFile "static/js/trap-motion.js" | sha256 }}"></script>
+<script defer src="{{ "js/trap2d.js" | relURL }}?v={{ readFile "static/js/trap2d.js" | sha256 }}"></script>
 <div class="zg-lab">
 <datalist id="trap-phase-presets"><option value="0"><option value="45"><option value="90"><option value="180"><option value="270"></datalist>
 
@@ -99,18 +99,18 @@
 </section>
 
 </div>
-<script defer src="{{ "js/physics.js" | relURL }}?v=state-links-2"></script>
-<script defer src="{{ "js/research-data.js" | relURL }}"></script>
-<script defer src="{{ "js/cyclotron-calculator.js" | relURL }}"></script>
-<script defer src="{{ "js/cyclotron-ui.js" | relURL }}"></script>
-<script defer src="{{ "js/calibration.js" | relURL }}"></script>
-<script defer src="{{ "js/wb-plot.js" | relURL }}"></script>
-<script defer src="{{ "js/workbenches.js" | relURL }}"></script>
-<script defer src="{{ "js/topic-navigation.js" | relURL }}"></script>
-<script defer src="{{ "js/decimal-controls.js" | relURL }}"></script>
-<script src="{{ "js/zg-export.js" | relURL }}"></script>
-<script defer src="{{ "js/lab-calculators.js" | relURL }}"></script>
-<script defer src="{{ "js/ame-reference.js" | relURL }}"></script>
-<script defer src="{{ "js/lab-ame.js" | relURL }}" data-ame-url="{{ "data/ame2026-reactions.json" | relURL }}" data-ame-url2020="{{ "data/research-cache/ame2020-reference.json" | relURL }}"></script>
+<script defer src="{{ "js/physics.js" | relURL }}?v={{ readFile "static/js/physics.js" | sha256 }}"></script>
+<script defer src="{{ "js/research-data.js" | relURL }}?v={{ readFile "static/js/research-data.js" | sha256 }}"></script>
+<script defer src="{{ "js/cyclotron-calculator.js" | relURL }}?v={{ readFile "static/js/cyclotron-calculator.js" | sha256 }}"></script>
+<script defer src="{{ "js/cyclotron-ui.js" | relURL }}?v={{ readFile "static/js/cyclotron-ui.js" | sha256 }}"></script>
+<script defer src="{{ "js/calibration.js" | relURL }}?v={{ readFile "static/js/calibration.js" | sha256 }}"></script>
+<script defer src="{{ "js/wb-plot.js" | relURL }}?v={{ readFile "static/js/wb-plot.js" | sha256 }}"></script>
+<script defer src="{{ "js/workbenches.js" | relURL }}?v={{ readFile "static/js/workbenches.js" | sha256 }}"></script>
+<script defer src="{{ "js/topic-navigation.js" | relURL }}?v={{ readFile "static/js/topic-navigation.js" | sha256 }}"></script>
+<script defer src="{{ "js/decimal-controls.js" | relURL }}?v={{ readFile "static/js/decimal-controls.js" | sha256 }}"></script>
+<script src="{{ "js/zg-export.js" | relURL }}?v={{ readFile "static/js/zg-export.js" | sha256 }}"></script>
+<script defer src="{{ "js/lab-calculators.js" | relURL }}?v={{ readFile "static/js/lab-calculators.js" | sha256 }}"></script>
+<script defer src="{{ "js/ame-reference.js" | relURL }}?v={{ readFile "static/js/ame-reference.js" | sha256 }}"></script>
+<script defer src="{{ "js/lab-ame.js" | relURL }}?v={{ readFile "static/js/lab-ame.js" | sha256 }}" data-ame-url="{{ "data/ame2026-reactions.json" | relURL }}" data-ame-url2020="{{ "data/research-cache/ame2020-reference.json" | relURL }}"></script>
 
 {{ partial "zg/page-data.html" . }}

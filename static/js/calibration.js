@@ -21,7 +21,7 @@
     const P = window.ZGPhysics, L = JSON.parse(el.dataset.labels || "{}"), full = el.hasAttribute("data-full");
     const $ = s => el.querySelector(s), out = $(".zg-cal-out"), badge = $(".zg-cal-badge");
     const body = k => el.querySelector(`[data-trap-table="${k}"] tbody`);
-    let catalog=null,dt=null,error='',computed=[],edition='2026',generation=0,loading=null;
+    let catalog=null,dt=null,error='',computed=[],edition=new URLSearchParams(location.search).get('evaluation')==='2020'?'2020':'2026',generation=0,loading=null;
     const selected=$('[name=cal-evaluation]');
     const setEditionLabels=()=>{
       const src=$('[name=cal-source]');
@@ -164,7 +164,7 @@
       if(n==='cal-frequency-step'||n==='cal-uncertainty-step'){
         el.querySelectorAll(n==='cal-frequency-step'?'[name=c-nc], [name=c-nm]':'[name=c-snc], [name=c-snm]').forEach(x=>{x.dataset.stepIncrement=e.target.value;});return;
       }
-      if(n==='cal-evaluation'){void switchEdition(e.target.value);return;}
+      if(n==='cal-evaluation'){if(el.closest('[data-games]')){const u=new URL(location.href);if(e.target.value==='2020')u.searchParams.set('evaluation','2020');else u.searchParams.delete('evaluation');location.assign(u.href);return;}void switchEdition(e.target.value);return;}
       if (n === "cal-preset") { preset(e.target.value); update(); } else if (["cal-on", "cal-source", "cal-mode", "cal-trap"].includes(n)) update(); });
     el.addEventListener("click", e => {
       const b = e.target.closest("[data-cal]"); if (!b) return; const a = b.dataset.cal;
