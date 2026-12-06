@@ -35,7 +35,7 @@ test('public chart uses default 2026 but historical 2020 data URLs are explicit'
  for(const name of ['ame2026.json','nubase2026.json','nuclear-states2026.json','ame2026-reactions.json',
                     'ame2020.json','nubase2020.json','nuclear-states.json','ame2020-reactions.json'])
    assert.ok(html.includes(name),name);
- assert.ok(script.includes("get('evaluation')==='2020'?'2020':'2026'"));
+ assert.ok(script.includes("get('evaluation')||'2026'"));assert.match(script,/Unsupported AME\/NUBASE edition/);
  assert.match(script,/nc-edition/);assert.match(script,/dataset\.activeEvaluation/);
  assert.ok(!script.includes('P.primitive("AME2020:"+key(Z,N)'), 'mass primitive must follow selected edition');
 });
