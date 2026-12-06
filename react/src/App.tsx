@@ -73,6 +73,29 @@ function SharedView({tab,lang}:{tab:string;lang:Lang}){
   },[tab,lang]);
   return <div key={tab+lang} ref={ref} data-lang={lang} data-root={siteRoot} data-locale={prefix(lang)} data-resources={tab==="daily"?"true":undefined}/>;
 }
+function NobelView({lang}:{lang:Lang}){
+  const ref=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const root=ref.current!;let active=true,dispose:(()=>void)|undefined;
+    const controller=new AbortController();
+    const mount=async()=>{
+      const response=await fetch(prefix(lang),{signal:controller.signal});
+      if(!response.ok)throw Error("Homepage");
+      const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+      const original=doc.querySelector<HTMLElement>("[data-nobel-card]");
+      if(!original)throw Error("Nobel card");
+      const card=document.importNode(original,true);
+      // Load the shared script before inserting the card to avoid automatic double mounting.
+      await script(localPath("js/nobel-of-the-day.js"));
+      if(!active)return;
+      root.replaceChildren(card);
+      dispose=(window as unknown as {ZGNobel:{mount:(r:HTMLElement)=>()=>void}}).ZGNobel.mount(card);
+    };
+    mount().catch(()=>{if(active){root.replaceChildren();const a=document.createElement("a");a.href=prefix(lang)+"#nobel-of-the-day";a.textContent=({en:"Nobel Prize of the Day — open homepage",zh:"每日诺贝尔奖——打开主页",fi:"Päivän Nobel-palkinto – etusivu",de:"Nobelpreis des Tages – Startseite",ja:"今日のノーベル賞 — ホーム",fr:"Prix Nobel du jour — accueil"} as Record<string,string>)[lang];root.append(a);}});
+    return()=>{active=false;controller.abort();dispose?.();root.replaceChildren();};
+  },[lang]);
+  return <div ref={ref} className="nobel-react"/>;
+}
 export default function App(){
  const initialLang=new URLSearchParams(location.search).get("lang")||"en";
  const [lang,setLang]=useState<Lang>((["en","zh","fi","de","ja"].includes(initialLang)?initialLang:"en") as Lang);
@@ -91,6 +114,7 @@ export default function App(){
  {tab==="talks"&&<><p>{site.talks.length} {zh?"条有公开来源的报告":"talks with public sources"}</p><ol className="records">{site.talks.map(t=><li key={t.date+t.title}><strong>{t.date}</strong> · <a href={t.url} dangerouslySetInnerHTML={{__html:t.title_html}}/><p>{t.event} · {t.place}</p></li>)}</ol></>}
  {(tab==="facilities"||tab==="daily")&&<SharedView key={tab+lang} tab={tab} lang={lang}/>}
  {page&&!["publications","talks","facilities","daily"].includes(tab)&&<div className="prose" dangerouslySetInnerHTML={{__html:canonicalHtml(page.html||"")}}/>}
+ {tab==="about"&&<NobelView key={lang} lang={lang}/>}
  {tab==="blog"&&<a href={prefix(lang)+"posts/"}>{zh?"阅读博客":"Read the blog"}</a>}
  {(tab==="about"||tab==="research")&&<div className="canonical-gallery">{site.gallery.images.filter(i=>tab==="research"||("home" in i&&i.home)).map((i,index)=><figure key={index}>{"file" in i?<img src={localPath("img/gallery/"+i.file)} alt={i.caption[lang]||i.caption.en} loading="lazy"/>:"video" in i?<video controls preload="none" poster={localPath("img/gallery/"+i.poster)}><source src={localPath("img/gallery/"+i.video)}/></video>:null}<figcaption>{i.caption[lang]||i.caption.en}{"url" in i&&<><br/><a href={i.url}>{"source" in i?i.source:zh?"来源":"Source"}</a></>}</figcaption></figure>)}</div>}
  </section></main></div>;
