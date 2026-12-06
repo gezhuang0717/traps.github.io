@@ -6,6 +6,7 @@
 (() => {
   if (window.zgExport) return;
   const save = (blob, name) => {
+    if(!(blob instanceof Blob)||blob.size===0)throw Error("Export failed: empty file");
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   };
@@ -44,13 +45,13 @@
     png(render, name, scale = 4) {
       const c = typeof render === "function" ? render(scale) : render;
       if (imageFormat === "pdf") { imagePdf(c, name); return; }
-      c.toBlob(b => save(b, `${name}-${stamp()}.png`), "image/png");
+      c.toBlob(b => {if(!b||!b.size){alert("PNG export failed; try a smaller raster size.");return;}save(b, `${name}-${stamp()}.png`);}, "image/png");
     },
     pdf(render, name, scale = 4) {
       imagePdf(typeof render === "function" ? render(scale) : render, name);
     },
     csv(header, rows, name) {
-      const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+      const q = v => v == null ? "" : /[",\r\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
       const text = "﻿" + [header, ...rows].map(r => r.map(q).join(",")).join("\r\n");
       save(new Blob([text], { type: "text/csv;charset=utf-8" }), `${name}-${stamp()}.csv`);
     },

@@ -10,7 +10,9 @@
 (() => {
   const root = document.querySelector("[data-nuclide-chart]");
   if (!root) return;
-  const evaluationYear=new URLSearchParams(window.location.search).get('evaluation')==='2020'?'2020':'2026';
+  const requestedEvaluation=new URLSearchParams(window.location.search).get('evaluation')||'2026';
+  if(!['2020','2026'].includes(requestedEvaluation)){const status=root.querySelector('[data-nc-reaction-status]');if(status)status.textContent='Unsupported AME/NUBASE edition: '+requestedEvaluation;return;}
+  const evaluationYear=requestedEvaluation;
   const EDITION={year:evaluationYear,ame:'AME'+evaluationYear,nubase:'NUBASE'+evaluationYear};
   const editionText=text=>String(text??'').replaceAll('AME2020',EDITION.ame).replaceAll('NUBASE2020',EDITION.nubase);
   if(evaluationYear==='2020'){
@@ -69,7 +71,7 @@
   const pc = root.querySelector("canvas.nc-plot"), pg = pc.getContext("2d"), pq = root.querySelector("[name=nc-pq]"), pchain = root.querySelector("[name=nc-pchain]"), pinfo = root.querySelector(".nc-pinfo");
   const MAGIC = [2, 8, 20, 28, 50, 82, 126], SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
   const sup = n => String(n).replace(/\d/g, d => SUP[d]);
-  let rows = [], M = new Map(), EL = [], view = { s: 4, x: 10, y: 0 }, pin = null, hover = null, mode = "decay", filt = "all", anim = null;
+  let rows = [], M = new Map(), massOrigins=new Map(), EL = [], view = { s: 4, x: 10, y: 0 }, pin = null, hover = null, mode = "decay", filt = "all", anim = null;
   let chain = null, plotPts = [], modPts = [], plotHover = null, plotDomain = null, bands = [], residualPts = [], visibleSeries = [], residualDomain = null;
   const rc=root.querySelector("canvas.nc-residual"),rg=rc.getContext("2d");
   // Cached standalone HTML may predate the optional figure-style asset/host.
@@ -118,7 +120,13 @@
   const sizeCanvas = (c, w, h) => { const k = DPR(); c._cw = w; c._ch = h; c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.aspectRatio = `${w} / ${h}`; };
 
   /* ---------- physics with uncertainties (keV); est = any input from systematics (#) ---------- */
-  const get = (Z, N) => { const r = M.get(key(Z, N)); return r && r[3] != null ? P.primitive(EDITION.ame+":"+key(Z,N),r[3],r[4],!!r[5],!!r[13]) : null; };
+  const get = (Z, N) => {
+    const r=M.get(key(Z,N)),origin=massOrigins.get(key(Z,N))||EDITION.ame;
+    if(!r||r.massUnavailable||!Number.isFinite(r[3]))return null;
+    const value=P.primitive(origin+':'+key(Z,N),r[3],r[4],!!r[5],!!r[13]);
+    if(origin!==EDITION.ame)value.source=origin+' ground-state mass';
+    return value;
+  };
   let MEn = { v: 8071.3181, e: 0.0004, est: false }, MEH = { v: 7288.971064, e: 0.000013, est: false }, MEa = { v: 2424.91587, e: 0.00015, est: false };
   /* combine a·x + b·y + … ; uncertainties in quadrature (AME correlations neglected) */
   const comb=P.combine;
@@ -699,6 +707,43 @@
   }
 
   /* ---------- source/state presentation (pure; no mass recalculation) ---------- */
+  function lookupDisplayState(catalogue,text){
+    let name=String(text).trim().replace(/\s/g,''),index='0',match;
+    const states={g:0,m:1,n:2,p:3,q:4,r:5,x:6,i:8,j:9};
+    if((match=name.match(/^([A-Za-z]{1,2})-?(\d+)$/)))name=match[2]+match[1];
+    if((match=name.match(/^(\d+)m(\d*)([A-Za-z]{1,2})$/))){index=match[2]||'1';name=match[1]+match[3];}
+    else if((match=name.match(/^(\d+[A-Za-z]{1,2})(?:m(\d*)|\*)$/))){index=match[2]||'1';name=match[1];}
+    else if((match=name.match(/^(\d+[A-Za-z]{1,2})\[([gmnpqrxij]|\d+)\]$/))){index=String(states[match[2]]??match[2]);name=match[1];}
+    return catalogue.lookupState(name,index);
+  }
+  function lookupBookmark(catalogue,params){
+    const name=params.get('nuclide');if(!name)return null;
+    return lookupDisplayState(catalogue,params.has('state')?name+'['+params.get('state')+']':name);
+  }
+  function validateChartPair(data,catalogue,edition,reference){
+    if(!Array.isArray(data?.rows)||!Array.isArray(data?.elements)||
+       !new RegExp('\\b'+edition.ame+'\\b').test(data.source||'')||
+       !new RegExp('\\b'+edition.nubase+'\\b').test(data.source||''))
+      throw new Error('Chart source does not match selected '+edition.ame+'/'+edition.nubase);
+    const identities=new Set();
+    for(const row of data.rows){
+      const id=row[0]+'-'+row[1];
+      if(!Number.isInteger(row[0])||!Number.isInteger(row[1])||row[0]<0||row[1]<0||identities.has(id)||
+         !catalogue.lookupState((row[0]+row[1])+row[2],0))throw new Error('Invalid or mismatched chart nucleus '+id);
+      identities.add(id);
+      let atom;try{atom=catalogue.atom(row[0]+row[1],row[2],0);}catch(_){continue;}
+      if(!Number.isFinite(row[3])||Math.abs(atom.value.v-(row[0]+row[1]+row[3]/931494.10242))>1e-12||
+        (atom.value.e==null)!=(row[4]==null)||atom.value.e!=null&&Math.abs(atom.value.e*931494.10242-row[4])>1e-8||
+        !!atom.value.est!==!!row[5]||!!atom.value.sigmaEst!==!!row[13])
+        throw new Error('Chart mass or uncertainty differs from selected catalogue at '+id);
+    }
+    if(reference){
+      const expected=catalogue.metadata.ground_mass_source?.sha256,
+        actual=reference.data.metadata?.sources?.find(s=>s.table==='mass')?.sha256;
+      if(reference.adapter.edition!==edition.ame || expected&&actual&&expected!==actual)
+        throw new Error('Evaluated reactions and mass catalogue have different sources');
+    }
+  }
   function cardLabels(language='en') {
     const labels={
       en:{ground:'Ground state [g]',ame:'AME2020 ground-state mass excess',derived:'Ground-state derived quantities',selected:'Selected NUBASE2020 state',context:'The reference card and chain remain ground-state quantities.',stateME:'NUBASE2020 selected-state mass excess',excitation:'Excitation energy Eₓ',precision:'Sources and published precision',rounding:'AME2020 mass excess is shown at its tabulated precision in keV. NUBASE2020 state masses retain their published precision; small rounding differences are expected. Derived energies are in MeV; B/A is in MeV per nucleon.'},
@@ -1201,6 +1246,12 @@
   }
   /* "revised": the whole chain with the new inputs (AME2020 values replaced by the New + AME2020 value where one exists);
      "changed": only the segments that touch a changed point. Lines run through the true N; only the markers are offset. */
+  function drawChainConnections(c,points,px,py,sc){
+    const segments=CP.lineSegments(points);
+    const paint=items=>{c.beginPath();for(const [a,b] of items){c.moveTo(px(a.x),py(a.y));c.lineTo(px(b.x),py(b.y));}c.stroke();};
+    paint(segments.solid);
+    if(chainInput('gap-lines')?.checked){c.save();c.setLineDash([2*sc,5*sc]);paint(segments.gaps);c.restore();}
+  }
   function drawRevised(c,px,py,group,hyb,mode){
     c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();
     for(const [a,b] of CP.revisedSegments(plotPts.filter(p=>p.series==='ame'&&p.g===group),hyb,mode)){c.moveTo(px(a.x),py(a.y));c.lineTo(px(b.x),py(b.y));}
@@ -1252,7 +1303,7 @@
       c.strokeStyle=col;c.lineWidth=(s.shape==='model'?1:1.2)*lw*sc;c.setLineDash(s.shape==='model'?[6*sc,4*sc]:s.id==='hybrid'?[2*sc,3*sc]:[]);
       const hybridSets=visibleSeries.filter(v=>v.id==='hybrid').length,lineMode=modeSetting==='revised'&&hybridSets>1?'changed':modeSetting,revisedLine=showLine&&s.id==='hybrid'&&(lineMode==='revised'||lineMode==='changed');   /* several input sets: each colours only its own changed segments */
       if(revisedLine){c.setLineDash([]);c.lineWidth=1.7*lw*sc;drawRevised(c,px,py,group,ps,lineMode);}
-      else if(showLine&&s.id!=='loaded'){c.beginPath();ps.forEach((p,i)=>i&&CP.connects(ps[i-1],p)?c.lineTo(px(p.x),py(p.y)):c.moveTo(px(p.x),py(p.y)));c.stroke();}c.setLineDash([]);
+      else if(showLine&&(s.id!=='loaded'||chainInput('import-lines')?.checked)){drawChainConnections(c,ps,px,py,sc);}c.setLineDash([]);
       for(const p of ps){
         if(p.x<x0||p.x>x1)continue;
         const xx=px(p.x+shiftOf(p.series)),yy=py(p.y),color=col;c.strokeStyle=color;c.fillStyle=color;
@@ -1307,7 +1358,7 @@
     drawBands(c,residualPts,px,py);
     for(const s of visibleSeries.filter(s=>s.id!=='ame'))for(const group of plotPts.groups||[]){
       const ps=residualPts.filter(p=>inSeries(p,s)&&p.g===group);c.strokeStyle=s.color;c.fillStyle=s.color;c.setLineDash(s.shape==='model'?[5,3]:s.id==='hybrid'?[2,3]:[]);
-      if(showLine&&s.id!=='loaded'){c.beginPath();ps.forEach((p,i)=>i&&CP.connects(ps[i-1],p)?c.lineTo(px(p.x),py(p.y)):c.moveTo(px(p.x),py(p.y)));c.stroke();}c.setLineDash([]);
+      if(showLine&&(s.id!=='loaded'||chainInput('import-lines')?.checked)){drawChainConnections(c,ps,px,py,sc);}c.setLineDash([]);
       ps.forEach(p=>{const x=px(p.x+shiftOf(p.series)),y=py(p.y),background=exporting?'#fff':getComputedStyle(document.documentElement).getPropertyValue('--zg-card').trim()||'#fff';CP.paintMarker(c,s.shape,x,y,2.5*mark,s.color,p.est||s.open,background);if(showErr&&p.e>0){c.beginPath();c.moveTo(x,py(p.y-p.e));c.lineTo(x,py(p.y+p.e));c.stroke();}});
     }
     c.restore();if(c===rg)rc.setAttribute('aria-label','Δ = series − '+EDITION.ame+', keV; shared x '+domain.x0+'–'+domain.x1+'; '+residualPts.length+' points');
@@ -1357,7 +1408,7 @@
     else if(e.key.startsWith('Arrow'))applyPlotView(CP.panExtent(plotDomain,e.key==='ArrowLeft'?-dx:e.key==='ArrowRight'?dx:0,e.key==='ArrowDown'?-dy:e.key==='ArrowUp'?dy:0));
   });
   pq.onchange = () => { if (["beta2", "dmod"].includes(pq.value) && !Object.keys(MOD).length) loadModels().then(() => plotChain()); const au = EXPQ.includes(pq.value) && MODES[pq.value].aux; if (au && !AUX[au]) loadAux(au).then(() => plotChain()).catch(() => plotChain()); plotChain(); };
-  root.querySelectorAll(".nc-prange input, [name=nc-lines], [name=nc-err], [name=nc-reference-ring], [name=nc-linemode], [name=nc-dodge], [name=nc-muteame], [name=nc-merge], [name=nc-legendsplit]").forEach(el => el.addEventListener("input", () => plotChain()));
+  root.querySelectorAll(".nc-prange input, [name=nc-lines], [name=nc-gap-lines], [name=nc-import-lines], [name=nc-err], [name=nc-reference-ring], [name=nc-linemode], [name=nc-dodge], [name=nc-muteame], [name=nc-merge], [name=nc-legendsplit]").forEach(el => el.addEventListener("input", () => plotChain()));
   /* One choice that sets the options together: "publication" = revised curve in colour over a grey AME2020 line, markers offset, error bars, no reference ring. */
   chainInput('pubpreset')?.addEventListener('change',e=>{
     const v=e.target.value;if(!v)return;
@@ -1400,12 +1451,12 @@
     const f = o => o ? [String(o.v / 1000), o.e == null ? '' : String(o.e / 1000), o.est ? '#' : '', ...info(o)] : ['', '', '', '', '', '', ''];
     const m = src !== "ame" && MOD[src] ? MOD[src].map.get(key(r[0], r[1])) : null;
     const modelInfo = m ? [false, false, 'model uncertainty unavailable', MOD[src].name || src] : ['', '', '', ''];
-    return [r[0], r[1], r[0] + r[1], r[2], d.me ? d.me.v : '', d.me ? d.me.e ?? '' : '', d.me?.est ? '#' : '', ...info(d.me), ...f(d.BEA), ...f(d.sn), ...f(d.s2n), ...f(d.sp), ...f(d.s2p), ...f(d.qbm), ...f(d.qec), ...f(d.qa), ...f(d.d3n), ...f(d.d3p), ...f(d.vpn), ...Object.keys(window.ZGMassSurface.filters).flatMap(k=>f(d[k])), ...window.ZGMassSurface.quantities.filter(k=>k.startsWith('q')&&!['qbm','qec','qa'].includes(k)).flatMap(k=>f(d[k])), ...['BE','d2n','d2p','d5n','d5p','wig'].flatMap(k=>f(d[k])), r[7], r[8], r[10], r[9] || '', r[11].length, ...(src !== 'ame' ? [m ? m[0] : '', m && m[1] != null ? m[1] / 1000 : '', ...modelInfo] : [])];
+    return [EDITION.ame,EDITION.nubase,'g',r[12]||r[0]+'-'+r[1]+'-0',r[0], r[1], r[0] + r[1], r[2], d.me ? d.me.v : '', d.me ? d.me.e ?? '' : '', d.me?.est ? '#' : '', ...info(d.me), ...f(d.BEA), ...f(d.sn), ...f(d.s2n), ...f(d.sp), ...f(d.s2p), ...f(d.qbm), ...f(d.qec), ...f(d.qa), ...f(d.d3n), ...f(d.d3p), ...f(d.vpn), ...Object.keys(window.ZGMassSurface.filters).flatMap(k=>f(d[k])), ...window.ZGMassSurface.quantities.filter(k=>k.startsWith('q')&&!['qbm','qec','qa'].includes(k)).flatMap(k=>f(d[k])), ...['BE','d2n','d2p','d5n','d5p','wig'].flatMap(k=>f(d[k])), r[7], r[8], r[10], r[9] || '', r[11].length, ...(src !== 'ame' ? [m ? m[0] : '', m && m[1] != null ? m[1] / 1000 : '', ...modelInfo] : [])];
   };
   const csvHead = () => {
     const info = k => [k+'_value_extrapolated', k+'_uncertainty_extrapolated', k+'_uncertainty_basis', k+'_source'];
     const f = k => { const unit = k === 'BE/A' ? 'MeV_per_nucleon' : 'MeV'; return [k+'_'+unit, 'd'+k+'_'+unit, k+'_flag', ...info(k)]; };
-    return ['Z', 'N', 'A', 'El', 'ME_keV', 'dME_keV', 'ME_flag', ...info('ME'), ...['BE/A', 'Sn', 'S2n', 'Sp', 'S2p', 'Qbeta-', 'QEC', 'Qalpha', 'D3n', 'D3p', 'dVpn'].flatMap(f), ...Object.keys(window.ZGMassSurface.filters).flatMap(f), ...window.ZGMassSurface.quantities.filter(k=>k.startsWith('q')&&!['qbm','qec','qa'].includes(k)).flatMap(f), ...['BE','d2n','d2p','d5n','d5p','wig'].flatMap(f), 'T1/2', 'Jpi', 'decay_modes', 'discovery_year', 'isomers', ...(src !== 'ame' ? ['ME_keV_'+src, 'beta2_'+src, ...info('ME_'+src)] : [])];
+    return ['mass_evaluation','state_evaluation','state_label','state_id','Z', 'N', 'A', 'El', 'ME_keV', 'dME_keV', 'ME_flag', ...info('ME'), ...['BE/A', 'Sn', 'S2n', 'Sp', 'S2p', 'Qbeta-', 'QEC', 'Qalpha', 'D3n', 'D3p', 'dVpn'].flatMap(f), ...Object.keys(window.ZGMassSurface.filters).flatMap(f), ...window.ZGMassSurface.quantities.filter(k=>k.startsWith('q')&&!['qbm','qec','qa'].includes(k)).flatMap(f), ...['BE','d2n','d2p','d5n','d5p','wig'].flatMap(f), 'T1/2', 'Jpi', 'decay_modes', 'discovery_year', 'isomers', ...(src !== 'ame' ? ['ME_keV_'+src, 'beta2_'+src, ...info('ME_'+src)] : [])];
   };
   root.querySelector("[name=nc-line-width]").onchange = () => { draw(); drawPlot(); drawResidual(); };
   function exportColorKey(){
@@ -1456,8 +1507,8 @@
   root.querySelector("[data-nc=pcsv]").onclick = () => {
     if(!plotDomain||!chainFigureStyle.valid())return;
     const points=plotPts.concat(modPts).map(p=>({...p,panel:'value',unit:PQ[pq.value][2]})).concat(residualPts);
-    X.csv(['panel','chain_type','chain','x','Z','N','A','element','quantity','unit','value','uncertainty','uncertainty_basis','flag','series','source','input_provenance','loaded_table_sha256','AME_version','model_source_url','model_raw_sha256','axis_x0','axis_x1','axis_y0','axis_y1','input_labels','marker','marker_open','color','AME_reference_extrapolated','experimental_band_lower','experimental_band_upper','value_extrapolated','uncertainty_extrapolated','figure_style_json','line_mode','marker_offset_N','AME_grey'],
-      points.map(p=>{const s=seriesMeta(p.series,p.labels);return [p.panel,pchain.value,p.g,p.x,p.r[0],p.r[1],p.r[0]+p.r[1],p.r[2],pq.value,p.unit,p.y,p.e??'',MOD[p.series]?(p.panel==='residual'?'AME only; model uncertainty unavailable':'unavailable model uncertainty'):(p.valueObj?.uncertainty_model||'independent primitives; shared terms cancelled'),p.est?'#':'',p.series,p.valueObj?.source||p.source,JSON.stringify(p.typed_provenance?[p.typed_provenance]:MM.provenance(p.dependencyValue||p.valueObj,inputTable)),measured.hash(),EDITION.ame+'/'+EDITION.nubase,MOD[p.series]?.url||'',MOD[p.series]?.source?.raw_sha256||MOD[p.series]?.source?.sha256||'',plotDomain.x0,plotDomain.x1,p.panel==='value'?plotDomain.y0:residualDomain?.y0??'',p.panel==='value'?plotDomain.y1:residualDomain?.y1??'',JSON.stringify(p.labels||[]),s.shape,!!(p.est||s.open),pointColor(p,s),!!p.referenceEstimated,chainInput('band').checked&&['ame','loaded','hybrid'].includes(p.series)&&!p.est&&p.e>0?p.y-p.e:'',chainInput('band').checked&&['ame','loaded','hybrid'].includes(p.series)&&!p.est&&p.e>0?p.y+p.e:'',!!p.est,!!p.valueObj?.sigmaEst,JSON.stringify(chainStyle()),chainInput('lines').checked?(chainInput('linemode').value||'series'):'none',Number(chainInput('dodge').value)||0,!!chainInput('muteame').checked];}),FS.exportName(chainStyle(),'chain-'+pq.value));
+    X.csv(['panel','chain_type','chain','x','Z','N','A','element','quantity','unit','value','uncertainty','uncertainty_basis','flag','series','source','input_provenance','loaded_table_sha256','AME_version','model_source_url','model_raw_sha256','axis_x0','axis_x1','axis_y0','axis_y1','input_labels','marker','marker_open','color','AME_reference_extrapolated','experimental_band_lower','experimental_band_upper','value_extrapolated','uncertainty_extrapolated','figure_style_json','line_mode','marker_offset_N','AME_grey','gap_guides','connect_imported_points'],
+      points.map(p=>{const s=seriesMeta(p.series,p.labels);return [p.panel,pchain.value,p.g,p.x,p.r[0],p.r[1],p.r[0]+p.r[1],p.r[2],pq.value,p.unit,p.y,p.e??'',MOD[p.series]?(p.panel==='residual'?'AME only; model uncertainty unavailable':'unavailable model uncertainty'):(p.valueObj?.uncertainty_model||'independent primitives; shared terms cancelled'),p.est?'#':'',p.series,p.valueObj?.source||p.source,JSON.stringify(p.typed_provenance?[p.typed_provenance]:MM.provenance(p.dependencyValue||p.valueObj,inputTable)),measured.hash(),EDITION.ame+'/'+EDITION.nubase,MOD[p.series]?.url||'',MOD[p.series]?.source?.raw_sha256||MOD[p.series]?.source?.sha256||'',plotDomain.x0,plotDomain.x1,p.panel==='value'?plotDomain.y0:residualDomain?.y0??'',p.panel==='value'?plotDomain.y1:residualDomain?.y1??'',JSON.stringify(p.labels||[]),s.shape,!!(p.est||s.open),pointColor(p,s),!!p.referenceEstimated,chainInput('band').checked&&['ame','loaded','hybrid'].includes(p.series)&&!p.est&&p.e>0?p.y-p.e:'',chainInput('band').checked&&['ame','loaded','hybrid'].includes(p.series)&&!p.est&&p.e>0?p.y+p.e:'',!!p.est,!!p.valueObj?.sigmaEst,JSON.stringify(chainStyle()),chainInput('lines').checked?(chainInput('linemode').value||'series'):'none',Number(chainInput('dodge').value)||0,!!chainInput('muteame').checked,!!chainInput('gap-lines')?.checked,!!chainInput('import-lines')?.checked];}),FS.exportName(chainStyle(),'chain-'+pq.value));
   };
 
   /* ---------- events ---------- */
@@ -1733,7 +1784,7 @@
         parts.push(cb.dataset.opt==='nz'?'N = Z':zh?'幻数线':'Magic-number lines');
       }else if(cb.dataset.drip){
         const name='S'+(cb.dataset.drip.startsWith('s2')?'₂':'')+(cb.dataset.drip.endsWith('n')?'ₙ':'ₚ');
-        const n=rows.length?dripLine(cb.dataset.drip).length:null;
+        const n=rows.length&&(src==='ame'||MOD[src])?dripLine(cb.dataset.drip).length:null;
         parts.push(name+' = 0: '+(n==null?'…':String(n))+
           (n===0?(zh?'（没有可确认的零交叉）':' (no confirmed crossing)'):''));
       }else if(cb.dataset.path){
@@ -1780,9 +1831,7 @@
     search.setCustomValidity("");
     if(!search.value.trim()){if(pin){zoomTo(pin,Math.max(34,view.s),undefined,true);return true;}search.focus();return false;}
     try {
-      const ion=catalog.resolve(search.value),atom=ion.atoms[0];
-      if(ion.atoms.length!==1||atom.count!==1)throw new Error(T.notfound);
-      const state=atom.state;
+      const state=lookupDisplayState(catalog,search.value);
       const r=state&&M.get(key(state.Z,state.N));if(!r)throw new Error(T.notfound);
       selectedState=state.id;pin=r;
       search.blur();zoomTo(r,Math.max(34,view.s),undefined,true);showCard(r);plotChain(r);
@@ -1812,7 +1861,8 @@
     return response.json();
   }).then(data=>{
     const adapter=window.ZGAMEEvaluated.fromData(data);
-    if(!adapter)throw Error('Invalid evaluated reaction table');
+    if(!adapter||adapter.edition!==EDITION.ame)throw Error('Reaction table does not match selected '+EDITION.ame);
+    if(chartReady)validateChartPair({rows,elements:EL,source:EDITION.ame+' '+EDITION.nubase},catalog,EDITION,{data,adapter});
     evaluated=adapter;evaluatedData=data;evaluatedWarning=false;
     updateReactionStatus('ready');
     if(chartReady){
@@ -1828,6 +1878,9 @@
     if(chartReady&&pin)showCard(pin);
   });
   Promise.all([fetch(root.dataset.src).then(r=>{if(!r.ok)throw new Error("Nuclear data unavailable");return r.json();}),P.load(root.dataset.catalogue,root.dataset.ame)]).then(([d,c]) => {
+    if(c.metadata.mass_edition!==EDITION.ame||c.metadata.state_edition!==EDITION.nubase)throw Error('Mass and state catalogue do not match selected evaluation');
+    validateChartPair(d,c,EDITION,null);
+    if(evaluated){try{validateChartPair(d,c,EDITION,{data:evaluatedData,adapter:evaluated});}catch(error){evaluated=null;evaluatedData=null;evaluatedWarning=true;updateReactionStatus('error',error.message);}}
     catalog=c;
     // The chart's selected evaluated mass table is authoritative for ALL
     // comparison captions. Set this synchronously at data-readiness time,
@@ -1838,8 +1891,11 @@
       editionHeader.textContent=label;
       editionHeader.dataset.evaluation=label;
     }
-    rows = d.rows; EL = d.elements; rows.forEach(r => M.set(key(r[0], r[1]), r));
-    MEn = get(0, 1) || MEn; MEH = get(1, 0) || MEH; MEa = get(2, 2) || MEa;
+    rows=d.rows;EL=d.elements;M.clear();massOrigins.clear();
+    for(const r of rows){M.set(key(r[0],r[1]),r);try{massOrigins.set(key(r[0],r[1]),c.atom(r[0]+r[1],r[2],0).source);}catch(_){r.massUnavailable=true;}}
+    MEn=get(0,1);MEH=get(1,0);MEa=get(2,2);
+    if(!MEn||!MEH||!MEa)throw Error('Selected evaluation lacks neutron, hydrogen or helium reference mass');
+    memo.clear();dripCache.clear();
     root.querySelector(".nc-count").textContent = `${rows.length} ${T.nuclides} · ${rows.reduce((a,r)=>a+r[11].length,0)} ${T.state_count}`;
     measured=window.ZGMeasuredMassUI.attach(root,T,catalog,get,table=>{
       // A newly adopted/removed input changes stencils and may shift the extrema.
@@ -1850,12 +1906,12 @@
       if(pin)showCard(pin);impactRebuild();
     });
     inputTable=measured.table();
-    loadIndex().then(reportOverlays).catch(error=>{modelFailure();reportOverlays();});
-    buildPT(); drawLegend(); fit(); fsel.onchange(); reportOverlays();
     chartReady=true;root.dataset.chartReady='true';
+    loadIndex().then(()=>{draw();reportOverlays();}).catch(error=>{modelFailure();reportOverlays();});
+    buildPT(); drawLegend(); fit(); fsel.onchange(); reportOverlays();
     function openBookmark(){
       const params=new URLSearchParams(location.search),name=params.get('nuclide');if(!name)return false;
-      const state=catalog.lookupState(name,params.get('state')||0),r=state&&M.get(key(state.Z,state.N));
+      const state=lookupBookmark(catalog,params),r=state&&M.get(key(state.Z,state.N));
       if(!r){card.hidden=false;card.textContent=T.notfound;return true;}
       search.value=name+(state.source_state_index?'['+state.label+']':'');selectedState=state.id;pin=r;zoomTo(r);showCard(r);plotChain(r);return true;
     }

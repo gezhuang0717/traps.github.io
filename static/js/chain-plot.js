@@ -34,6 +34,15 @@
     return found;
   }
   const connects = (a, b, step = 1) => a && b && a.g === b.g && a.series === b.series && b.x - a.x === step;
+  function lineSegments(points){
+    const sorted=points.filter(valid).slice().sort((a,b)=>a.x-b.x),solid=[],gaps=[];
+    for(let i=1;i<sorted.length;i++){
+      const a=sorted[i-1],b=sorted[i],step=b.x-a.x;
+      if(a.g!==b.g||a.series!==b.series||a.styleKey!==b.styleKey||step<=0)continue;
+      (step===1?solid:gaps).push([a,b]);
+    }
+    return {solid,gaps};
+  }
   /* Segments of the "revised" curve of one chain: AME2020 points where nothing changed, the changed (New + AME2020) value where one exists.
      mode "revised": every pair of neighbouring N; mode "changed": only the pairs that touch a changed point. Returns [[pointA, pointB], ...]. */
   function revisedSegments(amePts, changedPts, mode) {
@@ -129,7 +138,7 @@
   function paintMarker(c,shape,x,y,r,color,open=false,background='#fff'){
     markerPath(c,shape,x,y,r);c.fillStyle=open?background:color;c.strokeStyle=color;c.fill();c.stroke();
   }
-  const api = { chainExtent, geometry, nearest, connects, revisedSegments, seriesShift, mergeDuplicateInputs, rangeFor, zoomExtent, panExtent, chartFit, composition, experimentalFilter, experimentalBands, residualStyle, markers, markerPath, paintMarker };
+  const api = { chainExtent, geometry, nearest, connects, lineSegments, revisedSegments, seriesShift, mergeDuplicateInputs, rangeFor, zoomExtent, panExtent, chartFit, composition, experimentalFilter, experimentalBands, residualStyle, markers, markerPath, paintMarker };
   host.ZGChainPlot = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -146,6 +146,9 @@
     <label>{{ $t.pq }} <select name="nc-pq" aria-describedby="nc-filter-formula"></select></label>
     <label>{{ $t.pchain }} <select name="nc-pchain"><option value="Z">{{ $t.p_iso }}</option><option value="N">{{ $t.p_isot }}</option><option value="A">{{ $t.p_isob }}</option></select></label>
     <label class="nc-chk"><input type="checkbox" name="nc-lines" checked> {{ $t.p_lines }}</label>
+    <label class="nc-chk"><input type="checkbox" name="nc-gap-lines"> {{ index (dict "en" "Dashed guides across data gaps" "zh" "以虚线跨越缺失数据" "fi" "Katkoviivat data-aukkojen yli" "de" "Gestrichelte Hilfslinien über Datenlücken" "ja" "欠損区間を破線で接続" "fr" "Guides en pointillés à travers les lacunes") $k }}</label>
+    <label class="nc-chk"><input type="checkbox" name="nc-import-lines"> {{ index (dict "en" "Connect imported points" "zh" "连接导入点" "fi" "Yhdistä tuodut pisteet" "de" "Importierte Punkte verbinden" "ja" "インポート点を接続" "fr" "Relier les points importés") $k }}</label>
+    <small class="zg-muted">{{ index (dict "en" "Dashed guides are visual only; no missing values are interpolated." "zh" "虚线仅作视觉引导；不插补缺失数值。" "fi" "Katkoviivat ovat vain visuaalisia ohjeita; arvoja ei interpoloida." "de" "Hilfslinien dienen nur der Orientierung; fehlende Werte werden nicht interpoliert." "ja" "破線は視覚的な補助のみで、欠損値を補間しません。" "fr" "Les guides sont uniquement visuels ; aucune valeur manquante n’est interpolée.") $k }}</small>
     <label class="nc-chk"><input type="checkbox" name="nc-err" checked> {{ $t.p_err }}</label>
     <label>{{ $t.p_linemode }} <select name="nc-linemode"><option value="series">{{ $t.lm_series }}</option><option value="revised" data-nc-label="lm_revised">{{ $t.lm_revised }}</option><option value="changed">{{ $t.lm_changed }}</option></select></label>
     <label>{{ $t.p_dodge }} <input type="number" name="nc-dodge" class="nc-num" min="0" max="0.4" step="0.02" value="0"></label>
@@ -206,13 +209,13 @@
 </section>
 {{/* The Lab shortcode already supplies these helpers before the chart. Keep standalone chart pages self-contained. */}}
 {{ if not (.Page.HasShortcode "lab") }}
-<script defer src="{{ "js/zg-export.js" | relURL }}"></script>
-<script defer src="{{ "js/physics.js" | relURL }}?v=state-links-2"></script>
+<script defer src="{{ "js/zg-export.js" | relURL }}?v={{ readFile "static/js/zg-export.js" | sha256 }}"></script>
+<script defer src="{{ "js/physics.js" | relURL }}?v={{ readFile "static/js/physics.js" | sha256 }}"></script>
 {{ end }}
 <script defer src="{{ "js/chain-plot.js" | relURL }}?v={{ readFile "static/js/chain-plot.js" | sha256 }}"></script>
 {{ if not (.Page.Store.Get "zg-figure-style-loaded") }}{{ .Page.Store.Set "zg-figure-style-loaded" true }}
-<link rel="stylesheet" href="{{ "css/figure-style.css" | relURL }}">
-<script defer src="{{ "js/figure-style.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ "css/figure-style.css" | relURL }}?v={{ readFile "static/css/figure-style.css" | sha256 }}">
+<script defer src="{{ "js/figure-style.js" | relURL }}?v={{ readFile "static/js/figure-style.js" | sha256 }}"></script>
 {{ end }}
 <script defer src="{{ "js/mass-quantity-menu.js" | relURL }}?v={{ readFile "static/js/mass-quantity-menu.js" | sha256 }}"></script>
 <script defer src="{{ "js/ame-evaluated.js" | relURL }}?v={{ readFile "static/js/ame-evaluated.js" | sha256 }}"></script>
