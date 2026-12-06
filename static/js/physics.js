@@ -60,10 +60,10 @@
     const edition=(name,kind)=>{const match=String(name||'').match(new RegExp('\\b'+kind+'(2020|2026)\\b'));if(!match)throw Error('Missing or unsupported '+kind+' edition metadata');return kind+match[1];};
     const massEdition=edition(ameData?.metadata?.name||ameData?.source,'AME');
     const stateEdition=edition(data?.source?.name,'NUBASE');
-    if(data.source.mass_sha256&&ameData.metadata?.sha256&&data.source.mass_sha256!==ameData.metadata.sha256)throw Error('Nuclear-state catalogue and AME mass-source checksums disagree');
     if(massEdition.slice(3)!==stateEdition.slice(6))
       throw Error('Mixed mass/state evaluations: '+massEdition+' with '+stateEdition+
         '. Choose matching AME/NUBASE year.');
+    if(data.source.mass_sha256&&ameData.metadata?.sha256&&data.source.mass_sha256!==ameData.metadata.sha256)throw Error('Nuclear-state catalogue and AME mass-source checksums disagree');
     const states = new Map(data.states.map(s => [s.id, s])), groups = new Map(), ground = new Map();
     data.states.forEach(s => { const k = s.element.toLowerCase() + s.A; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); if (!s.source_state_index) ground.set(k, s); });
     const ame = new Map(ameData.rows.map(r => [r[2].toLowerCase() + r[1], r]));
