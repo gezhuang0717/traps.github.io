@@ -10,6 +10,8 @@ Olen **akatemiatutkija ja vastuullinen johtaja** Jyväskylän yliopiston fysiika
 
 Työskentelen Eksoottiset ytimet ja suihkut (IGISOL) -ryhmässä JYFLTRAP-Penning-loukun ja monikertaheijastavan lentoaikamassaspektrometrian (MR-TOF) parissa. Akatemiahankkeen [MASSPASS](https://www.jyu.fi/en/projects/mass-measurements-of-exotic-nz-nuclei-up-to-100sn-and-the-vicinity-for-nuclear-physics-and-nuclear) johtajana mittaan eksoottisten *N* = *Z* -ytimien massoja kaksoismaagiseen ¹⁰⁰Sn-ytimeen asti IGISOLissa ja RIKENissä.
 
+**Rahoitus:** Zhuang Ge kiittää [Suomen Akatemiaa](https://converis.jyu.fi/converis/portal/detail/Organisation/4381089?lang=en_GB) (Research Council of Finland, aiemmin englanniksi Academy of Finland) hankkeen nro 354589 rahoituksesta.
+
 Olen väitellyt tohtoriksi Saitaman yliopistossa / RIKEN Nishina Centerissä (Japani) sekä Kiinan tiedeakatemian yliopistossa / Institute of Modern Physicsissä. Olen työskennellyt RIKENin, GSI:n ja IMP:n varastorengaslaitteistoilla sekä IGISOLissa — tutkijatohtorina JYFLTRAPilla (2019–2021) ja GSI:n FRS/Super-FRS-ryhmässä (2021–2023) — ennen paluutani Jyväskylään akatemiatutkijaksi vuonna 2023.
 
 Opetan tohtorikurssia *Laserit ja loukut ydinfysiikan tutkimuksessa*. Sivustolla on valikoituja julkisia julkaisuja ja pääesitelmiä; ryhmän jäsenet ja yhteistyökumppanit löytyvät [Ryhmä-sivulta](group/).

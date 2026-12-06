@@ -9,6 +9,8 @@ Je suis **chercheur de l’Académie de Finlande et responsable scientifique** a
 
 Au sein du groupe Noyaux et faisceaux exotiques (IGISOL), je travaille avec le piège de Penning JYFLTRAP et la spectrométrie de masse à temps de vol multiréflexion (MR-TOF). Je dirige le projet [MASSPASS](https://www.jyu.fi/en/projects/mass-measurements-of-exotic-nz-nuclei-up-to-100sn-and-the-vicinity-for-nuclear-physics-and-nuclear), consacré aux noyaux exotiques *N* = *Z* jusqu’à ¹⁰⁰Sn, à IGISOL et au RIKEN.
 
+**Remerciements financiers :** Zhuang Ge remercie le [Conseil de la recherche de Finlande](https://converis.jyu.fi/converis/portal/detail/Organisation/4381089?lang=en_GB) (anciennement Academy of Finland) pour son soutien financier dans le cadre du projet nº 354589.
+
 J’ai obtenu mes doctorats à l’Université de Saitama / RIKEN Nishina Center au Japon et à l’Université de l’Académie chinoise des sciences / Institute of Modern Physics en Chine. Après des travaux sur les anneaux de stockage au RIKEN, au GSI et à l’IMP, j’ai été chercheur postdoctoral à JYFLTRAP (2019–2021), puis dans le groupe FRS/Super-FRS du GSI (2021–2023). Je suis revenu à Jyväskylä en 2023.
 
 J’enseigne le cours doctoral *Lasers et pièges pour l’étude de la physique nucléaire*. Ce site rassemble des publications et des conférences publiques sélectionnées ; les membres et les partenaires figurent sur la page [Équipe](group/).
