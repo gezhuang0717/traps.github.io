@@ -202,8 +202,13 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             assert modal.locator(".nc-card").get_attribute("data-expansion-identity")=="same-card"
             assert evidence.inner_text().replace("↙ Return to compact view","").strip()==before_text.replace("↗ Expand publications and influences","").strip()
             assert modal.locator(".nc-card").evaluate("(e)=>e.scrollHeight>e.clientHeight")
-            saved=json.loads(get_download(page,evidence.locator("[data-nc-evidence-save]"),temp,"expanded-162Ta",".json").read_text())
-            assert saved["state_id"]=="73-89-0" and saved["edition"]=="2026"
+            for fmt,delimiter in [("csv",","),("txt","\t")]:
+                saved=get_download(page,evidence.locator("[data-nc-evidence-save='"+fmt+"']"),temp,"expanded-162Ta-"+fmt,"."+fmt)
+                with saved.open(encoding="utf-8-sig",newline="") as stream:
+                    evidence_rows=list(csv.DictReader(stream,delimiter=delimiter))
+                assert evidence_rows and all(r["state_id"]=="73-89-0" and r["edition"]=="2026" for r in evidence_rows)
+                assert any(r["section"]=="input_equation_candidate" and "1986RU05" in r["reference_key"] for r in evidence_rows)
+                assert all(not r["published_influence_percent"] for r in evidence_rows if r["section"]=="input_equation_candidate")
             page.keyboard.press("Escape")
             modal.wait_for(state="hidden")
             assert chart.locator(".nc-stage > .nc-card").get_attribute("data-expansion-identity")=="same-card"
@@ -212,7 +217,7 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             modal.wait_for(state="visible")
             modal.locator(".nc-collapse-button").click()
             modal.wait_for(state="hidden")
-            print("PASS expanded 162Ta publication reader: width, exact state, same card, JSON, Escape and collapse",flush=True)
+            print("PASS expanded 162Ta publication reader: width, exact state, same card, CSV/TXT, Escape and collapse",flush=True)
             chart.locator("[name=nc-search]").fill("100Sn")
             chart.locator("[data-nc=search-zoom]").click()
             chart.locator("[name=nc-cell-labels]").select_option("identity")
