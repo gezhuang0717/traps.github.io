@@ -1,6 +1,56 @@
 {
   "entries": [
     {
+      "date": "2026-12-07",
+      "type": "preprint",
+      "title": "Probing the evolution of deformation beyond $N=90$ and the astrophysical $r$-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba",
+      "summary": "S. Rausch et al. — The atomic masses of neutron-rich isotopes $^{146-151}$Ba ($Z=56$, $N=90$\\, - \\,$95$) have been measured with the JYFLTRAP double Penning trap mass spectrometer at the IGISOL facility, employing the phase-imaging ion-cyclotron-resonance (PI-ICR) technique.…",
+      "url": "https://arxiv.org/abs/2612.07157v1",
+      "source": "arXiv — ion traps & mass spectrometry",
+      "tags": [
+        "trap"
+      ],
+      "lang": "en",
+      "published": "2026-12-04",
+      "arxiv": "2612.07157v1",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected",
+      "facility_ids": [
+        "igisol-jyfltrap"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "type": "preprint",
+      "title": "First Observation of $^{123}$Te L1-Shell and K-Shell Electron Capture",
+      "summary": "CUORE Collaboration et al. — The electron capture decay of $^{123}$Te to $^{123}$Sb is a second forbidden unique transition with a low Q-value of 51.912(67) keV. In this paper, we present the first observation of $^{123}$Te L1- and K-shell electron capture with the Cryogenic…",
+      "url": "https://arxiv.org/abs/2612.07411v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-04",
+      "arxiv": "2612.07411v1",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Physicists 'squeeze' the largest object yet into a near-quantum state",
+      "summary": "How most things move is bound by the laws of classical physics. But at the scale of individual atoms and smaller, matter begins to follow a different set of rules, not of classical physics, but of quantum mechanics. Where exactly is the line between the two? And at what point…",
+      "url": "https://phys.org/news/2026-12-physicists-largest-quantum-state.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-06",
       "type": "news",
       "title": "Scientists demonstrate elusive rarefaction shock waves that were predicted more than 80 years ago",
@@ -12790,24 +12840,24 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-06T22:28:12+00:00",
+    "checked_at": "2026-12-07T10:29:48+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
         "status": "PASS",
-        "matched": 0,
-        "new": 0
+        "matched": 1,
+        "new": 1
       },
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 3,
-        "new": 0
+        "matched": 1,
+        "new": 1
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
-        "matched": 3,
+        "matched": 1,
         "new": 0
       },
       {
@@ -12820,7 +12870,7 @@
         "source": "Phys.org — nuclear physics",
         "status": "PASS",
         "matched": 30,
-        "new": 0
+        "new": 1
       },
       {
         "source": "Physical Review Letters — Nuclear Physics",
