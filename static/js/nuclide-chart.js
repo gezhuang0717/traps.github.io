@@ -262,7 +262,7 @@
   /* discrete classes with a fixed legend (ground-state spin, mass precision, model deviation), parity filters and view options */
   const CL = window.ZGChartClasses, WHITE = "#ffffff";
   let emptyColour = "#e5e7eb", zpar = "all", npar = "all", isoMark = false;
-  let classOn = true, classN = 9, classMethod = "manual", classText = "0.1, 0.5, 1, 5, 10, 50, 100, 500", classScheme = "default", classState = null, isolateMode = "";  /* initial precision scale in physical keV */
+  let classOn = true, classN = 9, classMethod = "manual", classText = "0.1, 1, 5, 10, 50, 100, 500, 1000", classScheme = "default", classState = null, isolateMode = "";  /* initial precision scale in physical keV */
   const isolate = new Set();
   let syncClassControls = () => {}, syncRangeControls = () => {};
   const syncColourControls = () => { syncClassControls(); syncRangeControls(); };
@@ -1678,7 +1678,7 @@
     if(mode!==next&&(mode==='precb'||next==='precb')){
       const read=()=>({on:classOn,n:classN,method:classMethod,text:classText,scheme:classScheme});
       if(mode==='precb')changeColourMode.precision=read();else changeColourMode.other=read();
-      const p=next==='precb'?(changeColourMode.precision||{on:true,n:9,method:'manual',text:'0.1, 0.5, 1, 5, 10, 50, 100, 500',scheme:'default'}):(changeColourMode.other||{on:true,n:9,method:'equal',text:'',scheme:'default'});
+      const p=next==='precb'?(changeColourMode.precision||{on:true,n:9,method:'manual',text:'0.1, 1, 5, 10, 50, 100, 500, 1000',scheme:'default'}):(changeColourMode.other||{on:true,n:9,method:'equal',text:'',scheme:'default'});
       classOn=p.on;classN=p.n;classMethod=p.method;classText=p.text;classScheme=p.scheme;
       for(const [name,value] of [['nc-class-n',p.n],['nc-class-method',p.method],['nc-class-edges',p.text],['nc-class-scheme',p.scheme]]){
         const el=root.querySelector('[name="'+name+'"]');if(el)el.value=String(value);
