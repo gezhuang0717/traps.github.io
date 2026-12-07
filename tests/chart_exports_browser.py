@@ -108,6 +108,11 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             assert colour.input_value()=="precb" and classes.is_checked() and classes.is_enabled()
             assert chart.locator("[name=nc-class-n]").input_value()=="9"
             assert edges.is_enabled() and manual.is_enabled()
+            assert edges.input_value()=="0.1, 1, 2, 5, 10, 50, 100, 200"
+            assert chart.locator(".nc-legend [data-class='extrap']").count()==1
+            assert "Extrapolated" in chart.locator(".nc-legend [data-class='extrap']").inner_text()
+            assert "Extrapolated mass or uncertainty" not in chart.locator(".nc-legend").inner_text()
+            assert chart.locator(".nc-legend [data-class='none']").count()==1
             assert chart.locator("[name=nc-class-method]").input_value()=="manual"
             precision_before=chart.locator("canvas.nc-canvas").evaluate("(c)=>c.toDataURL()")
             edges.fill("0.01, 0.02, 0.05, 0.1, 1, 10, 50, 100")
@@ -160,7 +165,9 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             page.wait_for_function("()=>document.querySelector('#nuclide-chart canvas.nc-canvas').dataset.chartLayerMode==='evaluated-foreground'",timeout=90000)
             layered_image=canvas.evaluate("(c)=>c.toDataURL()")
             assert "AME2026" in chart.locator("[data-nc-source-info]").inner_text()
-            assert "30%" in chart.locator("[data-nc-source-info]").inner_text()
+            assert "75%" in chart.locator("[data-nc-source-info]").inner_text()
+            assert canvas.get_attribute("data-theory-opacity")=="0.75"
+            assert chart.locator("[name=nc-theory-opacity]").get_attribute("max")=="1.00"
             foreground.uncheck()
             assert canvas.get_attribute("data-chart-layer-mode")=="pure-model"
             assert canvas.evaluate("(c)=>c.toDataURL()")!=layered_image
@@ -169,7 +176,11 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=.55;e.dispatchEvent(new Event('input',{bubbles:true}))}")
             assert canvas.get_attribute("data-theory-opacity")=="0.55"
             assert canvas.evaluate("(c)=>c.toDataURL()")!=layered_image
-            chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=.3;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+            chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=1;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+            assert canvas.get_attribute("data-theory-opacity")=="1"
+            assert canvas.evaluate("(c)=>c.toDataURL()")!=layered_image
+            chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=.75;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+            assert canvas.evaluate("(c)=>c.toDataURL()")==layered_image
             chart.locator("[name=nc-model]").select_option("ame")
             page.wait_for_function("()=>document.querySelector('#nuclide-chart canvas.nc-canvas').dataset.chartLayerMode==='evaluated-only'")
             chart.locator("[data-nc=fit]").click()
