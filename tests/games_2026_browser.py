@@ -1,10 +1,29 @@
 #!/usr/bin/env python3
 """Real browser test: Games source edition and nuclear ion physics from verified AMDC data."""
-import json,os,pathlib,re
+import hashlib,json,os,pathlib,re
+from urllib.parse import parse_qs,urljoin,urlsplit
 from playwright.sync_api import sync_playwright
 BASE=os.getenv("GAMES_E2E_BASE","http://127.0.0.1:8771/").rstrip("/")+"/"
 ART=pathlib.Path(os.getenv("GAMES_E2E_ARTIFACTS","games2026-browser-evidence"))
 ART.mkdir(parents=True,exist_ok=True)
+def assert_sources(page, games, edition):
+ """Check actual source paths and SHA-256 cache keys, not raw URL suffixes."""
+ assert edition in ("2020", "2026")
+ catalogue = "nuclear-states2026.json" if edition == "2026" else "nuclear-states.json"
+ for attr, name in (("data-src", f"nubase{edition}.json"),
+                    ("data-ame", f"ame{edition}.json"),
+                    ("data-catalogue", catalogue)):
+  raw = games.get_attribute(attr)
+  assert raw, (attr, edition)
+  url = urljoin(page.url, raw)
+  parts = urlsplit(url)
+  assert parts.path.endswith("/data/" + name), (attr, url, edition)
+  versions = parse_qs(parts.query).get("v", [])
+  assert len(versions) == 1 and re.fullmatch(r"[a-f0-9]{64}", versions[0]), (attr, url)
+  response = page.request.get(url, timeout=30000)
+  assert response.ok, (attr, response.status, url)
+  assert hashlib.sha256(response.body()).hexdigest() == versions[0], (attr, url, "stale or invalid cache key")
+
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
  desktop=browser.new_context(viewport={"width":1360,"height":980},locale="en-US")
@@ -13,9 +32,7 @@ with sync_playwright() as p:
  page.on("pageerror",lambda e:errors.append(str(e)))
  page.goto(BASE+"games/",wait_until="domcontentloaded",timeout=30000)
  games=page.locator("[data-games]");games.wait_for(state="visible")
- assert games.get_attribute("data-src").endswith("/data/nubase2026.json")
- assert games.get_attribute("data-ame").endswith("/data/ame2026.json")
- assert games.get_attribute("data-catalogue").endswith("/data/nuclear-states2026.json")
+ assert_sources(page, games, "2026")
  assert games.locator("[data-games-edition]").input_value()=="2026"
  assert games.locator("[data-games-source-status]").inner_text().startswith("AME2026 + NUBASE2026")
  page.wait_for_function("()=>document.querySelectorAll('#g-hl .g-nuc').length===2",timeout=30000)
@@ -43,8 +60,7 @@ with sync_playwright() as p:
  older.wait_for(state="visible")
  page.wait_for_function("()=>document.querySelectorAll('#g-hl .g-nuc').length===2",timeout=30000)
  assert older.get_attribute("data-active-evaluation")=="2020"
- assert older.get_attribute("data-src").endswith("/data/nubase2020.json")
- assert older.get_attribute("data-ame").endswith("/data/ame2020.json")
+ assert_sources(page, older, "2020")
  assert "NUBASE2020" in older.locator("#g-hl > p.zg-muted").inner_text()
  assert "AME2020" in older.locator("[data-games-source-status]").inner_text()
  assert "/ame2020/" in older.locator("[data-games-source-link]").get_attribute("href")
@@ -55,7 +71,7 @@ with sync_playwright() as p:
  now=page.locator("[data-games]")
  page.wait_for_function("()=>document.querySelectorAll('#g-hl .g-nuc').length===2",timeout=30000)
  assert now.get_attribute("data-active-evaluation")=="2026"
- assert now.get_attribute("data-src").endswith("/data/nubase2026.json")
+ assert_sources(page, now, "2026")
  # Responsive layout stays inside a 390-pixel mobile screen.
  mobile=browser.new_context(viewport={"width":390,"height":850},device_scale_factor=1)
  m=mobile.new_page();mobile_errors=[]
