@@ -309,7 +309,7 @@ test('N/Z scale draws unsigned, aligned integers without dash-like tick strokes 
   assert.ok(calls.some(p=>p.value==='100'&&p.align==='right'));
   assert.ok(calls.some(p=>p.value==='100'&&p.align==='center'));
   for(const p of calls){
-    assert.match(p.value,/^(0|[1-9]\\d*)$/);
+    assert.match(p.value,/^(0|[1-9]\d*)$/);
     const n=Number(p.value);
     if(p.align==='right'){
       assert.equal(p.x,28);assert.equal(p.y,500-v.y-(n+.5)*v.s);assert.equal(p.baseline,'middle');
@@ -322,7 +322,7 @@ test('N/Z scale draws unsigned, aligned integers without dash-like tick strokes 
   assert.deepEqual(calls,screen.map(p=>({...p,x:p.x*2,y:p.y*2})));
   calls.length=0;enabled.checked=false;ctx.axes(canvas,v,500,500,1);
   assert.equal(calls.length,0);
-  const controls=[...template.matchAll(/<input\\b[^>]*name="nc-axis-scale"[^>]*>/g)];
-  assert.equal(controls.length,1);assert.match(controls[0][0],/\\schecked(?:\\s|>)/);
+  const controls=[...template.matchAll(/<input\b[^>]*name="nc-axis-scale"[^>]*>/g)];
+  assert.equal(controls.length,1);assert.match(controls[0][0],/\schecked(?:\s|>)/);
   assert.ok(template.indexOf('data-nc="fit"')<controls[0].index&&controls[0].index<template.indexOf('data-nc="random"'));
 });
