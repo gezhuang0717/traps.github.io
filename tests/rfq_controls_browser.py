@@ -205,7 +205,14 @@ def main():
             local(panel, "ms-mode").select_option("direct")
             expect(local(panel, "ms-U")).to_be_disabled()
             expect(local(panel, "ms-a")).to_be_visible()
-            panel.locator('[data-motion-preset]').select_option("gentle")
+            preset = panel.locator('[data-motion-preset]')
+            preset.select_option("gentle")
+            # Force a redraw between choosing and applying the example. The
+            # toolbar is reconstructed, but its explicit choice must survive.
+            old_preset = preset.element_handle()
+            panel.locator('[name="rx-cycles"]').fill("49")
+            page.wait_for_function("(old) => !old.isConnected", arg=old_preset)
+            expect(preset).to_have_value("gentle")
             panel.locator('[data-motion-action="preset"]').click()
             expect(local(panel, "ms-mode")).to_have_value("voltage")
             for key in ("ms-U", "ms-V", "ms-f", "ms-r0"):

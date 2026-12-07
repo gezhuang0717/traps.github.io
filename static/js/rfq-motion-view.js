@@ -3,6 +3,9 @@
  */
 (function (host) {
   'use strict';
+  // The scene is rebuilt on shared input changes. Keep the pending preset
+  // choice on its stable chart container until the user explicitly loads it.
+  const selectedPresetByChart = new WeakMap();
   const NS = 'http://www.w3.org/2000/svg', BLUE = '#2475bd', TEAL = '#138575', GOLD = '#d17a22';
   const EN = {
     time:'Micromotion and secular motion', orbit:'Transverse orbit', phase:'Transverse phase space',
@@ -84,6 +87,8 @@
     const tools=make('div','rfq-motion-toolbar'),presetLabel=make('label','',t.preset),presets=make('select');
     presets.setAttribute('aria-label',t.preset);presets.dataset.motionPreset='';
     for(const key of ['custom','gentle','strong','orbitPreset','flight','phases','unstable']){const o=make('option','',t[key]);o.value=key;presets.append(o);}
+    presets.value=selectedPresetByChart.get(chart)||'custom';
+    presets.addEventListener('change',()=>selectedPresetByChart.set(chart,presets.value));
     const load=make('button','zg-btn zg-btn-ghost',t.apply);load.type='button';load.dataset.motionAction='preset';
     load.addEventListener('click',()=>{if(presets.value!=='custom')onPreset?.(presets.value);});
     presetLabel.append(presets);tools.append(presetLabel,load);
