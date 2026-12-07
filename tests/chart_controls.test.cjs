@@ -278,6 +278,8 @@ test('official Fig.1 uses exact lower-inclusive boundaries and distinct publicat
  h.get('nc-precision-preset').value='paper';h.get('nc-precision-preset').fire('change');
  assert.deepEqual([...h.ctx.classState.edges],[1,2,4,12,60,200]);
  assert.equal(h.get('nc-class-n').value,'7');
+ assert.equal(h.get('nc-range-manual').disabled,true);
+ assert.equal(h.get('.nc-range-note').attrs['data-range-state'],'publication-preset');
  assert.equal(h.ctx.colour([50,50,'Sn',-1,.999]),'#000000');
  assert.equal(h.ctx.colour([50,50,'Sn',-1,1]),'#800080');
  assert.equal(h.ctx.colour([50,50,'Sn',-1,200]),'#a00020');
