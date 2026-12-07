@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=fs.readFileSync('static/js/nuclide-chart.js','utf8');
-test('geometry overlays are opt-in and painted after nuclear cells',()=>{
+test('geometry overlays are painted after nuclear cells',()=>{
  const draw=code.slice(code.indexOf('  function draw(c ='),code.indexOf('  const DRIP ='));
  assert.ok(draw.indexOf('for (const r of allRows())')<draw.indexOf('drawGeometryOverlays(c, v, Wd, Hd, sc)'));
  const ctx={};vm.runInNewContext(code.slice(code.indexOf('  function geometrySegments('),code.indexOf('  function drawGeometryOverlays(')),ctx);

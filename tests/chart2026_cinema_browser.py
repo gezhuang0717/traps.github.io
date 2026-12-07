@@ -161,8 +161,9 @@ with sync_playwright() as p:
     assert status.get_attribute('data-count')=='0'
     assert not overlays.locator('[data-opt=nz]').is_checked()
     chart.locator('[data-nc-overlay-default]').click()
-    assert status.get_attribute('data-count')=='1'
+    assert status.get_attribute('data-count')=='2'
     assert overlays.locator('[data-opt=nz]').is_checked()
+    assert overlays.locator('[data-opt=magic]').is_checked()
     contour=overlays.locator('[data-drip=sn]')
     contour.check()
     assert 'Sₙ = 0:' in status.inner_text()
@@ -170,11 +171,12 @@ with sync_playwright() as p:
     rp=overlays.locator('[data-path=rp]')
     rp.check()
     page.wait_for_function("()=>document.querySelector('[data-nc-overlay-feedback]')?.textContent.includes('111 reference points')",timeout=20000)
-    assert status.get_attribute('data-count')=='2'
+    assert status.get_attribute('data-count')=='3'
     rp.uncheck()
     # Numerical-class checkbox must enable real controls in numeric color mode.
     colour=chart.locator("[name=nc-colour]")
-    # Default 'Decay mode' is categorical: numerical min/max cannot apply.
+    # Decay mode is categorical; the default precision map is numerical.
+    colour.select_option("decay")
     assert chart.locator("[name=nc-range-manual]").is_disabled()
     choose_numeric=chart.locator('[data-nc="range-numeric"]')
     assert choose_numeric.is_visible()
