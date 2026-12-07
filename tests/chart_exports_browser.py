@@ -154,6 +154,26 @@ with tempfile.TemporaryDirectory(prefix="chart-acceptance-") as tmp:
             chart.locator("[name=nc-axis-scale]").check()
             assert canvas.evaluate("(c)=>c.toDataURL()")==year_image,"Re-enabling N/Z numbers did not restore the chart"
             chart.locator("[name=nc-colour]").select_option("me")
+            foreground=chart.locator("[name=nc-ame-foreground]")
+            assert foreground.is_checked()
+            chart.locator("[name=nc-model]").select_option("frdm2012")
+            page.wait_for_function("()=>document.querySelector('#nuclide-chart canvas.nc-canvas').dataset.chartLayerMode==='evaluated-foreground'",timeout=90000)
+            layered_image=canvas.evaluate("(c)=>c.toDataURL()")
+            assert "AME2026" in chart.locator("[data-nc-source-info]").inner_text()
+            assert "30%" in chart.locator("[data-nc-source-info]").inner_text()
+            foreground.uncheck()
+            assert canvas.get_attribute("data-chart-layer-mode")=="pure-model"
+            assert canvas.evaluate("(c)=>c.toDataURL()")!=layered_image
+            foreground.check()
+            assert canvas.get_attribute("data-chart-layer-mode")=="evaluated-foreground"
+            chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=.55;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+            assert canvas.get_attribute("data-theory-opacity")=="0.55"
+            assert canvas.evaluate("(c)=>c.toDataURL()")!=layered_image
+            chart.locator("[name=nc-theory-opacity]").evaluate("(e)=>{e.value=.3;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+            chart.locator("[name=nc-model]").select_option("ame")
+            page.wait_for_function("()=>document.querySelector('#nuclide-chart canvas.nc-canvas').dataset.chartLayerMode==='evaluated-only'")
+            chart.locator("[data-nc=fit]").click()
+            print("PASS model background, evaluated foreground, pure-model alternative and opacity",flush=True)
             chart.locator("[name=nc-export-colorbar]").check()
             withkey=png_size(get_download(page,chart.locator("[data-nc=png]"),temp,"chart-key",".png"))
             chart.locator("[name=nc-export-colorbar]").uncheck()
