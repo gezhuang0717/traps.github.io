@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-07T10:29:50+00:00",
+  "generated": "2026-12-08T07:30:10+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -5932,6 +5932,188 @@
   ],
   "daily": [
     {
+      "date": "2026-12-08",
+      "type": "preprint",
+      "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
+      "summary": "PhyTS Collaboration et al. — We introduce PhyTS, a benchmark suite of precision physics time series datasets for machine learning, spanning experiments in gravitational-wave detection, dark matter searches, neutrino mass determination, and stellar variability detection. Despite…",
+      "url": "https://arxiv.org/abs/2612.10394v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "arxiv": "2612.10394v1",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "job",
+      "title": "Postdoctoral Research Fellow, Applied AI in Healthcare Operations — Sloan-Kettering Inst.",
+      "summary": "North America · deadline 2027-01-17 · POSTDOC. Warren Alpert Center for Digital and Computational Pathology Department of Pathology and Laboratory Medicine | Memorial Sloan Kettering Cancer Center The Warren Alpert Center for Digital and Computational Pathology at Memorial…",
+      "url": "https://inspirehep.net/jobs/3237264",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-04",
+      "deadline": "2027-01-17",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Team builds ultrafast 'stopwatch' for particle detectors",
+      "summary": "Knowing the when and where of subatomic particle interactions inside a detector is essential for physicists to understand exactly what happened and what kind of particles were involved, and to tell one signal from another. Future high-energy physics experiments will require…",
+      "url": "https://phys.org/news/2026-12-team-ultrafast-stopwatch-particle-detectors.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Unraveling the iridescence of peacock feathers: How genetics influence nanostructures",
+      "summary": "The vibrant colors of birds are due to nanostructures in the feathers themselves—that much is known. But how do genetic changes affect the formation of these nanostructures and produce such colorful splendor? A team of researchers at Friedrich-Alexander-Universität…",
+      "url": "https://phys.org/news/2026-12-unraveling-iridescence-peacock-feathers-genetics.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Fluid physics offers a new explanation for how fibers linked to Parkinson's form",
+      "summary": "Scientists from Tokyo Metropolitan University have shown how fluid flow can speed up the formation of fibers of a protein called alpha-synuclein. In the brain, these fibers are known to be associated with Parkinson's disease and Lewy body dementia. The scientists discovered in…",
+      "url": "https://phys.org/news/2026-12-fluid-physics-explanation-fibers-linked.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Very few bowlers can get frighteningly fast—a biomechanist explains how they do it",
+      "summary": "Nothing in cricket is as dangerous and exhilarating as a fast bowler letting the ball fly at speeds that international batters struggle to cope with.",
+      "url": "https://phys.org/news/2026-12-bowlers-fast-biomechanist.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Portable Flamingo microscope captures living tissue in 3D at a fraction of commercial systems' cost",
+      "summary": "Being able to see the intricacies of living tissue in real time is a core pursuit of biological microscopy. Now, as reported in a new study in the journal Nature, a team of microscopy developers and users has developed a portable, modular, cutting-edge yet affordable microscope…",
+      "url": "https://phys.org/news/2026-12-portable-flamingo-microscope-captures-tissue.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Ultrafast light pulses reveal signs of electrons moving in sync in solar cell material",
+      "summary": "When sunlight hits a solar cell, electrons and atoms are set in motion. But what exactly happens during the first thrilling trillionths of a second? Researchers at Lund University have now succeeded in finding out. The discovery could eventually contribute to more efficient…",
+      "url": "https://phys.org/news/2026-12-ultrafast-pulses-reveal-electrons-sync.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Turbo for molecular imaging of tissues: Plasma beams speed sample prep",
+      "summary": "Cryo-electron tomography (cryo-ET) is a powerful technique that lets scientists watch proteins and other molecular machines at work inside cells and tissues. The method keeps getting better, allowing researchers to study ever larger and more complex samples, such as muscle…",
+      "url": "https://phys.org/news/2026-12-turbo-molecular-imaging-tissues-plasma.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Accidental discovery keeps bubbles from bursting for days",
+      "summary": "Bubbles are notoriously short-lived. Without stabilizing substances such as soap, they typically pop within a few seconds of forming in part because gravity draws liquid down from their thin outer film. But an international team of scientists has discovered a way to keep them…",
+      "url": "https://phys.org/news/2026-12-accidental-discovery-days.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Researcher explores the physics of electrified gases",
+      "summary": "Carmen Guerra-Garcia, SM '11, Ph.D. '15, makes lightning in a tunnel. Her laboratory is next door to MIT's Wright Brothers Wind Tunnel, where she and her students generate electrical discharges in winds of 100 miles per hour (160 kilometers per hour) to study how the simulated…",
+      "url": "https://phys.org/news/2026-12-explores-physics-electrified-gases.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Magnetic fields could expose a hidden phase in quantum spin liquids",
+      "summary": "Physicists at The University of Hong Kong (HKU) have predicted how a magnetic field could reveal hidden behavior in a quantum spin liquid. Large-scale computer simulations have uncovered a state called the chiral flux phase and distinctive magnetic signals that could help…",
+      "url": "https://phys.org/news/2026-12-magnetic-fields-expose-hidden-phase.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-07",
       "type": "preprint",
       "title": "Probing the evolution of deformation beyond $N=90$ and the astrophysical $r$-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba",
@@ -5975,6 +6157,142 @@
       "source": "Phys.org — nuclear physics",
       "tags": [
         "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "job",
+      "title": "Innovative Algorithm Lab Fellows for Cluster of Excellence “Color meets Flavor” — U. Bonn (main), Tech. U., Dortmund (main), U. Siegen (main), Jülich, Forschungszentrum",
+      "summary": "Europe · deadline 2027-01-17 · POSTDOC. The Cluster of Excellence Color meets Flavor (CmF) invites applications for up to two fellowship positions (2+1 years) within the newly established Innovative Algorithm Lab (IAL) . The IAL supports cutting-edge research at the interface…",
+      "url": "https://inspirehep.net/jobs/3238720",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "deadline": "2027-01-17",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Magnetars in Milliseconds",
+      "summary": "Author(s): Ricard Aguilera Miret High-resolution simulations of merging neutron stars show that these collisions can generate incredibly strong magnetic fields almost immediately. [Physics 19, 167] Published Mon Dec 07, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.167",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Making the Quantum World Accessible: Quantum Tunneling Explained",
+      "summary": "Jorge Cham, creator of PHD Comics, illustrates how the quantum weirdness of the microscopic world can sneak into a circuit you can hold your hand. [Physics 19, 169] Published Mon Dec 07, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.169",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Ultrafast process turns untreated wood and agricultural materials into cellulose nanocrystals",
+      "summary": "Nanomaterials, such as cellulose nanocrystals, combine the renewability of plants with extraordinary strength, stiffness and light weight. Derived from biomass like wood, bamboo and crop stalks, they offer a sustainable, biodegradable alternative to today's plastics. However,…",
+      "url": "https://phys.org/news/2026-12-ultrafast-untreated-wood-agricultural-materials.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Can nanosilver fluoride fight cavities without leaving a stain? The answer may start on the shelf",
+      "summary": "Researchers at Oregon State University have found ways to improve a promising new, noninvasive treatment for dental caries, a therapy that involves a dentist applying a liquid mixture of silver nanoparticles and fluoride to decaying teeth.",
+      "url": "https://phys.org/news/2026-12-nanosilver-fluoride-cavities-shelf.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "This AI system could speed up medicine, energy and security research",
+      "summary": "Watching the heart and lungs at work, developing new cancer treatments, detecting traces of explosives and keeping a rover trekking on Mars are a few applications of rare isotope research.",
+      "url": "https://phys.org/news/2026-12-ai-medicine-energy.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "Foundation model for super-resolution microscopy simplifies nanoscale image analysis",
+      "summary": "A team from Université Laval has developed the first foundation model for super-resolution microscopy, making it easier to analyze biomedical images at the nanometer scale. The study is published in Nature Methods.",
+      "url": "https://phys.org/news/2026-12-foundation-super-resolution-microscopy-nanoscale.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "news",
+      "title": "How mammals re-engineered their backbones to return to the sea",
+      "summary": "The path of evolution is often thought of as a straight line from the oceans onto land. However, for some mammals, time on land was merely a pit stop before their return to water, a move that would bring about major evolutionary change.",
+      "url": "https://phys.org/news/2026-12-mammals-backbones-sea.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-07",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "paper",
+      "title": "Conditional squeezing of a mechanical oscillator approaching the quantum regime",
+      "summary": "Nature Physics, Published online: 07 December 2026; doi:10.1038/s41567-026-03537-4 Squeezed states have reduced noise in one degree of freedom, making them an attractive resource for precision measurements. Now, a mechanical oscillator has been put into a squeezed state with…",
+      "url": "https://www.nature.com/articles/s41567-026-03537-4",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
       ],
       "lang": "en",
       "published": "2026-12-07",

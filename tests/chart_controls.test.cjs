@@ -35,7 +35,7 @@ function harness(initial='decay') {
   ctx.MODES={decay:{label:'decay',f:()=> '#111'},precb:{label:'precision',precision:true,v:r=>ctx.precisionStatus(r)===null?r[4]:null,lo:0,hi:1000,u:'keV',staticRange:true},me:numerical,
     hl:{label:'Half-life',v:r=>r.value,lo:-9,hi:20,u:'log₁₀(s)',staticRange:true},
     dme:{...numerical,label:'precision',rng:['0.001 keV','1 MeV'],lo:-3,hi:3},dame16:{...numerical,label:'edition',v:r=>ctx.AUX.ed?r.value:null,auto:true,div:true,aux:'ed'},beta2:{...numerical,label:'model',div:true,lo:-.3,hi:.4},mine:{...numerical,label:'mine',user:true,lo:0,hi:1}};
-  if(initial==='precb'){ctx.classOn=true;ctx.classMethod='manual';ctx.classText='0.1, 1, 5, 10, 50, 100, 500, 1000';get('nc-classes').checked=true;get('nc-class-method').value='manual';get('nc-class-edges').value=ctx.classText;ctx.rows=[[50,50,'Sn',-1,.03],[50,51,'Sn',-2,.3],[50,52,'Sn',-3,3],[50,53,'Sn',-4,30],[50,54,'Sn',-5,300],[50,55,'Sn',-6,30,1],[50,56,'Sn',null,null]];}
+  if(initial==='precb'){ctx.classOn=true;ctx.classMethod='manual';ctx.classText='0.1, 1, 2, 5, 10, 50, 100, 200';get('nc-classes').checked=true;get('nc-class-method').value='manual';get('nc-class-edges').value=ctx.classText;ctx.rows=[[50,50,'Sn',-1,.03],[50,51,'Sn',-2,.3],[50,52,'Sn',-3,3],[50,53,'Sn',-4,30],[50,54,'Sn',-5,300],[50,55,'Sn',-6,30,1],[50,56,'Sn',null,null]];}
   ctx.draw=()=>{ctx.painted=ctx.rows.map(r=>ctx.colour(r));};
   vm.createContext(ctx);
   vm.runInContext(cut('  const autoCache = new Map();','  const pick =')+'\n'+cut('  function officialPrecision(){','  /* ---------- drawing')+'\n'+cut('  const rngUnit =','  const darkHex =')+'\n'+cut('  function changeColourMode()','  /* ---- parity filters')+'\n'+cut('  /* ---- divided colour bar (default off:','  if (msel) msel.onchange')+'\nthis.colour=colour;this.bounds=bounds;this.colourGradient=colourGradient;this.syncColourControls=syncColourControls;',vm.createContext(Object.assign(ctx,{syncClassControls:()=>{},syncRangeControls:()=>{},syncColourControls:()=>{ctx.syncClassControls();ctx.syncRangeControls();}})));
@@ -261,13 +261,20 @@ test('default precision classes are editable in keV, with nine classes and expli
  assert.equal(h.get('nc-range-max').value,'1');
 });
 
-test('all nine requested precision classes have distinct default colours, including >1000 keV',()=>{
+test('all nine requested precision classes have distinct default colours, including >200 keV',()=>{
  const h=harness('precb');h.setMode('precb');
- const values=[.05,.5,3,7,30,75,300,750,2000];
+ const values=[.05,.5,1.5,3,7,30,75,150,300];
  const colours=values.map(v=>h.ctx.colour([50,50,'Sn',-1,v]));
  assert.equal(new Set(colours).size,9);
- assert.equal(h.ctx.colour([50,50,'Sn',-1,1000]),colours[7]);
- assert.notEqual(h.ctx.colour([50,50,'Sn',-1,1000.01]),colours[7]);
+ assert.equal(h.ctx.colour([50,50,'Sn',-1,200]),colours[7]);
+ assert.equal(h.ctx.colour([50,50,'Sn',-1,200.01]),colours[8]);
+ for(const [i,edge] of [.1,1,2,5,10,50,100,200].entries()){
+  assert.equal(h.ctx.colour([50,50,'Sn',-1,edge]),colours[i]);
+  assert.equal(h.ctx.colour([50,50,'Sn',-1,edge+1e-6]),colours[i+1]);
+ }
+ const sigmaFlag=[50,50,'Sn',-1,1,0];sigmaFlag[13]=1;
+ assert.equal(h.ctx.precisionStatus(sigmaFlag),'extrap');
+ assert.equal(h.ctx.precisionStatus([50,50,'Sn',-1,null]),'none');
  for(const c of colours)assert.ok(h.legend.innerHTML.includes(c));
  vm.runInContext(cut('  function exportColorKey(){','  function exportOverlayKey(){'),h.ctx);
  assert.deepEqual(Array.from(h.ctx.exportColorKey().items.slice(0,9),p=>p[0]),colours);
@@ -298,31 +305,6 @@ test('state bibliography preserves raw cutoff and reference and does not invent 
 });
 
 
-test('fixed NUBASE2026 Figure 1 citation survives both data editions in all six languages',()=>{
-  const yaml=fs.readFileSync(path.join(__dirname,'../data/nuclide_chart_labels.yaml'),'utf8');
-  const sections=yaml.split(/^(en|zh|fi|de|ja|fr):\s*$/m);
-  const seen=[];
-  for(let i=1;i<sections.length;i+=2){
-    const lang=sections[i], block=sections[i+1];
-    const label=key=>{
-      const match=block.match(new RegExp('^  '+key+': (".*")$','m'));
-      assert.ok(match,lang+' '+key);
-      return JSON.parse(match[1]);
-    };
-    const fixed={precision_paper:label('precision_paper'),precision_paper_note:label('precision_paper_note'),m_dame20:label('m_dame20')};
-    for(const evaluationYear of ['2020','2026']){
-      const T={...fixed,active:'AME2020 / NUBASE2020'};
-      vm.runInNewContext(cut('  for(const key of Object.keys(T)){','  // Hugo renders'),{T,evaluationYear});
-      for(const [key,value] of Object.entries(fixed))assert.equal(T[key],value,lang+' '+evaluationYear+' '+key);
-      assert.match(T.precision_paper_note,/NUBASE2026/);
-      assert.equal(T.active,'AME'+evaluationYear+' / NUBASE'+evaluationYear);
-    }
-    seen.push(lang);
-  }
-  assert.deepEqual(seen,['en','zh','fi','de','ja','fr']);
-});
-
-
 test('N/Z scale draws unsigned, aligned integers without dash-like tick strokes and can be hidden',()=>{
   const enabled={checked:true};
   const ctx={root:{querySelector:s=>s==='[name=nc-axis-scale]'?enabled:null},ink:'#222'};
@@ -350,4 +332,29 @@ test('N/Z scale draws unsigned, aligned integers without dash-like tick strokes 
   const controls=[...template.matchAll(/<input\b[^>]*name="nc-axis-scale"[^>]*>/g)];
   assert.equal(controls.length,1);assert.match(controls[0][0],/\schecked(?:\s|>)/);
   assert.ok(template.indexOf('data-nc="fit"')<controls[0].index&&controls[0].index<template.indexOf('data-nc="random"'));
+});
+
+
+test('fixed NUBASE2026 Figure 1 citation survives both data editions in all six languages',()=>{
+  const yaml=fs.readFileSync(path.join(__dirname,'../data/nuclide_chart_labels.yaml'),'utf8');
+  const sections=yaml.split(/^(en|zh|fi|de|ja|fr):\s*$/m);
+  const seen=[];
+  for(let i=1;i<sections.length;i+=2){
+    const lang=sections[i], block=sections[i+1];
+    const label=key=>{
+      const match=block.match(new RegExp('^  '+key+': (".*")$','m'));
+      assert.ok(match,lang+' '+key);
+      return JSON.parse(match[1]);
+    };
+    const fixed={precision_paper:label('precision_paper'),precision_paper_note:label('precision_paper_note'),m_dame20:label('m_dame20')};
+    for(const evaluationYear of ['2020','2026']){
+      const T={...fixed,active:'AME2020 / NUBASE2020'};
+      vm.runInNewContext(cut('  for(const key of Object.keys(T)){','  // Hugo renders'),{T,evaluationYear});
+      for(const [key,value] of Object.entries(fixed))assert.equal(T[key],value,lang+' '+evaluationYear+' '+key);
+      assert.match(T.precision_paper_note,/NUBASE2026/);
+      assert.equal(T.active,'AME'+evaluationYear+' / NUBASE'+evaluationYear);
+    }
+    seen.push(lang);
+  }
+  assert.deepEqual(seen,['en','zh','fi','de','ja','fr']);
 });
