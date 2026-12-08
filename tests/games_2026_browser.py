@@ -78,7 +78,6 @@ with sync_playwright() as p:
  m.on("pageerror",lambda e:mobile_errors.append(str(e)))
  m.goto(BASE+"games/",wait_until="domcontentloaded",timeout=30000)
  game=m.locator("[data-games]")
- page.wait_for_timeout(350)
  m.wait_for_function("()=>document.querySelectorAll('#g-hl .g-nuc').length===2",timeout=30000)
  assert game.locator("[data-games-edition]").input_value()=="2026"
  assert game.locator("#g-hl").is_visible()
