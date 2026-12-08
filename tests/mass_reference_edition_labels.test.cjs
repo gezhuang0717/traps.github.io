@@ -9,7 +9,12 @@ test('constant set is CODATA, not mislabelled with the historic AME2020 dataset'
  assert.equal(P.C.uKeV,931494.10242);
  assert.equal(P.catalogue(data('nuclear-states2026.json'),data('ame2026.json')).metadata.mass_edition,'AME2026');
  assert.equal(P.catalogue(data('nuclear-states.json'),data('ame2020.json')).metadata.mass_edition,'AME2020');
- assert.match(file('layouts/_shortcodes/lab.html'),/CODATA 2018 constants; AME mass evaluation is selected separately/);
+ const lab=file('layouts/_shortcodes/lab.html'), L=require('../static/js/lab-calculators.js');
+ assert.match(lab,/<option value="2026" selected>AME2026 \/ CODATA2022<\/option>/);
+ assert.match(lab,/<option value="2020">AME2020 \/ CODATA2018<\/option>/);
+ assert.equal(L.conversionConstants().version,'CODATA2022');
+ assert.equal(L.conversionConstants('2020').version,'CODATA2018');
+ assert.match(lab,/legacy trap and resolving calculators retain CODATA2018/);
 });
 test('measured masses compare against the actual selected evaluation, never a frozen AME2020 heading',()=>{
  const html=file('layouts/_partials/zg/measured-masses.html');
