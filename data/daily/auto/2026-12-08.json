@@ -106,7 +106,82 @@
       "published": "2026-12-07",
       "collected_at": "2026-12-08",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Ultrafast light pulses reveal signs of electrons moving in sync in solar cell material",
+      "summary": "When sunlight hits a solar cell, electrons and atoms are set in motion. But what exactly happens during the first thrilling trillionths of a second? Researchers at Lund University have now succeeded in finding out. The discovery could eventually contribute to more efficient…",
+      "url": "https://phys.org/news/2026-12-ultrafast-pulses-reveal-electrons-sync.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Turbo for molecular imaging of tissues: Plasma beams speed sample prep",
+      "summary": "Cryo-electron tomography (cryo-ET) is a powerful technique that lets scientists watch proteins and other molecular machines at work inside cells and tissues. The method keeps getting better, allowing researchers to study ever larger and more complex samples, such as muscle…",
+      "url": "https://phys.org/news/2026-12-turbo-molecular-imaging-tissues-plasma.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Accidental discovery keeps bubbles from bursting for days",
+      "summary": "Bubbles are notoriously short-lived. Without stabilizing substances such as soap, they typically pop within a few seconds of forming in part because gravity draws liquid down from their thin outer film. But an international team of scientists has discovered a way to keep them…",
+      "url": "https://phys.org/news/2026-12-accidental-discovery-days.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Researcher explores the physics of electrified gases",
+      "summary": "Carmen Guerra-Garcia, SM '11, Ph.D. '15, makes lightning in a tunnel. Her laboratory is next door to MIT's Wright Brothers Wind Tunnel, where she and her students generate electrical discharges in winds of 100 miles per hour (160 kilometers per hour) to study how the simulated…",
+      "url": "https://phys.org/news/2026-12-explores-physics-electrified-gases.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Magnetic fields could expose a hidden phase in quantum spin liquids",
+      "summary": "Physicists at The University of Hong Kong (HKU) have predicted how a magnetic field could reveal hidden behavior in a quantum spin liquid. Large-scale computer simulations have uncovered a state called the chiral flux phase and distinctive magnetic signals that could help…",
+      "url": "https://phys.org/news/2026-12-magnetic-fields-expose-hidden-phase.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2026-12-08T06:58:15+00:00"
+  "fetched": "2026-12-08T07:30:09+00:00"
 }
