@@ -183,6 +183,128 @@
       "verification_status": "feed-collected"
     },
     {
+      "date": "2026-12-08",
+      "type": "preprint",
+      "title": "Investigation of a proposed isomeric state in ${}^{158}$Pm",
+      "summary": "S. Waniganeththi et al. — Isomeric states in nuclei along the $r$-process nucleosynthesis path are important as they can influence final isotopic abundances. Specifically, for the odd-odd nucleus ${}^{158}\\mathrm{Pm}$, there are discrepancies between recent experiments and…",
+      "url": "https://arxiv.org/abs/2612.11481v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "arxiv": "2612.11481v1",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "preprint",
+      "title": "The inelastic scattering of dark matter massive particles on the 178m2-Hf isomer followed by the population of 8- band excited states",
+      "summary": "Vladimir Kirischuk et al. — New results of the experimental search for dark matter using the 178m2-Hf isomer are presented. This time, to measure the gamma-spectra of the 178m2-Hf isomer target, an anti-Compton spectrometer was used in the gamma-gamma coincidence mode. The…",
+      "url": "https://arxiv.org/abs/2612.11235v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-07",
+      "arxiv": "2612.11235v1",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Low-dose radiation helps drug-carrying nanoparticles take advantage of tumor inflammation",
+      "summary": "A major challenge in cancer treatment is ensuring the intended drugs reach the tumors, which are often hidden behind blood vessel walls. Researchers at the University at Buffalo have discovered a potential solution: pairing tumors' natural inflammation with drug-carrying…",
+      "url": "https://phys.org/news/2026-12-dose-drug-nanoparticles-advantage-tumor.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "From Germany to the Atacama Desert: First medium-sized telescope structures set to embark on their journey to CTAO-South",
+      "summary": "On Dec. 10, the structures of two medium-sized telescopes (MSTs), developed under the leadership of DESY, will begin their journey from the Port of Hamburg (Germany) to Chile, where they will become part of the Cherenkov Telescope Array Observatory's (CTAO's) southern array,…",
+      "url": "https://phys.org/news/2026-12-germany-atacama-medium-sized-telescope.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "High-speed cameras can reveal how litter sinks, rises and drifts in rivers",
+      "summary": "Until now, it has been difficult to accurately determine how different types of litter move in rivers. Researchers from the Karlsruhe Institute of Technology (KIT) and Imperial College London have investigated the behavior of common litter items in water by filming more than…",
+      "url": "https://phys.org/news/2026-12-high-cameras-reveal-litter-drifts.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Large uniaxial strain enables control of transport properties in layered antiferromagnets",
+      "summary": "Two-dimensional (2D) materials have attracted growing attention as a promising platform for exploring novel physical phenomena and developing next-generation electronic devices. Among them, van der Waals layered materials are particularly appealing because they can be…",
+      "url": "https://phys.org/news/2026-12-large-uniaxial-strain-enables-properties.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "news",
+      "title": "Making quantum calculations more precise—without additional steps",
+      "summary": "Imagine 100 people playing the telephone game. The first person whispers the message \"quantum superposition state\" into the second person's ear. Whatever reaches the last person will have very little to do with the original words.",
+      "url": "https://phys.org/news/2026-12-quantum-precise-additional.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "paper",
+      "title": "Hybridization-brightened interlayer 2p exciton state in bilayer MoS 2",
+      "summary": "Nature Physics, Published online: 08 December 2026; doi:10.1038/s41567-026-03536-5 Interlayer excitons have been widely studied in transition metal dichalcogenide heterostructures, but their excited states, such as the 2p state, have not been demonstrated. Now the 2p state is…",
+      "url": "https://www.nature.com/articles/s41567-026-03536-5",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-08",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-07",
       "type": "preprint",
       "title": "Probing the evolution of deformation beyond $N=90$ and the astrophysical $r$-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba",
@@ -13158,7 +13280,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-08T07:30:09+00:00",
+    "checked_at": "2026-12-08T21:34:30+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -13169,8 +13291,8 @@
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 2,
-        "new": 0
+        "matched": 4,
+        "new": 2
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
@@ -13181,7 +13303,7 @@
       {
         "source": "APS Physics — news",
         "status": "PASS",
-        "matched": 24,
+        "matched": 25,
         "new": 0
       },
       {
@@ -13211,8 +13333,8 @@
       {
         "source": "Nature Physics",
         "status": "PASS",
-        "matched": 7,
-        "new": 0
+        "matched": 5,
+        "new": 1
       },
       {
         "source": "TRIUMF news",
