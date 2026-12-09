@@ -139,6 +139,161 @@
       "verification_status": "feed-collected"
     },
     {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "Scrambled, not lost: A black-hole-inspired route to two-way quantum teleportation",
+      "summary": "In a recent Physical Review Letters (PRL) study, researchers showed theoretically that quantum information scrambling can be used to swap the collective states of two many-body systems.",
+      "url": "https://phys.org/news/2026-12-scrambled-lost-black-hole-route.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "UV-powered treatment breaks down two 'forever chemicals' in water at room temperature",
+      "summary": "Per- and polyfluoroalkyl substances (PFAS), the so-called \"forever chemicals,\" are now found in water and soil around the world, and exposure to them has been linked to a range of health effects in people. Getting rid of them has proved difficult for the same reason they are…",
+      "url": "https://phys.org/news/2026-12-uv-powered-treatment-chemicals-room.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "Scientists discover how living tissues wrinkle and learn to control it",
+      "summary": "Crush an empty soda can or bunch up a shirt sleeve, and a smooth surface suddenly develops folds and wrinkles. This response to compression, known as buckling, can damage thin structures and create unwanted creases. It can also produce organized patterns and help explain how…",
+      "url": "https://phys.org/news/2026-12-scientists-tissues-wrinkle.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "Generative AI decodes structural fingerprints in quantum materials",
+      "summary": "How microscopic structure governs material properties is a central question in condensed matter physics. But uncovering that structure can be challenging when measurements are limited or noisy. Researchers at Tohoku University and collaborating institutions have developed a…",
+      "url": "https://phys.org/news/2026-12-generative-ai-decodes-fingerprints-quantum.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "Shooting space junk with lasers from high-altitude balloons",
+      "summary": "We've talked plenty of times about the dangers of space debris, and that problem is continuing to get worse as we launch more and more payloads into orbit. But the details matter, and while there are plenty of plans for dealing with the larger pieces of junk, like spent rocket…",
+      "url": "https://phys.org/news/2026-12-space-junk-lasers-high-altitude.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "paper",
+      "title": "Bayesian analysis of proton-proton fusion in chiral effective field theory",
+      "summary": "Author(s): V. Barlucchi, A. Gnech, S. Degl'Innocenti, and L. E. Marcucci Proton-proton fusion is the fundamental reaction powering the Sun and other low-mass stars, yet its cross section at stellar energies cannot be measured directly and must be determined theoretically. In…",
+      "url": "http://link.aps.org/doi/10.1103/c92w-4s4k",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "paper",
+      "title": "Structural evolution and isotopic sensitivity in $^{16}\\mathrm{O}$-induced compound systems",
+      "summary": "Author(s): Amandeep Kaur, Gudveen Sawhney, BirBikram Singh, and S. Sihotra The fragmentation structure and decay dynamics of $^{16}\\mathrm{O}$-induced compound systems are investigated within the framework of the dynamical cluster-decay model (DCM) over the center-of-mass…",
+      "url": "http://link.aps.org/doi/10.1103/jt2m-yxrc",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-08",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "paper",
+      "title": "Observation of quantum entanglement between free electrons and photons",
+      "summary": "Nature Physics, Published online: 09 December 2026; doi:10.1038/s41567-026-03508-9 Unlike other combinations of particles and excitations, electrons and photons have never been observed in an entangled state. Now, quantum entanglement between a free electron and the photon it…",
+      "url": "https://www.nature.com/articles/s41567-026-03508-9",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "paper",
+      "title": "Experimental demonstration of electron–photon entanglement",
+      "summary": "Nature Physics, Published online: 09 December 2026; doi:10.1038/s41567-026-03506-x Entanglement has been observed in various photonic systems but has yet to be realized in free-electron optics. Now, electron–photon entanglement is realized using an entanglement witness in a…",
+      "url": "https://www.nature.com/articles/s41567-026-03506-x",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "news",
+      "title": "Le GANIL inaugure le bâtiment DESIR, son nouveau hall expérimental",
+      "summary": "Mardi 8 décembre 2026, le GANIL a inauguré le bâtiment de la nouvelle salle expérimentale DESIR (Décroissance, Excitation et Stockage d’Ions Radioactifs). Ce hall d’expériences pour les noyaux à très basse énergie fera le lien entre les deux ensembles accélérateurs du GANIL,…",
+      "url": "https://www.ganil-spiral2.eu/2026/12/09/le-ganil-inaugure-le-batiment-desir-son-nouveau-hall-experimental/",
+      "source": "GANIL news",
+      "tags": [
+        "facility"
+      ],
+      "lang": "en",
+      "published": "2026-12-09",
+      "collected_at": "2026-12-09",
+      "verification_status": "feed-collected",
+      "facility_ids": [
+        "ganil-spiral2"
+      ]
+    },
+    {
       "date": "2026-12-08",
       "type": "preprint",
       "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
@@ -13418,7 +13573,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-09T06:33:29+00:00",
+    "checked_at": "2026-12-09T18:35:36+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -13436,13 +13591,13 @@
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
         "matched": 4,
-        "new": 3
+        "new": 0
       },
       {
         "source": "APS Physics — news",
         "status": "PASS",
         "matched": 25,
-        "new": 1
+        "new": 0
       },
       {
         "source": "Phys.org — nuclear physics",
@@ -13465,14 +13620,14 @@
       {
         "source": "Physical Review C",
         "status": "PASS",
-        "matched": 9,
-        "new": 0
+        "matched": 11,
+        "new": 2
       },
       {
         "source": "Nature Physics",
         "status": "PASS",
         "matched": 5,
-        "new": 0
+        "new": 2
       },
       {
         "source": "TRIUMF news",
@@ -13484,7 +13639,7 @@
         "source": "GANIL news",
         "status": "PASS",
         "matched": 10,
-        "new": 0
+        "new": 1
       },
       {
         "source": "ECT* news & workshops",
