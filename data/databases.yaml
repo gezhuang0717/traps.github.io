@@ -1160,7 +1160,8 @@ items:
   org: Atomic Mass Data Center (IMP-CAS / IAEA)
   cat: masses
   kind: evaluated
-  url: https://amdc.impcas.ac.cn/masstables/Ame2026/filel.html
+  url: https://amdc.impcas.ac.cn/web/masseval.html
+  help: https://amdc.impcas.ac.cn/web/nubase_en.html
   short:
     en: 'Official AME2026, NUBASE2026, and RCT1/RCT2 evaluated mass, nuclear-state, separation and decay energy tables.'
     zh: AME2026、NUBASE2026 与 RCT1/RCT2 官方核质量、核态、粒子分离能和衰变能评价表。
@@ -1171,17 +1172,17 @@ items:
     fr: "Évaluation publiée 2026 des masses, états NUBASE et énergies de réaction, avec indicateurs d'extrapolation. Les archives 2020 restent accessibles."
   use:
     en:
-    - Download the original official mass.mas26 and nubase.mas26 files, and the two unrounded reaction-energy tables rct1.mas26 and rct2.mas26.
+    - Download mass.mas26 for full tabulated precision, massround.mas26 for the official rounded representation, nubase.mas26 for states, and rct1.mas26/rct2.mas26 for reaction energies. The AMDC page also provides covariance.mas26 and full_references.pdf.
     - Preserve the 2026 column format and the distinction between estimated mass excess and estimated uncertainty; * denotes an unavailable field.
     - Use the published RCT1/RCT2 reaction uncertainty, not a naive quadrature of correlated evaluated masses.
     - Compare 2026 against 2020 with edition labels; never treat the inter-edition difference as statistically independent without the covariance.
     zh:
-    - 从 AMDC 官方目录下载 mass.mas26、nubase.mas26、rct1.mas26、rct2.mas26 四个原始文件。
+    - 下载完整精度 mass.mas26、官方舍入版 massround.mas26、核态 nubase.mas26、反应能 rct1.mas26/rct2.mas26，以及 covariance.mas26 和 full_references.pdf。
     - 按原始 2026 定宽列解析，区分质量数值和不确定度的独立外推标记；* 表示缺失数据。
     - 优先使用 RCT1/RCT2 发表的反应能不确定度，不直接对相关质量的误差作独立平方和。
     - 与 2020 评价对照时保留版本来源；不能未经协方差校正就报告差异显著性。
     fr:
-    - Téléchargez les fichiers officiels mass.mas26 et nubase.mas26, ainsi que les tables de réactions non arrondies rct1.mas26 et rct2.mas26.
+    - Téléchargez mass.mas26 (précision complète), massround.mas26 (version arrondie officielle), nubase.mas26, rct1.mas26/rct2.mas26, covariance.mas26 et full_references.pdf.
     - Respectez les colonnes fixes de 2026 et distinguez les valeurs estimées de leurs incertitudes ; * indique une valeur indisponible.
     - 'Utilisez les incertitudes de réaction évaluées dans RCT1 et RCT2 : les masses évaluées sont corrélées.'
     - Identifiez les éditions 2026 et 2020 lors de la comparaison ; ne supposez pas l'indépendance statistique des différences sans covariance.
@@ -1191,7 +1192,7 @@ items:
     fr: "Citez les évaluations 2026 et conservez le manifeste SHA-256; la carte nucléaire utilise 2026 par défaut."
   cite: 'F.G. Kondev et al., Chinese Phys. C 50, 120001 (2026), DOI 10.1088/1674-1137/aebced; W.J. Huang et al., Chinese Phys. C 50, 120002/120003 (2026), DOI 10.1088/1674-1137/aebcec and 10.1088/1674-1137/aebceb.'
 - id: amdc
-  name: AMDC — AME2020 & NUBASE2020
+  name: AMDC — AME2020 & NUBASE2020 (historical evaluation)
   org: Atomic Mass Data Center (IAEA / IMP-CAS)
   cat: masses
   kind: evaluated
@@ -1284,6 +1285,32 @@ items:
     en: Do not mix AME2016, AME2020 and rounded exports without labelling the edition and precision.
     zh: 不要混用 AME2016、AME2020 和舍入导出文件而不注明版本与精度。
     fr: "Ne mélangez pas AME2016, AME2020 et des exports arrondis sans préciser édition et précision."
+- id: nubase2026-browser
+  name: NUBASE2026 browser (IAEA)
+  org: IAEA Nuclear Data Section
+  cat: masses
+  kind: evaluated
+  url: https://nds3.westeurope.cloudapp.azure.com/relnsd/nubase/nubase2026_iaea-nds.html
+  short:
+    en: 'Searchable web version of NUBASE2026: states, half-lives, spins and decay modes.'
+    zh: NUBASE2026 网页检索版：核态、半衰期、自旋与衰变方式。
+    fr: "Version web interrogeable de NUBASE2026 : états, demi-vies, spins et modes de désintégration."
+  what:
+    en: All NUBASE2026 ground and isomeric states with excitation energies, half-lives, Jπ and decay branches.
+    zh: NUBASE2026 全部基态与同核异能态：激发能、半衰期、Jπ 与衰变分支。
+    fr: "Tous les états fondamentaux et isomériques NUBASE2026 avec énergies d’excitation, demi-vies, Jπ et branchements."
+  use:
+    en:
+    - Filter by Z, N or A.
+    - Sort by excitation energy or half-life to find long-lived isomers (useful for PI-ICR).
+    zh:
+    - 按 Z、N 或 A 筛选。
+    - 按激发能或半衰期排序，查找长寿命同核异能态（PI-ICR 测量很有用）。
+    fr: ["Filtrez par Z, N ou A.", "Triez par énergie d’excitation ou demi-vie pour trouver les isomères de longue durée, utiles en PI-ICR."]
+  tips:
+    en: Isomer energies marked '#' are estimates; measured energies have no '#'.
+    zh: 标 “#” 的同核异能态能量为估计值；测量值不带 “#”。
+    fr: "Une énergie isomérique marquée « # » est estimée ; les énergies mesurées n’ont pas ce signe."
 - id: nubase-min
   name: NUBASE2020 browser (IAEA)
   org: IAEA Nuclear Data Section
@@ -1508,11 +1535,12 @@ items:
     zh: 内容与 IAEA 站点相同；选择对你更快的界面即可。
     fr: "Contenu identique au site de l’IAEA ; choisissez l’interface la plus rapide pour vous."
 - id: endf
-  name: ENDF (evaluated libraries)
+  name: ENDF/B-VIII.1 (evaluated libraries)
   org: NNDC / CSEWG
   cat: reactions
   kind: library
-  url: https://www.nndc.bnl.gov/endf/
+  url: https://www.nndc.bnl.gov/endf-library/
+  help: https://www.nndc.bnl.gov/endf-library/B-VIII.1/summary/
   short:
     en: 'Evaluated Nuclear Data File: ENDF/B and other libraries in ENDF-6 format for transport codes.'
     zh: 评价核数据文件：ENDF/B 等 ENDF-6 格式数据库，用于输运程序。
@@ -1524,14 +1552,14 @@ items:
     fr: "Sections efficaces évaluées, distributions angulaires et énergétiques, rendements de fission, désintégrations et covariances des sous-bibliothèques neutron, proton, photon et autres."
   use:
     en:
-    - Choose library (ENDF/B-VIII, JEFF, JENDL, TENDL…) and sublibrary.
+    - Choose library (ENDF/B-VIII.1, JEFF, JENDL, TENDL…) and sublibrary.
     - Select the material and the MF/MT section (e.g. MF3 MT102 = (n,γ) cross section).
     - Plot or download; process with NJOY/FRENDY for transport codes.
     zh:
-    - 选择数据库（ENDF/B-VIII、JEFF、JENDL、TENDL……）与子库。
+    - 选择数据库（ENDF/B-VIII.1、JEFF、JENDL、TENDL……）与子库。
     - 选择材料及 MF/MT 段（如 MF3 MT102 = (n,γ) 截面）。
     - 作图或下载；用 NJOY/FRENDY 处理后供输运程序使用。
-    fr: ["Choisissez la bibliothèque, par exemple ENDF/B-VIII, JEFF, JENDL ou TENDL, puis la sous-bibliothèque.", "Choisissez le matériau et la section MF/MT ; par exemple MF3 MT102 désigne la section efficace (n,γ).", "Tracez ou téléchargez ; traitez avec NJOY/FRENDY pour les codes de transport."]
+    fr: ["Choisissez la bibliothèque, par exemple ENDF/B-VIII.1, JEFF, JENDL ou TENDL, puis la sous-bibliothèque.", "Choisissez le matériau et la section MF/MT ; par exemple MF3 MT102 désigne la section efficace (n,γ).", "Tracez ou téléchargez ; traitez avec NJOY/FRENDY pour les codes de transport."]
   tips:
     en: MF = data type, MT = reaction channel; the ENDF-6 manual lists all numbers.
     zh: MF = 数据类型，MT = 反应道；ENDF-6 手册列出所有编号。
