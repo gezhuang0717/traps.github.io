@@ -50,3 +50,7 @@ The selected theme is configured by `live_theme` in the public `site.yaml` (rege
 - Colours and theme selection: edit the public site/theme configuration; do not edit generated files by hand.
 - Replace `assets/img/zhuang-ge.png` and `static/img/zhuang-ge.png` with a photo.
 - Add a blog post in `content/<language>/posts/` using the existing public-content workflow.
+
+## Nuclear Data Studio
+
+See [feature coverage and release acceptance](docs/nuclear-3d-studio/FEATURE_ACCEPTANCE.md), [numerical validation](docs/nuclear-3d-studio/CORE_VALIDATION.md) and [shared asset manifest](docs/nuclear-3d-studio/shared-assets.json). Full precision and ± are the defaults. Scientific source and browser validation gates determine production readiness.
