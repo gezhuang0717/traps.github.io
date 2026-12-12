@@ -74,7 +74,37 @@
       "published": "2026-12-10",
       "collected_at": "2026-12-12",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "news",
+      "title": "Light can be tied into bright, complex knots",
+      "summary": "When light passes through a rippling pool of water, it can form bright patterns called \"caustics,\" where many light rays converge. Caustics can also be arranged into tied loops—but until now, these \"optical knots\" have traced dark or dim lines, making them difficult to…",
+      "url": "https://phys.org/news/2026-12-bright-complex.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-12",
+      "collected_at": "2026-12-12",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "news",
+      "title": "Atomic clocks in space could detect gravitational waves that current observatories miss",
+      "summary": "Microwave atomic clocks were once the world's best timekeepers and are still used to define the second to a precision of 1 part in 10 million billion—16 decimal places.",
+      "url": "https://phys.org/news/2026-12-atomic-clocks-space-gravitational-current.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-10",
+      "collected_at": "2026-12-12",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2026-12-12T07:50:26+00:00"
+  "fetched": "2026-12-12T20:25:34+00:00"
 }
