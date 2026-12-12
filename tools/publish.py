@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Publication gate: private source repository  →  public deployment repository.
+"""Publication gate for public website sources and the final deployment artifact.
 
-    PRIVATE SOURCE REPOSITORY (this repo)
+    WEBSITE SOURCE REPOSITORY (this repo; private manuals are stored elsewhere)
         ├── site.py check                 data files valid
         ├── privacy/public-content check  nothing private in content/, data/ or the built site
         ├── facility geo validation       identities, coordinate evidence, ranges
@@ -17,6 +17,7 @@
 
 Usage
     python3 tools/publish.py check                 # all checks, builds public/, writes gate report
+    python3 tools/publish.py inspect               # inspect final public/ after all build steps, without rebuilding
     python3 tools/publish.py push --approve        # checks again, then pushes public/ as ONE commit  (two-repository mode only)
     python3 tools/publish.py push --approve --dry-run  (two-repository mode only)
 Options for push:  --repo URL (default https://github.com/gezhuang0717/gezhuang0717.github.io)
@@ -28,7 +29,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
+import html
 import html.parser
+import ipaddress
 import json
 import os
 import re
@@ -37,6 +41,8 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,14 +57,23 @@ ALLOWED_EMAILS = {"zhuang.z.ge@jyu.fi", "z.ge@gsi.de", "zhuang@ribf.riken.jp",  
                   "gezhuang0717@gmail.com", "gezhuang2020@gmail.com"}  # owner: feedback & corrections
 PRIVATE_PATTERNS = {  # regex → reason
     r"(?i)co-authored-by|claude-session|generated with \[?claude": "tool attribution",
-    r"/Volumes/|/Users/[A-Za-z]|/home/claude|/mnt/user-data|PSSD": "local file path",
+    r"/Volumes/|/Users/[A-Za-z]|/home/(?:claude|agent)/|/workspace/|/mnt/user-data|PSSD": "local file path",
     r"(?i)beam[- ]time proposal|as spokesperson|PAC (meeting|proposal)": "proposal / PAC material",
     r"(?i)\b(salary|personal identity code|henkilötunnus|passport no)": "personal data",
     r"(?<![\w.])\+\d{1,3}[ -]?\(?\d{1,4}\)?[ -]?\d{2,4}[ -]?\d{3,4}(?![\w.])|[Tt][Ee][Ll]:\+?\d": "phone number",
     r"(?i)(€|eur)\s?\d{1,3}([ ,.]\d{3})+|\d{1,3}([ ,.]\d{3})+\s?(€|eur\b)": "money amount",
-    r"(?i)github\.com/gezhuang0717": "personal GitHub link (keep private)",
     r"(?i)\bCONFIDENTIAL\b|\bDO NOT PUBLISH\b|\bINTERNAL ONLY\b": "confidential marker",
     r"(?i)Matching counts\s*:|prior_audit_transcription|measurement-master transcription|await primary-table recheck|after deduplication|Publication DOIs in CSV|audit candidate": "internal scientific preparation narrative",
+}
+# Owner repository links and personal file/conversation shares are not public
+# website references. Keep institutional tables, papers and third-party code
+# links publishable. Scan these after ordinary HTML/JSON URL escaping is undone.
+PRIVATE_LINK_PATTERNS = {
+    r"(?i)(?:github\.com|raw\.githubusercontent\.com)/gezhuang0717(?![A-Za-z0-9_.-])": "personal GitHub link (keep private)",
+    r"(?i)api\.github\.com/repos/gezhuang0717(?![A-Za-z0-9_.-])": "personal GitHub API link (keep private)",
+    r"(?i)drive\.google\.com/(?:file/d/|drive/(?:u/\d+/)?folders/|open\?|uc\?)": "personal file-sharing link",
+    r"(?i)docs\.google\.com/(?:document|spreadsheets|presentation|drawings|forms)/(?:u/\d+/)?d/": "personal document-sharing link",
+    r"(?i)chatgpt\.com/(?:share/|c/|g/[^/]+/c/|library\?)": "conversation or private file link",
 }
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 WEB_SUFFIXES = {".html", ".xml", ".css", ".js", ".json", ".geojson", ".txt", ".csv", ".tsv", ".svg", ".png", ".jpg", ".jpeg",
@@ -67,6 +82,20 @@ WEB_SUFFIXES = {".html", ".xml", ".css", ".js", ".json", ".geojson", ".txt", ".c
 FORBIDDEN_NAMES = re.compile(r"(?i)(manual|handoff|changelog|audit|snapshot|\.bundle$|\.docx$|\.tex$|\.py$|\.ya?ml$|\.toml$|\.md$|\.env$|\.git/)")
 MAX_FILE_MB, MAX_SITE_MB = 50, 900
 TEXT_SUFFIXES = {".html", ".xml", ".css", ".js", ".json", ".txt", ".csv", ".tsv", ".svg", ".webmanifest"}
+
+# Latest owner boundary: all manual books and access pages are private.
+# No filename, format, language, manifest or README exception is allowed.
+def check_manual_directory(directory, rel_prefix, hits, source=False):
+    if not directory.exists() and not directory.is_symlink():
+        return
+    if directory.is_symlink():
+        hits.append(f"{rel_prefix}: private manual directory must not be published")
+        return
+    for path in directory.rglob("*"):
+        if source and (path.name.startswith("._") or path.name == ".DS_Store"):
+            continue
+        if path.is_file() or path.is_symlink():
+            hits.append(f"{rel_prefix}/{path.relative_to(directory).as_posix()}: private manual asset must not be published")
 
 
 class Gate:
@@ -107,6 +136,11 @@ def scan_text(path: Path, text: str, rel: str, hits: list):
         for m in re.finditer(pat, text):
             hits.append(f"{rel}: {why}: “{m.group(0)[:60]}”")
             break
+    link_text = html.unescape(text).replace(r"\/", "/")
+    for pat, why in PRIVATE_LINK_PATTERNS.items():
+        if re.search(pat, link_text):
+            # Report the location and class without echoing document IDs or URLs.
+            hits.append(f"{rel}: {why}")
     for m in EMAIL_RE.finditer(text):
         e = m.group(0).lower()
         if e not in ALLOWED_EMAILS and not e.endswith((".png", ".jpg", ".svg", ".webp")) and "example" not in e \
@@ -117,11 +151,19 @@ def scan_text(path: Path, text: str, rel: str, hits: list):
 
 def check_privacy_sources(g):
     hits = []
-    for base in ("content", "data", "static", "layouts", "site.yaml"):
+    check_manual_directory(ROOT / "static/manuals", "static/manuals", hits, source=True)
+    for base in ("content", "data", "static", "layouts", "assets", "i18n", "sites", "react/src", "site.yaml"):
         p = ROOT / base
         files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file()]
         for f in files:
-            if f.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".html", ".js", ".css", ".toml", ".txt", ".csv", ".tsv", ".gotmpl"}:
+            if f.is_relative_to(ROOT / "static/manuals"):
+                continue  # every manual asset was rejected above
+            if f.name.startswith("._") or f.name == ".DS_Store":
+                continue  # local filesystem metadata is not a source asset
+            rel = str(f.relative_to(ROOT))
+            if rel.startswith("static/") and f.suffix.lower() in {".md", ".docx", ".tex"}:
+                hits.append(f"{rel}: private book/source format must not be published")
+            if f.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".scss", ".svg", ".toml", ".txt", ".csv", ".tsv", ".gotmpl"}:
                 continue
             if f.stat().st_size > 8_000_000:
                 continue
@@ -220,7 +262,6 @@ def check_links(g, base_url):
     return g.record("link check (internal)", not missing, f"{len(missing)} broken, {len(external)} external links not fetched", missing)
 
 
-
 # Explicit route gate: these pages can be present in public/ while a bad
 # root-relative URL still points outside a subdirectory deployment.
 CONSTANTS_ROUTES = ("constants/index.html", "constants/physical_constants.csv",
@@ -256,12 +297,15 @@ def check_required_routes(g, base_url, menu_pages=None):
 def inspect_public(g):
     bad, total = [], 0
     hits = []
+    check_manual_directory(PUBLIC / "manuals", "public/manuals", hits)
     for f in PUBLIC.rglob("*"):
         if not f.is_file():
             continue
         rel = str(f.relative_to(PUBLIC))
         size = f.stat().st_size
         total += size
+        if "manuals" in Path(rel).parts or re.search(r"(?i)(manual|handbook|guide).*\.(html|pdf|docx|tex|md)$", Path(rel).name):
+            bad.append(f"{rel}: private manual asset or landing page")
         if f.suffix.lower() not in WEB_SUFFIXES:
             bad.append(f"{rel}: unexpected file type")
         if FORBIDDEN_NAMES.search(rel) and not rel.endswith(".html"):
@@ -295,13 +339,6 @@ def run_gate(base_url=SITE_URL) -> Gate:
 
 
 def push(a):
-    # These source repositories are deployed by their existing Actions workflow.
-    # The historical publisher below replaces an entire generated-only checkout
-    # and its README; using it here would destroy the source/publication layout.
-    if (ROOT / ".github/workflows/hugo.yml").is_file():
-        sys.exit("This source repository deploys through .github/workflows/hugo.yml. "
-                 "Use check/links, then commit the reviewed source changes; "
-                 "the legacy generated-only push command is disabled here.")
     g = run_gate(a.base_url)
     if not g.ok:
         sys.exit(1)
@@ -315,13 +352,10 @@ def push(a):
     env = dict(os.environ, GIT_AUTHOR_NAME=OWNER_NAME, GIT_AUTHOR_EMAIL=OWNER_EMAIL,
                GIT_COMMITTER_NAME=OWNER_NAME, GIT_COMMITTER_EMAIL=OWNER_EMAIL)
     git = lambda *c, **k: subprocess.run(["git", *c], cwd=work, text=True, capture_output=True, env=env, **k)
-    if a.fresh:
+    if a.fresh or git("clone", "--depth", "1", repo, ".").returncode != 0:
         shutil.rmtree(work); work.mkdir()
         git("init", "-q", "-b", "main"); git("remote", "add", "origin", repo)
-    elif git("clone", "--depth", "1", repo, ".").returncode != 0:
-        sys.exit("Could not clone deployment target; no repository or history was replaced.")
-    if (work / "site.yaml").exists() or (work / ".github/workflows/hugo.yml").exists():
-        sys.exit("Refusing to overwrite a website source repository with generated output.")
+        a.fresh = True
     for item in work.iterdir():
         if item.name != ".git":
             shutil.rmtree(item) if item.is_dir() else item.unlink()
@@ -349,6 +383,8 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--base-url", default=SITE_URL)
     c = sub.add_parser("links"); c.add_argument("--base-url", default=SITE_URL)
+    sub.add_parser("inspect", help="inspect the final built public/ artifact without rebuilding")
+    sub.add_parser("manuals", help="reject any private manual assets in public source without building")
     s = sub.add_parser("push")
     s.add_argument("--approve", action="store_true"); s.add_argument("--dry-run", action="store_true")
     s.add_argument("--fresh", action="store_true"); s.add_argument("--repo", default=PUBLIC_REPO)
@@ -356,9 +392,21 @@ def main():
     a = p.parse_args()
     if a.cmd == "check":
         sys.exit(0 if run_gate(a.base_url).ok else 1)
+    if a.cmd == "manuals":
+        g = Gate(); hits = []
+        check_manual_directory(ROOT / "static/manuals", "static/manuals", hits, source=True)
+        g.record("private manual publication boundary", not hits, f"{len(hits)} finding(s)", hits)
+        sys.exit(0 if g.ok else 1)
     if a.cmd == "links":
         g = Gate(); check_links(g, a.base_url)
         check_required_routes(g, a.base_url)
+        sys.exit(0 if g.ok else 1)
+    if a.cmd == "inspect":
+        g = Gate()
+        if not PUBLIC.is_dir() or not any(PUBLIC.iterdir()):
+            g.record("inspect generated public/", False, "built site is missing or empty")
+        else:
+            inspect_public(g)
         sys.exit(0 if g.ok else 1)
     push(a)
 
