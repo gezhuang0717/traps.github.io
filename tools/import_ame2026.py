@@ -219,15 +219,16 @@ def classify_2026(state):
         return "mixture","NUBASE2026 mixed levels"
     sec=state["half_life"]["seconds"]
     if state["label"] in ("m","n"):return "isomer","NUBASE2026 source isomer suffix"
-    if state["label"] in ("p","q","r","x") and sec is not None and sec>=1e-7:
-        return "isomer","NUBASE2026 long-lived excited state, source half-life >=100ns"
+    if (state["label"] in ("p","q","r","x") and sec is not None and sec>=1e-7
+            and not state["half_life"]["qualifier"]):
+        return "isomer","NUBASE2026 long-lived excited state, unqualified source half-life >=100ns"
     if state["source_state_index"]==5:return "resonance","NUBASE2026 resonance-state index"
     return "unclassified","NUBASE2026 excited state, not enough evidence to assign isomer"
 
-def nubase_catalogue(raw,state_text,ame,raw_ame):
+def nubase_catalogue(raw,state_text,ame,raw_ame,raw_dir):
     # State reader respects original fixed-width columns 1..209 and all
     # separate Z-N-index identities, excitation, decay, spin and lifetime fields.
-    states=parse_states(RAW_DIR/"nubase.mas26")
+    states=parse_states(raw_dir/"nubase.mas26")
     gs={};iso={};counts=Counter()
     masses={(r[0],r[1]-r[0]):r for r in ame["rows"]}
     for state in states:
@@ -253,7 +254,7 @@ def nubase_catalogue(raw,state_text,ame,raw_ame):
     for key,stateshere in iso.items():
         if key in gs:gs[key][11]=stateshere
     if len(gs)<3300 or len(states)<5000:raise ValueError("NUBASE2026 inventory implausible")
-    elements=json.loads((DATA_DIR/"nubase2020.json").read_text())["elements"]
+    elements=json.loads((ROOT/"tools/data/elements.json").read_text())
     chart={"source":"NUBASE2026 (Kondev et al., Chinese Phys. C 50, 120001, 2026) / AME2026 (Huang et al., 120002/120003)",
        "edition":"2026","elements":elements,"rows":sorted(gs.values())}
     meta={"schema_version":2,
@@ -276,7 +277,7 @@ def build(raw_dir):
             "rct2":parse_reaction_2026(text["rct2.mas26"],"rct2")}
     mass=mass_catalogue(parsed["mass"],raws["mass.mas26"])
     reaction=combine_reactions(parsed,mass,raws)
-    chart,states=nubase_catalogue(raws["nubase.mas26"],text["nubase.mas26"],mass,raws["mass.mas26"])
+    chart,states=nubase_catalogue(raws["nubase.mas26"],text["nubase.mas26"],mass,raws["mass.mas26"],raw_dir)
     if len(mass["rows"])>len(chart["rows"])+80:raise ValueError("Unexplained AME/NUBASE catalogue coverage mismatch")
     files={"ame2026.json":mass,"ame2026-reactions.json":reaction,
            "nubase2026.json":chart,"nuclear-states2026.json":states}

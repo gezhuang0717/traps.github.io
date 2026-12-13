@@ -2,6 +2,8 @@
 import json
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -33,6 +35,17 @@ class OfficialAME2026Tests(unittest.TestCase):
         self.assertGreaterEqual(m["counts"]["masses"],3300)
         self.assertGreaterEqual(m["counts"]["states"],5000)
         self.assertEqual(len(m["sources"]),4)
+        self.assertEqual(m["counts"],{"masses":3723,"chart":3725,"states":6151,"reaction_rows":3723})
+
+    def test_build_uses_supplied_sources_without_existing_generated_chart(self):
+        # A fresh import must not read its own old output or a hidden global
+        # source directory. The checked-in element list is independent input.
+        with tempfile.TemporaryDirectory() as directory:
+            missing=Path(directory)/"not-generated"
+            with patch.object(imp,"DATA_DIR",missing),patch.object(imp,"RAW_DIR",missing):
+                result=imp.build(ROOT/"tools/data/ame2026")
+        self.assertEqual(result["ame2026-source-manifest.json"]["counts"],
+                         self.result["ame2026-source-manifest.json"]["counts"])
 
     def test_mass_groundstate_original_fixed_column_anchors(self):
         mass=self.result["ame2026.json"]
@@ -60,6 +73,17 @@ class OfficialAME2026Tests(unittest.TestCase):
         self.assertGreater(states["counts"]["excited"],1500)
         self.assertGreater(states["counts"]["isomers"],0)
         self.assertEqual(states["source"]["name"],"NUBASE2026")
+
+    def test_lifetime_limits_do_not_establish_a_long_lived_isomer(self):
+        states={s["id"]:s for s in self.result["nuclear-states2026.json"]["states"]}
+        # 90Nb[p] has T1/2 <1 us: that upper bound does not establish a
+        # lifetime >=100 ns. Its excited record remains available in the chart.
+        limited=states["41-49-3"]
+        self.assertEqual(limited["half_life"]["qualifier"],"<")
+        self.assertEqual(limited["kind"],"unclassified")
+        for state in states.values():
+            if state["classification_basis"].startswith("NUBASE2026 long-lived"):
+                self.assertEqual(state["half_life"]["qualifier"],"")
 
     def test_reproducible_output_manifest(self):
         outputs=self.result["ame2026-source-manifest.json"]["outputs"]
