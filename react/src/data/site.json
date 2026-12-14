@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-14T21:58:51+00:00",
+  "generated": "2026-12-14T23:59:44+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -6128,6 +6128,128 @@
         "facility"
       ],
       "lang": "en",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "The Dawn of Nuclear Timekeeping",
+      "summary": "Author(s): Sandro Kraemer This year, three teams have demonstrated the first working nuclear clocks, establishing a new platform for precision timekeeping and tests of fundamental physics. [Physics 19, 172] Published Mon Dec 14, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.172",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "Sweater science: Teaching an old fiber new tricks",
+      "summary": "It's ugly sweater season, and Northwestern University engineers have wool on their minds. While wool is popular for its warmth, durability and natural ability to biodegrade, making it compatible with modern life often requires decidedly unnatural additions. To make wool…",
+      "url": "https://phys.org/news/2026-12-sweater-science-fiber.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "DNA tetrahedra carry controlled numbers of atomically precise gold nanoclusters",
+      "summary": "Imagine trying to place a handful of tiny lights exactly where you want them in three-dimensional space—not approximately but with atomic precision. That is the challenge our team at CEA-Grenoble and the Institute for Advanced Biosciences in Grenoble has taken on. We have…",
+      "url": "https://phys.org/news/2026-12-dna-tetrahedra-atomically-precise-gold.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "Light changes the color of ultrathin metal surfaces by shifting nanoscale gaps",
+      "summary": "Researchers have discovered a new way to produce structural colors using plasmonic surfaces. These ultrathin surfaces contain nanoscale metal structures that interact with light. Until now, their optical properties have typically been fixed during fabrication. The findings are…",
+      "url": "https://phys.org/news/2026-12-ultrathin-metal-surfaces-shifting-nanoscale.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "Beyond distance: What else shapes energy transfer between fluorescent proteins?",
+      "summary": "When two people talk, proximity helps, but facing each other can make communication even easier. The same may be true for molecules. A new study led by Osaka Metropolitan University has found that how two fluorescent proteins are arranged can change how efficiently they…",
+      "url": "https://phys.org/news/2026-12-distance-energy-fluorescent-proteins.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "news",
+      "title": "Unusual sideways motion seen in magnetic materials emerges in flowing liquid crystals",
+      "summary": "An analog of the skyrmion Hall effect, a sideways motion associated with tiny magnetic structures called skyrmions, has turned up in an unlikely setting: flowing liquid crystals. A team led by scientists affiliated with Hiroshima University's International Institute for…",
+      "url": "https://phys.org/news/2026-12-unusual-sideways-motion-magnetic-materials.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "paper",
+      "title": "Exploring the shell structure of trapped superfluid gases",
+      "summary": "Author(s): Georgios Palkanoglou, Ryan Curry, and Stefano Gandolfi We provide quantum Monte Carlo calculations of a two-component Fermi system with an attractive interaction, confined in a harmonic trap. We investigate the role of the interaction's scattering length and…",
+      "url": "http://link.aps.org/doi/10.1103/555k-9p7v",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-14",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "paper",
+      "title": "Equilibrium shapes of hot superheavy nuclei governed by a Jahn-Teller effect mechanism",
+      "summary": "Author(s): A. Rahmatinejad, T. M. Shneidman, G. G. Adamian, N. V. Antonenko, P. Jachimowicz, and M. Kowal Superheavy nuclei owe their existence to quantum shell effects, which stabilize them against fission. Near the predicted closed shells, the most stable shape is close to a…",
+      "url": "http://link.aps.org/doi/10.1103/6dc4-ptxl",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
       "collected_at": "2026-12-14",
       "verification_status": "feed-collected"
     },
