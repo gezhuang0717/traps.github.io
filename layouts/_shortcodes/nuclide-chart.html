@@ -50,7 +50,7 @@
   {{ partial "zg/control-help.html" "chart" }}
   <div class="nc-bar">
     <label>{{ if hasPrefix site.Language.Lang "zh" }}核质量评价版本{{ else }}Mass / nuclear-state evaluation{{ end }} <select name="nc-edition" aria-label="AME and NUBASE evaluation edition"><option value="2026" selected>AME2026 + NUBASE2026 (default)</option><option value="2020">AME2020 + NUBASE2020 (historical)</option></select></label>
-    <label class="nc-precision-toggle"><input type="checkbox" data-nc-precision-toggle disabled> <span data-nc-precision-label>Show official rounded AME values</span></label><small class="zg-muted" data-nc-precision-status role="status"></small>
+    <label class="nc-precision-toggle" style="display:inline-flex;align-items:center;gap:.35rem"><input type="checkbox" data-nc-precision-toggle disabled> <span data-nc-precision-label>Show official rounded AME values</span></label><small class="zg-muted" data-nc-precision-status role="status"></small>
     <label class="nc-chk"><input type="checkbox" name="nc-mine-show-uncertainty" checked> {{ $t.mine_show_uncertainty }}</label>
     <label>{{ $t.mine_uncertainty_notation }} <select name="nc-mine-uncertainty-notation"><option value="plusminus" selected>{{ $t.mine_plusminus }}</option><option value="parentheses">{{ $t.mine_parentheses }}</option></select></label>
     <span class="nc-evaluation-provenance zg-muted" role="status">© AMDC · <a href="https://amdc.impcas.ac.cn/masstables/Ame2026/filel.html" target="_blank" rel="noopener">AME2026 · official masses, reaction energies, NUBASE states</a></span>
