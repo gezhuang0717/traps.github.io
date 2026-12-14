@@ -2288,7 +2288,7 @@
     });
   }
 
-  /* ---- divided colour bar (default off: the continuous bar) ---- */
+  /* ---- divided colour bar (default on; continuous is optional) ---- */
   {
     const q = n => root.querySelector('[name="' + n + '"]'), cOn = q("nc-classes"), cN = q("nc-class-n"), cM = q("nc-class-method"), cE = q("nc-class-edges"), cS = q("nc-class-scheme"), note = root.querySelector(".nc-class-note");
     if (cOn && cN && cM && cE && cS) {
