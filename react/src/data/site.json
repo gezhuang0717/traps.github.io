@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-15T07:04:22+00:00",
+  "generated": "2026-12-15T19:48:09+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -6019,6 +6019,97 @@
       ],
       "lang": "en",
       "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "job",
+      "title": "Postdoctoral Position in Theoretical Particle Physics — GTIIT, Shantou",
+      "summary": "Asia · deadline 2027-03-01 · POSTDOC. The Department of Physics at Guangdong Technion – Israel Institute of Technology (GTIIT) invites applications for a postdoctoral position in theoretical particle physics, starting in 2027, with a flexible start date. The successful…",
+      "url": "https://inspirehep.net/jobs/3242219",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "deadline": "2027-03-01",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Reading spin waves with simple circuits improves computing while cutting measurements",
+      "summary": "A joint research team from NIMS and Tokyo University of Science developed spectral dynamics reservoir computing (SDRC), a new approach that achieves both higher performance and simpler circuitry in physical reservoir computing, which is a type of AI that uses the complex…",
+      "url": "https://phys.org/news/2026-12-simple-circuits.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Desktop gyroscope brings Einstein's special relativity into the engineering classroom",
+      "summary": "More than 120 years after Albert Einstein published his first theory of relativity, Flinders University engineering students are getting new insights into this complex concept with a specially designed gyroscope.",
+      "url": "https://phys.org/news/2026-12-desktop-gyroscope-einstein-special-classroom.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Big brown bats use indirect echoes to detect objects hidden around corners",
+      "summary": "Bats are incredible animals. They are one of the few groups of animals that use echolocation to navigate, emitting ultrasonic pulses of sound that reflect off objects in their environment and give the bat in question a picture of what's ahead. But sometimes, what's ahead could…",
+      "url": "https://phys.org/news/2026-12-big-brown-indirect-echoes-hidden.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Team harnesses tiny chipmaking defects to build 4-bit memory cells",
+      "summary": "Tiny gaps once regarded as defects in semiconductor manufacturing could hold the key to storing more information in memory devices. An international team involving KAIST researchers has harnessed gaps in an oxide layer—a thin insulating layer that helps prevent current…",
+      "url": "https://phys.org/news/2026-12-team-harnesses-tiny-chipmaking-defects.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Light and mechanical activation work together to break ferrocene nanohoops",
+      "summary": "At the heart of new research from the University of Amsterdam is ferrocene, a molecule with a ferrous (Fe(II)) ion sandwiched between two cyclopentadienyl rings. It is a chemically robust, photostable molecule. However, when inserted in a polymer, ferrocene can rupture when the…",
+      "url": "https://phys.org/news/2026-12-mechanical-ferrocene-nanohoops.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
       "collected_at": "2026-12-15",
       "verification_status": "feed-collected"
     },
