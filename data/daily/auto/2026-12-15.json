@@ -1,0 +1,96 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Newly discovered trick for controlling light in fish could inspire smart materials",
+      "summary": "From the shifting colors of a chameleon's camouflage to the blue stripes of zebrafish turning yellow under stress, color changes in nature have long been known to rely on the movement of light-absorbing or light-reflecting substances within cells. Now, a new study from the…",
+      "url": "https://phys.org/news/2026-12-newly-fish-smart-materials.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "A first-order polarization process as an alternative to antiferroelectricity",
+      "summary": "A research team led by scientists from the Theoretical Materials Physics Group at the University of Liège has demonstrated that double hysteresis loops—characteristic of antiferroelectric materials—can also be achieved in a ferroelectric material, thanks to a mechanism inspired…",
+      "url": "https://phys.org/news/2026-12-polarization-alternative-antiferroelectricity.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "How a math shortcut turns a cylinder into a wing shape and predicts lift",
+      "summary": "Conformal mapping is a mathematical technique used to convert (or map) one mathematical problem and solution into another. It involves the study of complex variables. Complex variables are combinations of real and imaginary numbers, a topic taught in secondary schools. The use…",
+      "url": "https://phys.org/news/2026-12-math-shortcut-cylinder-wing.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "New experiment challenges 125-year-old theory of how light reflects off metals",
+      "summary": "An experiment conducted by physicist Umar Mohideen at UC Riverside and colleagues shows that a 125-year-old foundational formula used to predict how light reflects off metallic surfaces fails under specific conditions. The findings, published in Physical Review A, offer a…",
+      "url": "https://phys.org/news/2026-12-year-theory-metals.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "news",
+      "title": "Stretchable injectable gel could one day offer a less invasive method of cartilage repair",
+      "summary": "Scientists at The University of Manchester have developed a new injectable gel that can stretch to more than three times its original length before breaking, an important advancement toward less invasive treatments for damaged cartilage. Made from tiny, sponge-like particles…",
+      "url": "https://phys.org/news/2026-12-stretchable-gel-day-invasive-method.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "paper",
+      "title": "Double $D$ meson production in ultraperipheral $pp$, $p\\mathrm{Pb}$, and PbPb collisions",
+      "summary": "Author(s): Ya-Ping Xie and Victor P. Gonçalves The production of a ${D}^{+}{D}^{−}$ pair by photon-photon interactions at the CERN Large Hadron Collider (LHC) is investigated considering ultraperipheral proton-proton $(pp)$, proton-lead $(p\\mathrm{Pb})$, and lead-lead…",
+      "url": "http://link.aps.org/doi/10.1103/wstk-kwr8",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-14",
+      "collected_at": "2026-12-15",
+      "verification_status": "feed-collected"
+    }
+  ],
+  "fetched": "2026-12-15T07:04:20+00:00"
+}
