@@ -121,7 +121,146 @@
       "published": "2026-12-15",
       "collected_at": "2026-12-16",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "job",
+      "title": "Research Associate in Experimental Particle and Astroparticle Physics — King's Coll. London (main)",
+      "summary": "Europe · deadline 2027-01-24 · POSTDOC. Business unit: Natural, Mathematical &amp; Engineering Sci. Department: Physics. Location: Strand Campus (London) Salary: £46,004 - £49,652 per annum, including London Weighting Allowance. About us This post is based in the Experimental…",
+      "url": "https://inspirehep.net/jobs/3243377",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "deadline": "2027-01-24",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Mastering the song of the saw: The topological localization of singing saws",
+      "summary": "If you've considered picking up a musical instrument for your next hobby, a few ideas might've come to mind: guitar, piano, perhaps the violin. But in all likelihood, you probably weren't thinking about picking up a singing saw—the popular vaudeville instrument played by…",
+      "url": "https://phys.org/news/2026-12-mastering-song-topological-localization.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Scientists clear up the twisted history of corkscrew light",
+      "summary": "When chemist Michael Zuerch agreed last year to be an external reviewer for a physics graduate student's qualifying exam—the final step before embarking on a Ph.D. project—he expected to hear a routine recitation of fundamental physics.",
+      "url": "https://phys.org/news/2026-12-scientists-history-corkscrew.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Rapid, automated cooling system speeds neutron experiments",
+      "summary": "Scientists at the Department of Energy's (DOE) Oak Ridge National Laboratory (ORNL) and Georgia Tech, working in collaboration with Advanced Cooling Technologies (ACT), have demonstrated an automated cooling system at the Spallation Neutron Source (SNS) that cools vacuum…",
+      "url": "https://phys.org/news/2026-12-rapid-automated-cooling-neutron.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Acoustics can help reduce subjectivity in figure skating",
+      "summary": "Judging figure skaters is subjective. At the end of a skater's program, their score consists of a performance score and a technical score—but even the technical score, a breakdown of how the skater performed elements like jumps, spins and turns, is the result of a human process.",
+      "url": "https://phys.org/news/2026-12-acoustics-subjectivity-figure-skating.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Brainless but coordinated: How bacterial flagella synchronize",
+      "summary": "Fireflies flash in unison, schools of fish move seemingly as one unit and flocks of geese fly in formation—striking examples of coordinated motion are all around us in nature. Even many species of bacteria—despite having no nervous system—swim by bundling their flagella together.",
+      "url": "https://phys.org/news/2026-12-brainless-bacterial-flagella-synchronize.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "paper",
+      "title": "Magnetic rotation in the four $N=75$ odd-odd isotones in the $A≈130$ mass region",
+      "summary": "Author(s): Kang-Shuai Su, Ke-Yan Ma, and Guo-Mo Zeng The four magnetic dipole bands with the configuration $π{g}_{7/2}{h}_{11/2}^{2}⊗ν{h}_{11/2}$ in the $N=75$ odd-odd isotones $^{132}\\mathrm{La}, ^{134}\\mathrm{Pr}, ^{136}\\mathrm{Pm}$, and $^{138}\\mathrm{Eu}$ in the $A≈130$…",
+      "url": "http://link.aps.org/doi/10.1103/vpjb-vgmh",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "paper",
+      "title": "Tensor analyzing power ${T}_{20}$ in the reaction $γ\\stackrel{⃗}{d}→pn$ at photon energies 350–680 MeV",
+      "summary": "Author(s): V. V. Gauzshtein et al. We present measurements of the tensor analyzing power ${T}_{20}$ in the reaction $γd→pn$ at photon energies ${E}_{γ}=350–680\\phantom{\\rule{0.28em}{0ex}}\\mathrm{MeV}$. The experiment was performed at the VEPP-3 storage ring using an internal…",
+      "url": "http://link.aps.org/doi/10.1103/y7ml-h1bt",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "paper",
+      "title": "Investigating the mid-mass decay systematics using a dynamical cluster-decay model",
+      "summary": "Author(s): Amritpal Singh, Maninder Kaur, Varinderjit Singh, and Rupinder Kaur The isospin dependence of different decay channels in neutron-rich compound nuclei has been investigated within the framework of the dynamical cluster-decay model (DCM) by analyzing the…",
+      "url": "http://link.aps.org/doi/10.1103/t56m-k3b5",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-16",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2026-12-16T07:27:51+00:00"
+  "fetched": "2026-12-16T19:38:59+00:00"
 }
