@@ -306,7 +306,7 @@ def inspect_public(g):
         total += size
         if "manuals" in Path(rel).parts or re.search(r"(?i)(manual|handbook|guide).*\.(html|pdf|docx|tex|md)$", Path(rel).name):
             bad.append(f"{rel}: private manual asset or landing page")
-        if rel == "data/ame2026-covariance.bin":
+        if rel in ("data/ame2026-covariance.bin", "react/data/ame2026-covariance.bin"):
             # The only public binary matrix is the reviewed AMDC release.
             if size != 7558646 or hashlib.sha256(f.read_bytes()).hexdigest() != "465f12dd11f09659f2816e78a13392f7d4eba9e94040a8194f5169e54e1525db":
                 bad.append(f"{rel}: unexpected AMDC covariance payload")
