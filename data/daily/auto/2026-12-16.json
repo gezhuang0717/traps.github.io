@@ -1,0 +1,127 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-16",
+      "type": "preprint",
+      "title": "Are neutrinos their own antiparticles? The quest for neutrinoless double beta decay",
+      "summary": "Frank F. Deppisch — The Standard Model is astonishingly successful, yet incomplete. It cannot explain neutrino masses or the universe's matter-antimatter asymmetry. The search for neutrinoless double beta decay is our most promising path to unlock these mysteries. In probing…",
+      "url": "https://arxiv.org/abs/2612.24755v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "arxiv": "2612.24755v1",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "job",
+      "title": "SJTU–Warwick Joint PhD Scholarships in Experimental Neutrino Physics – 2027 Entry — Warwick U.",
+      "summary": "Europe · deadline 2027-01-19 · PHD. SJTU–Warwick Joint PhD Scholarships in Experimental Neutrino Physics – 2027 Entry University of Warwick | Department of Physics | Starting October 2027 Experiments: JUNO, PandaX-20T and WarTPC Warwick supervisor: Dr Xianguo Lu Funding:…",
+      "url": "https://inspirehep.net/jobs/3242675",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "deadline": "2027-01-19",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Filling a Vessel with Ultracold Neutrons",
+      "summary": "Author(s): Rachel Berkowitz A new facility’s first production run breaks the record for accumulating and storing the low-energy particles. [Physics 19, s152] Published Tue Dec 15, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.s152",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Real-time look at cable bacteria's wiring could inform future bioelectronics",
+      "summary": "From pacemakers and cochlear implants to implantable infusion pumps, modern medicine is equipped to treat illness using tools once seen only in science fiction. While equally groundbreaking and lifesaving, those devices are made with artificial materials—metals and plastics…",
+      "url": "https://phys.org/news/2026-12-real-cable-bacteria-wiring-future.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "X-ray method reveals hidden defects in qubits",
+      "summary": "Quantum computers promise big advances, but their performance depends on their smallest, most fragile components—qubits. In a study published in Physical Review Applied, a team led by the U.S. Department of Energy's (DOE) SLAC National Accelerator Laboratory demonstrated a new…",
+      "url": "https://phys.org/news/2026-12-ray-method-reveals-hidden-defects.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Nucleus-by-nucleus tracking reveals where reactions compete in the weak r-process",
+      "summary": "Exploring the origin of heavy elements in the universe is a central topic in nuclear astrophysics. The weak rapid neutron-capture process (weak r-process), first proposed about two decades ago, is the only known nucleosynthesis scenario that can explain the enhanced abundances…",
+      "url": "https://phys.org/news/2026-12-nucleus-tracking-reveals-reactions-weak.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "Designing an acoustically intimate Shakespeare theater outdoors",
+      "summary": "Theater has a way of pulling the audience into the scene and creating a sense of intimacy that feels like an actor is talking directly to you, even if you're seated all the way across the room.",
+      "url": "https://phys.org/news/2026-12-acoustically-intimate-shakespeare-theater-outdoors.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "news",
+      "title": "How spotted lanternflies eject sticky honeydew",
+      "summary": "A study published in PNAS Nexus investigates the waste-launching capabilities of a notorious insect pest. Animals that subsist on plant sap take in a lot of fluid along with the nutrients they need, and the droplets of sweet, sticky waste fluid they excrete are known as…",
+      "url": "https://phys.org/news/2026-12-lanternflies-eject-sticky-honeydew.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-15",
+      "collected_at": "2026-12-16",
+      "verification_status": "feed-collected"
+    }
+  ],
+  "fetched": "2026-12-16T07:27:51+00:00"
+}
