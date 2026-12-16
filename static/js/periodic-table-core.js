@@ -248,7 +248,7 @@
     const valueEmWidth = o.flag ? Math.max(1, valLen / 2) * K.flagEm : textWidth(value, K.valueEm), more = !!(name || value);
     const base = {
       sym: Math.min(c * (more ? 0.34 : 0.40) * s, c * 0.90 / symW), z: Math.min(c * 0.20 * s, c * 0.26),
-      name: name ? Math.min(c * 0.17 * s, c * 0.94 / nameW) : 0, val: value ? Math.min(c * (o.flag ? 0.30 : 0.18) * s, c * 0.94 / valueEmWidth) : 0};
+      name: name ? Math.min(c * (/^\p{Script=Han}$/u.test(name) ? 0.32 : 0.17) * s, c * 0.94 / nameW) : 0, val: value ? Math.min(c * (o.flag ? 0.30 : 0.18) * s, c * 0.94 / valueEmWidth) : 0};
     const intersect = (p, q) => { const a = visualBox(p), b = visualBox(q); return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; };
     function place(mode, f) { // f: common shrink factor
       const px = {sym: base.sym * f, z: base.z * f, name: base.name * f, val: base.val * f}, h = {z: px.z * K.lineHeight, sym: px.sym * K.lineHeight, name: px.name * K.lineHeight, val: px.val * K.lineHeight};

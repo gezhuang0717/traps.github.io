@@ -74,3 +74,16 @@ test('timeline video steps equal the Play steps and the legend counts only grow'
   assert.equal(counts[0], model.elements.filter(e => typeof e.year !== 'number').length + model.elements.filter(e => typeof e.year === 'number' && e.year <= 1650).length);
   assert.deepEqual(P.timelineYears(2000, 2000, 3), [2000]);
 });
+
+test('Simplified Chinese element names and export outlines cover all 118 cells', () => {
+  const names = model.elements.map(e => e.names.zh);
+  assert.equal(new Set(names).size,118);
+  assert.equal(names.slice(103).join(''),'𬬻𬭊𬭳𬭛𬭶鿏𫟼𬬭鿔鿭𫓧镆𫟷鿬鿫');
+  const js = fs.readFileSync(path.join(__dirname,'../static/js/periodic-table.js'),'utf8');
+  const paths = JSON.parse(js.match(/const hanPaths = (.*);/)[1]);
+  for(const name of names) {
+    assert.equal(Array.from(name).length,1);
+    assert.ok(paths[name].length>5);
+    assert.ok(P.cellLayout(50,{name,sym:'Og',z:118,value:'295.216'}).name);
+  }
+});
