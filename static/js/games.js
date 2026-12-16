@@ -28,6 +28,15 @@
     if(typeof T[key]==='string')T[key]=T[key].replaceAll('AME2020',AME)
       .replaceAll('AME2026',AME).replaceAll('NUBASE2020',NUBASE).replaceAll('NUBASE2026',NUBASE);
   }
+  // Static form labels and instructions must match the loaded evaluation too.
+  // Preserve the explicitly named historical edition selector and source URLs.
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let labelNode;
+  while ((labelNode = walker.nextNode())) {
+    if (!labelNode.parentElement?.closest("script,style,[data-games-edition],[data-page-evaluation]")) {
+      labelNode.nodeValue = labelNode.nodeValue.replace(/AME(?:2020|2026)/g, AME).replace(/NUBASE(?:2020|2026)/g, NUBASE);
+    }
+  }
   const sourceStatus=$('[data-games-source-status]'),sourceLink=$('[data-games-source-link]');
   if(sourceStatus)sourceStatus.textContent=AME+' + '+NUBASE+' · official AMDC evaluations';
   if(sourceLink)sourceLink.href=editionYear==='2020'?'https://www-nds.iaea.org/amdc/ame2020/':
