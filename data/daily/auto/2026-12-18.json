@@ -89,7 +89,162 @@
       "published": "2026-12-17",
       "collected_at": "2026-12-18",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "job",
+      "title": "Postdoc in BSM phenomenology with quantum sensing — Leibniz U., Hannover",
+      "summary": "Europe · deadline 2027-01-06 · POSTDOC. See the original job announcement for details.",
+      "url": "https://inspirehep.net/jobs/3244776",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "deadline": "2027-01-06",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "job",
+      "title": "Doctoral INPhINIT fellowships — ICC, Barcelona U.",
+      "summary": "Europe · deadline 2027-01-12 · PHD. The doctoral INPhINIT fellowships call is now open. The Retaining call closes on March 2nd, and the Incoming call closes on January 12th. Retaining Call This call grants 30 fellowships for researchers of any nationality who wish to pursue a…",
+      "url": "https://inspirehep.net/jobs/3244750",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "deadline": "2027-01-12",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "job",
+      "title": "Assistant Professor of Physics — South Dakota Sch. Mines Tech.",
+      "summary": "North America · deadline 2027-01-18 · JUNIOR. The South Dakota School of Mines &amp; Technology (South Dakota Mines) Physics Department invites applications for a tenure-track Assistant Professor of Physics position in experimental nuclear or particle physics. Applicants must…",
+      "url": "https://inspirehep.net/jobs/3244489",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "deadline": "2027-01-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "job",
+      "title": "Postdoc in high-energy particle and nuclear physics — CUHK, Shenzhen",
+      "summary": "Asia · deadline 2027-02-28 · POSTDOC. The High-Energy Particle and Nuclear Research Area at the Chinese University of Hong Kong (Shenzhen) invites applications for several postdoctoral positions beginning in the Summer or Fall 2025. The successful candidate(s) will work…",
+      "url": "https://inspirehep.net/jobs/3244077",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-17",
+      "deadline": "2027-02-28",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "job",
+      "title": "Post-Doctoral Scholarship in Theoretical Physics 2027 — Dublin Inst.",
+      "summary": "Europe · deadline 2027-01-10 · POSTDOC. See the original job announcement for details.",
+      "url": "https://inspirehep.net/jobs/3243888",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-17",
+      "deadline": "2027-01-10",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "news",
+      "title": "Bunny-shaped water droplets: 3D frameworks open up new insights into gas-liquid interfaces",
+      "summary": "Droplets in the air and bubbles under water usually take on the simplest—mostly spherical—shape. This phenomenon is due to surface tension, which minimizes the interface between water and air. Researchers at the Karlsruhe Institute of Technology (KIT) have now developed a…",
+      "url": "https://phys.org/news/2026-12-bunny-droplets-3d-frameworks-insights.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "news",
+      "title": "To speed up muons, scientists have to make them sluggish first",
+      "summary": "Nagoya University physicists, part of a multi-institutional collaboration, have taken a step closer to building the world's first muon accelerator at the Japan Proton Accelerator Complex (J-PARC). Curiously, this process begins by making the muons ultra slow, to the point that…",
+      "url": "https://phys.org/news/2026-12-muons-scientists-sluggish.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "news",
+      "title": "Your cells coordinate using 'handshakes,' model suggests",
+      "summary": "Your cells are chatty. By swapping chemical signals, they communicate with their neighbors to coordinate their actions. Now, a new study illuminates a previously underexplored way cells talk it out: physical \"handshakes.\"",
+      "url": "https://phys.org/news/2026-12-cells-handshakes.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "news",
+      "title": "Physics explains how breast tumors develop over years",
+      "summary": "An international research team led by Leipzig University has modeled for the first time how invasive breast tumors develop over many years and how this development relates to patients' prognosis. Drawing on histological data from over 2,000 breast cancer patients, the…",
+      "url": "https://phys.org/news/2026-12-physics-breast-tumors-years.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "news",
+      "title": "Physicists discover a new way to control nuclear spins in silicon",
+      "summary": "Researchers at the University of Rochester have found a new way to make qubits—the building blocks of quantum computers—work more reliably. The approach uses moving electrons to get thousands of tiny atomic magnets inside a silicon chip to line up and spin together, rather than…",
+      "url": "https://phys.org/news/2026-12-physicists-nuclear-silicon.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-18",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2026-12-18T07:13:15+00:00"
+  "fetched": "2026-12-18T19:30:02+00:00"
 }
