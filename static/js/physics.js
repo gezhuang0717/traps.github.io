@@ -34,7 +34,15 @@
   const numeric = x => typeof x === "number" && Number.isFinite(x);
   // AMDC lower triangle in (10^-9 u)^2, ordered by explicit AAAZZZi IDs.
   const matrixHash = 'eb39dd55d097d0af40326a4498f47b81a5c8c922c148f445495cf352e1e3c84d';
-  let matrix, matrixJob;
+  let matrix, matrixJob, useMatrix=true;
+  function setCovarianceEnabled(on){
+    useMatrix=Boolean(on);
+    return useMatrix&&!!matrix;
+  }
+  function covarianceCoverage(value){
+    const inputs=Object.keys(value?.terms||{});
+    return {total:inputs.length,covered:inputs.filter(id=>matrix?.index.has(id)).length,active:useMatrix&&!!matrix};
+  }
   async function installCovariance(bytes) {
     if (String.fromCharCode(...new Uint8Array(bytes,0,4)) !== 'AMC1') throw Error('Invalid covariance header');
     const stream = new Blob([bytes.slice(4)]).stream().pipeThrough(new DecompressionStream('deflate'));
@@ -65,7 +73,7 @@
     const covered=[];
     for (const [id,t] of Object.entries(p)) {
       if (!numeric(t.e)) return {e:null,uncertainty_model:'Missing input uncertainty'};
-      const i=matrix?.index.get(id);
+      const i=useMatrix?matrix?.index.get(id):undefined;
       if (i===undefined) {
         v+=(t.c*t.e)**2;
         if(t.e) independent=true;
@@ -551,6 +559,6 @@
     if (g === 0) return Math.sqrt(A0 * A0 + Dd * t);
     if(2*g*t>700)return Infinity; const e = Math.exp(2 * g * t); return Math.sqrt(Math.max(0, A0 * A0 * e + Dd * Math.expm1(2*g*t) / (2*g)));
   }
-  const api = { ensureCovariance, installCovariance, covarianceReady:()=>!!matrix, C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, penningPoint, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
+  const api = { setCovarianceEnabled,covarianceCoverage,ensureCovariance, installCovariance, covarianceReady:()=>!!matrix, C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, penningPoint, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
   host.ZGPhysics = api; if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);
