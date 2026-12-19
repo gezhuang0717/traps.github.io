@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-19T06:58:36+00:00",
+  "generated": "2026-12-19T19:33:35+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -5997,6 +5997,111 @@
       "title": "Reading hidden polarization patterns with quantum light",
       "summary": "Besides brightness and color, light has a polarization, the direction in which its electric field oscillates. In so-called vector beams, this polarization changes from point to point across the beam and forms patterns such as spokes or swirls. Such beams can be focused more…",
       "url": "https://phys.org/news/2026-12-hidden-polarization-patterns-quantum.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "New Measurement of Nuclear Size",
+      "summary": "Author(s): Philip Ball Researchers have made the most precise measurement to date of the size of a nucleus in a difficult-to-measure region of the periodic table. [Physics 19, 179] Published Fri Dec 18, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.179",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "A Break in the Ice: Superconductivity Near Zero Degrees Celsius",
+      "summary": "Author(s): Michael Schirber A pressurized hydrogen-rich material exhibits a record-high superconducting transition at water-freezing temperatures, as measured by three independent teams. [Physics 19, 182] Published Fri Dec 18, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.182",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "New optics sharpen a ground-based telescope's view by countering atmospheric blur",
+      "summary": "Observing the night sky from the ground is like looking at an object at the bottom of a swimming pool: its image becomes blurred due to the turbulence of the water. In the same way, images of celestial bodies lose their sharpness when their light passes through Earth's…",
+      "url": "https://phys.org/news/2026-12-optics-sharpen-ground-based-telescope.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "Two-tesla field shifts exciton energies by a record amount in a layered semiconductor",
+      "summary": "A team from the Faculty of Physics at the University of Warsaw, in collaboration with scientists from Wrocław University of Science and Technology and from research centers in Münster, Prague and Grenoble, has observed a remarkably strong effect of a magnetic field on excitons…",
+      "url": "https://phys.org/news/2026-12-tesla-field-shifts-exciton-energies.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "Artificial cells learn to release their own products as droplets without rupturing",
+      "summary": "Living cells continuously manufacture, package and release molecules such as proteins and nucleic acids. To accomplish this, they rely on highly complex molecular machinery that transports cargo across cellular membranes. Recreating such functions in artificial cells has long…",
+      "url": "https://phys.org/news/2026-12-artificial-cells-products-droplets-rupturing.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "Sound waves and milling turn zinc and water into nanoparticles at ultra-high concentrations",
+      "summary": "Zinc oxide nanoparticles are useful in everything from UV-blocking materials to electronics and sensors. Yet producing large quantities of these tiny particles can involve multiple chemical reagents and washing steps. Researchers at Tohoku University have developed a way to…",
+      "url": "https://phys.org/news/2026-12-milling-zinc-nanoparticles-ultra-high.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "A lens that cuts electron energy 50-fold could sharpen X-ray spectroscopy",
+      "summary": "Researchers at the Institute for Molecular Science, Nagoya University and SOKENDAI have used ray-tracing calculations to design a compact electron spectrometer for experiments using tender and hard X-rays. Its key component is a specially designed wide-angle deceleration lens…",
+      "url": "https://phys.org/news/2026-12-lens-electron-energy-sharpen-ray.html",
       "source": "Phys.org — nuclear physics",
       "tags": [
         "nuclear"
