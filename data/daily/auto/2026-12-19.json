@@ -179,7 +179,52 @@
       "published": "2026-12-18",
       "collected_at": "2026-12-19",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "Protein self-assembly offers clues to how neurons build their synapses",
+      "summary": "Every thought, memory and movement depends on billions of neurons exchanging signals with each other. For this communication to happen reliably, neurons must build specialized junctions called synapses, where chemical messages are transmitted from one cell to the next.",
+      "url": "https://phys.org/news/2026-12-protein-clues-neurons-synapses.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "First images from Roman telescope foretell bright future",
+      "summary": "The first images from NASA's new flagship observatory, the Nancy Grace Roman Space Telescope, demonstrate how productive the telescope is going to be, according to a Cornell researcher who is leading part of the project.",
+      "url": "https://phys.org/news/2026-12-images-roman-telescope-bright-future.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "news",
+      "title": "Could coral mucus be the secret to protecting reefs?",
+      "summary": "Hawaiʻi's coral reefs face growing threats from warming oceans, pollution and disease. Understanding how corals naturally protect themselves could help scientists better understand their health and resilience.",
+      "url": "https://phys.org/news/2026-12-coral-mucus-secret-reefs.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-17",
+      "collected_at": "2026-12-19",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2026-12-19T19:33:34+00:00"
+  "fetched": "2026-12-19T23:42:22+00:00"
 }
