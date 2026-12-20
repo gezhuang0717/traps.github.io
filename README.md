@@ -1,5 +1,7 @@
 # traps.github.io
 
+**2026-12-20** · [Website checks](docs/website/REGISTER_EN.md) · [网站核查表](docs/website/REGISTER_ZH.md) · [Pages runs](https://github.com/gezhuang0717/traps.github.io/actions/workflows/hugo.yml)
+
 **R144: Shell explorer** — [coverage and plotting guide](docs/nuclear-3d-studio/R144_SHELL_COVERAGE_AND_DEPLOYMENT_EN_ZH.md) · [editable recipes](static/data/examples/shell-workspace/recipes/).
 
 Personal academic site of Zhuang Ge, built with [Hugo](https://gohugo.io/). One set of content, three interchangeable themes.
