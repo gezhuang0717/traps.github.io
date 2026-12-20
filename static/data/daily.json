@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "date": "2026-12-20",
+      "type": "news",
+      "title": "Researchers develop new ways to understand binding in complex proteins",
+      "summary": "Amyloids, long chains of misfolded proteins associated with diseases like Alzheimer's, clump together to form plaques. These plaques can bind sugars, metals and proteins naturally found in the body, creating amyloid coronas. Rice University's Angel Martí recently published a…",
+      "url": "https://phys.org/news/2026-12-ways-complex-proteins.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-20",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-19",
       "type": "news",
       "title": "What is fluctuation engineering? How light in the dark can reshape materials",
@@ -15782,7 +15797,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-19T23:42:22+00:00",
+    "checked_at": "2026-12-20T07:06:28+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -15793,13 +15808,13 @@
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 1,
+        "matched": 0,
         "new": 0
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
-        "matched": 9,
+        "matched": 7,
         "new": 0
       },
       {
@@ -15812,7 +15827,7 @@
         "source": "Phys.org — nuclear physics",
         "status": "PASS",
         "matched": 30,
-        "new": 3
+        "new": 1
       },
       {
         "source": "Physical Review Letters — Nuclear Physics",

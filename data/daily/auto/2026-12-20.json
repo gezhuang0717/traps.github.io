@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-20",
+      "type": "news",
+      "title": "Researchers develop new ways to understand binding in complex proteins",
+      "summary": "Amyloids, long chains of misfolded proteins associated with diseases like Alzheimer's, clump together to form plaques. These plaques can bind sugars, metals and proteins naturally found in the body, creating amyloid coronas. Rice University's Angel Martí recently published a…",
+      "url": "https://phys.org/news/2026-12-ways-complex-proteins.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-19",
+      "collected_at": "2026-12-20",
+      "verification_status": "feed-collected"
+    }
+  ],
+  "fetched": "2026-12-20T07:06:28+00:00"
+}
