@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "A Dutch train platform reveals the physics of waiting",
+      "summary": "At Eindhoven Central Station in the Netherlands, between two buildings, one of which houses a café and a waiting room, there is a bench on platform 2, between tracks 3 and 4. Every day, hundreds of people come and go around it: some sit down, others give up because it is…",
+      "url": "https://phys.org/news/2026-12-dutch-platform-reveals-physics.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-20",
       "type": "news",
       "title": "Researchers develop new ways to understand binding in complex proteins",
@@ -15827,7 +15842,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-20T19:18:35+00:00",
+    "checked_at": "2026-12-21T07:54:50+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -15844,7 +15859,7 @@
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
-        "matched": 7,
+        "matched": 5,
         "new": 0
       },
       {
@@ -15857,7 +15872,7 @@
         "source": "Phys.org — nuclear physics",
         "status": "PASS",
         "matched": 30,
-        "new": 2
+        "new": 1
       },
       {
         "source": "Physical Review Letters — Nuclear Physics",
