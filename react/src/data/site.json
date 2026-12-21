@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-21T07:54:52+00:00",
+  "generated": "2026-12-21T20:13:21+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -5945,6 +5945,115 @@
       "published": "2026-12-21",
       "collected_at": "2026-12-21",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "RNA delivery by specialized nanoparticles could be used to treat muscular dystrophy",
+      "summary": "Muscular dystrophy, a disease that affects about 250,000 people in the United States, is caused by genetic mutations that impair cells' ability to make proteins needed for normal muscle function. In these patients, skeletal muscle becomes weaker over time, leading to difficulty…",
+      "url": "https://phys.org/news/2026-12-rna-delivery-specialized-nanoparticles-muscular.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "Scientists develop machine-learning technique to align the mirrors of future large telescopes",
+      "summary": "A team from the Instituto de Astrofísica de Canarias (IAC) has developed a machine learning technique capable of rapidly estimating how the different mirrors of a distributed-aperture telescope are misaligned. The work, carried out at the Laboratorio para la Innovación en…",
+      "url": "https://phys.org/news/2026-12-scientists-machine-technique-align-mirrors.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "Beyond space: Equation-solving metamaterials enter the time domain",
+      "summary": "A pulse of electromagnetic waves, trapped between a mirror and a material that changes in space and time, can solve a mathematical equation simply by bouncing back and forth. This is the idea behind a study that researchers at the University of Sannio, the University of…",
+      "url": "https://phys.org/news/2026-12-space-equation-metamaterials-domain.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "Tiny laser system on a chip delivers extreme precision with potential for broad tuning",
+      "summary": "Ultrastable laser light is essential for applications ranging from high-precision measurements to advanced sensing. A research group led by Chalmers University of Technology in Sweden has now developed a laser system that combines exceptional precision and great flexibility,…",
+      "url": "https://phys.org/news/2026-12-tiny-laser-chip-extreme-precision.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "Light offers a new way to control how semiconductors deform",
+      "summary": "The strength of a solid is usually determined by its composition and internal structure. Once the material has been made, changing its strength on demand is difficult. However, scientists have long known that light can change the hardness of some semiconductors. Researchers at…",
+      "url": "https://phys.org/news/2026-12-semiconductors-deform.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "paper",
+      "title": "Origin of a peculiar property of four particles in a $j=9/2$ shell",
+      "summary": "Author(s): K. Neergård It was found previously that in the system of four particles of the same kind in an angular momentum $j=9/2$ shell, the energies ${E}_{I}$ of four particular levels with angular momenta $I=4$, 6, 10, and 12 are related by ${E}_{I}=a+bI(I+1)$, where $a$…",
+      "url": "http://link.aps.org/doi/10.1103/t6dg-gfbh",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "news",
+      "title": "New method for analyzing proton-γ coincidences at GANIL: the case of ⁴⁶Mn",
+      "summary": "During the study of the β⁺ decay of the exotic nucleus ⁴⁶Mn, carried out at GANIL with the LISE3 fragment separator, a new method for analyzing proton-γ coincidences was developed. Validated on the ⁴⁵Cr nucleus, it makes it possible to more easily distinguish β-p-γ decays and…",
+      "url": "https://www.ganil-spiral2.eu/2026/12/21/new-method-for-analyzing-proton-%ce%b3-coincidences-at-ganil-the-case-of-%e2%81%b4%e2%81%b6mn/",
+      "source": "GANIL news",
+      "tags": [
+        "facility"
+      ],
+      "lang": "en",
+      "published": "2026-12-21",
+      "collected_at": "2026-12-21",
+      "verification_status": "feed-collected",
+      "facility_ids": [
+        "ganil-spiral2"
+      ]
     },
     {
       "date": "2026-12-20",
