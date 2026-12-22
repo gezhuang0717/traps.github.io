@@ -1,11 +1,22 @@
 (function (host) {
   "use strict";
   if (host.ZGPhysics) { if (typeof module !== "undefined" && module.exports) module.exports = host.ZGPhysics; return; }
-  const C = Object.freeze({ uKeV: 931494.10242, uKg: 1.66053906660e-27, electronU: 5.48579909065e-4, e: 1.602176634e-19, version: "CODATA2018" });
+  // Constants follow the mass evaluation: AME2026 uses CODATA 2022, AME2020 uses CODATA 2018.
+  const CODATA = Object.freeze({
+    "2020": Object.freeze({ uKeV: 931494.10242, uKg: 1.66053906660e-27, electronU: 5.48579909065e-4, e: 1.602176634e-19, version: "CODATA2018" }),
+    "2026": Object.freeze({ uKeV: 931494.10372, uKg: 1.66053906892e-27, electronU: 5.485799090441e-4, e: 1.602176634e-19, version: "CODATA2022" })
+  });
+  const C = CODATA["2026"];
+  const constantsFor = year => CODATA[String(year).replace(/^AME/, "")] || C;
   const FWHM = 2 * Math.sqrt(2 * Math.log(2));
   /* One physical evaluation applies to both ground-state masses and isomer
      excitation energies. The URL parameter is the same as Chart of Nuclides.
      A missing 2020 asset must cause a visible error, never a silent 2026 mix. */
+  function evaluationYear(search = host.location?.search || "") {
+    const year = new URLSearchParams(search).get("evaluation") || "2026";
+    if (!["2020", "2026"].includes(year)) throw new Error("Unsupported AME/NUBASE edition: " + year);
+    return year;
+  }
   function evaluationSources(el, year = '2026') {
     const edition=String(year);
     if(!['2020','2026'].includes(edition))throw Error('Unsupported AME/NUBASE edition: '+edition);
@@ -20,7 +31,7 @@
   function massToCharge(ion){
     if(!ion||!(ion.ionMassU>0)||!Number.isInteger(ion.q)||ion.q<=0)
       throw Error('Positive ion mass and nonzero integer |q/e| required');
-    const sigmaMassU=ion.e==null?null:ion.e/C.uKeV;
+    const sigmaMassU=ion.e==null?null:ion.e/(ion.constants||C).uKeV;
     return {
       massOverChargeUe:ion.ionMassU/ion.q,
       sigmaMassOverChargeUe:sigmaMassU==null?null:sigmaMassU/ion.q,
@@ -128,6 +139,7 @@
       throw Error('Mixed mass/state evaluations: '+massEdition+' with '+stateEdition+
         '. Choose matching AME/NUBASE year.');
     if(data.source.mass_sha256&&ameData.metadata?.sha256&&data.source.mass_sha256!==ameData.metadata.sha256)throw Error('Nuclear-state catalogue and AME mass-source checksums disagree');
+    const K = constantsFor(massEdition);
     const states = new Map(data.states.map(s => [s.id, s])), groups = new Map(), ground = new Map();
     data.states.forEach(s => { const k = s.element.toLowerCase() + s.A; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); if (!s.source_state_index) ground.set(k, s); });
     const ame = new Map(ameData.rows.map(r => [r[2].toLowerCase() + r[1], r]));
@@ -139,13 +151,13 @@
       const me = useAme ? am[3] : gs.mass_excess.value, er = useAme ? am[4] : gs.mass_excess.uncertainty;
       if (!numeric(me) || (!useAme && gs.mass_excess.qualifier)) throw new Error(`Mass unavailable: ${A}${element}`);
       const src = useAme ? massEdition : stateEdition;
-      let value = combine([1, constant(A)], [1 / C.uKeV, primitive(`${src}:${gs.id}`, me, er, useAme ? !!am[5] : gs.mass_excess.value_extrapolated, useAme ? !!am[6] : gs.mass_excess.uncertainty_extrapolated)]);
+      let value = combine([1, constant(A)], [1 / K.uKeV, primitive(`${src}:${gs.id}`, me, er, useAme ? !!am[5] : gs.mass_excess.value_extrapolated, useAme ? !!am[6] : gs.mass_excess.uncertainty_extrapolated)]);
       // Preserve the published mass marginal. Subsequent combinations use the original terms.
       if (!state && useAme) {
-        value.e = numeric(er) ? er / C.uKeV : null;
+        value.e = numeric(er) ? er / K.uKeV : null;
         value.uncertainty_model = src + ' published marginal';
       }
-      if (state) value = combine([1, value], [1 / C.uKeV, primitive(`${stateEdition}:Ex:${st.id}`, st.excitation.value, st.excitation.uncertainty, st.excitation.value_extrapolated, st.excitation.uncertainty_extrapolated)]);
+      if (state) value = combine([1, value], [1 / K.uKeV, primitive(`${stateEdition}:Ex:${st.id}`, st.excitation.value, st.excitation.uncertainty, st.excitation.value_extrapolated, st.excitation.uncertainty_extrapolated)]);
       return { value, state: st, A, Z: gs.Z, label: `${A}${gs.element}${state ? `[${st.label}]` : ""}`, source: src + (state ? " + "+stateEdition+" excitation" : "") };
     }
     /* Charge written as a suffix. With the letter e the sign is that of the electron change: 133Cs-e removes one electron (Cs+), 133Cs-2e two (Cs2+),
@@ -205,7 +217,7 @@
       if (!variants.length) throw new Error(`Unknown, unavailable or nonnumeric ion/state: ${text}`);
       if (variants.length > 1) throw new Error(`Ambiguous molecular input: ${text}; use an explicit isotope composition.`);
       const atoms = variants[0], value = atoms.length===1 && atoms[0].count===1 ? atoms[0].value : combine(...atoms.map(a => [a.count, a.value]));
-      const M = value.v, ionMassU = M - sign * q * C.electronU;
+      const M = value.v, ionMassU = M - sign * q * K.electronU;
       if (!(ionMassU > 0) || (sign > 0 && q > atoms.reduce((z, a) => z + a.count * a.Z, 0))) throw new Error("Charge exceeds the ion's electron count.");
       /* display: one nuclide -> 133Xem⁺ / 133Cs²⁺ / 133Cs⁻; molecule or several atoms -> 1H1:2O16:1Xem133:+ (count, element, mass number; charge last) */
       const sup = n => String(n).split("").map(c => SUPDIGITS[+c]).join(""), mark = a => a.state.source_state_index ? String(a.state.label) : "";
@@ -214,7 +226,7 @@
       const ascii = (q > 1 ? q : "") + (sign > 0 ? "+" : "-"), superscript = (q > 1 ? sup(q) : "") + (sign > 0 ? "⁺" : "⁻");
       const body = plain ? atoms.map(a => `${a.A}${a.state.element}${mark(a)}`).join("") : atoms.map(a => `${a.count}${a.state.element}${mark(a)}${a.A}`).join(":");
       const name = body + (plain ? "" : ":") + ascii, display = plain ? body + superscript : name;
-      return { M, e: value.e == null ? null : value.e * C.uKeV, value, est: value.est, uncertainty_extrapolated:value.sigmaEst, q, sign, charge: sign * q, w, ionMassU, name, display,
+      return { M, constants: K, e: value.e == null ? null : value.e * K.uKeV, value, est: value.est, uncertainty_extrapolated:value.sigmaEst, q, sign, charge: sign * q, w, ionMassU, name, display,
         A: atoms.reduce((a, x) => a + x.A * x.count, 0), atoms,
         label: atoms.map(a => a.label + (a.count > 1 ? `×${a.count}` : "")).join("·") + (sign > 0 ? ` +${q}` : ` -${q}`),
         source: [...new Set(atoms.map(a => a.source))].join("; "), txt: text,
@@ -226,7 +238,7 @@
       const gs=m&&ground.get(m[2].toLowerCase()+Number(m[1]));
       return gs&&/^\d+$/.test(String(index))?states.get(`${gs.Z}-${gs.N}-${Number(index)}`)||null:null;
     }
-    return { states, groups, ground, resolve, atom, lookupState, metadata: {...data.source,ground_mass_source:ameData.metadata || {description:ameData.source},mass_edition:massEdition,state_edition:stateEdition} };
+    return { states, groups, ground, resolve, atom, lookupState, metadata: {...data.source,ground_mass_source:ameData.metadata || {description:ameData.source},mass_edition:massEdition,state_edition:stateEdition,constants:K.version} };
   }
   const loads = new Map();
   function load(catalogueUrl, ameUrl) {
@@ -234,9 +246,9 @@
     if (!loads.has(k)) loads.set(k, Promise.all([... [catalogueUrl, ameUrl].map(async u => { const r = await fetch(u); if (!r.ok) throw new Error(`Nuclear data unavailable (${r.status})`); return r.json(); }),ensureCovariance(ameUrl)]).then(([d, a]) => catalogue(d, a)));
     return loads.get(k);
   }
-  function frequency(ion, B) { if (!(B > 0)) throw new Error("B must be positive"); return ion.q * C.e * B / (2 * Math.PI * ion.ionMassU * C.uKg); }
+  function frequency(ion, B) { if (!(B > 0)) throw new Error("B must be positive"); return ion.q * C.e * B / (2 * Math.PI * ion.ionMassU * (ion.constants || C).uKg); }
   function penning(ion, B, voltage, d) {
-    const nc = frequency(ion, B), sv = (ion.sign || 1) * voltage, nz = sv >= 0 && d > 0 ? Math.sqrt(ion.q * C.e * sv / (ion.ionMassU * C.uKg * d * d)) / (2 * Math.PI) : NaN;
+    const nc = frequency(ion, B), sv = (ion.sign || 1) * voltage, nz = sv >= 0 && d > 0 ? Math.sqrt(ion.q * C.e * sv / (ion.ionMassU * (ion.constants || C).uKg * d * d)) / (2 * Math.PI) : NaN;
     const D = nc * nc - 2 * nz * nz, stable = D > 0 && nz > 0;
     const np = D >= 0 ? (nc + Math.sqrt(D)) / 2 : null;
     const nm = np > 0 ? nz * nz / (2 * np) : null;
@@ -265,7 +277,7 @@
       return { ...i, w: i.w / norm, time, flight, fwhm: fw, sigma: fw / FWHM, resolvingPower: flight / (2 * fw), survival }; });
     const pairs = []; for (let i = 0; i < species.length; i++) for (let j = i + 1; j < species.length; j++) {
       const dm = combine([1, species[j].value], [-1, species[i].value]);
-      pairs.push({ i, j, dt: species[j].time - species[i].time, widths: Math.abs(species[j].time - species[i].time) / fw, dmKeV: dm.v * C.uKeV, eKeV: dm.e == null ? null : dm.e * C.uKeV }); }
+      pairs.push({ i, j, dt: species[j].time - species[i].time, widths: Math.abs(species[j].time - species[i].time) / fw, dmKeV: dm.v * (species[i].constants || C).uKeV, eKeV: dm.e == null ? null : dm.e * (species[i].constants || C).uKeV }); }
     return { species, pairs, width: fw, origin: species[0].time, parameters: p };
   }
   function calibration(t, refTime, refIon, q, delay, sigT = 0, sigRef = 0, sigDelay = 0) {
@@ -274,7 +286,7 @@
     if (!(t > delay && refTime > delay && Number.isInteger(q) && q !== 0) || [sigT, sigRef, sigDelay].some(x => x < 0)) throw new Error("Calibration times must exceed delay; nonzero integer charge required.");
     const a = t - delay, b = refTime - delay, mass = refIon.ionMassU * Math.abs(q) / refIon.q * (a / b) ** 2;
     const derivatives = [2 * mass / a, -2 * mass / b, 2 * mass * (1 / b - 1 / a)];
-    const e = refIon.e == null ? null : Math.hypot(...derivatives.map((d, i) => d * [sigT, sigRef, sigDelay][i]), mass / refIon.ionMassU * refIon.e / C.uKeV);
+    const e = refIon.e == null ? null : Math.hypot(...derivatives.map((d, i) => d * [sigT, sigRef, sigDelay][i]), mass / refIon.ionMassU * refIon.e / (refIon.constants || C).uKeV);
     return { atomicMassU: mass + q * C.electronU, ionMassU: mass, signedCharge: q, uncertaintyU: e, uncertainty_model: "independent times/reference mass; shared time-zero derivative combined" };
   }
   function conversion(detuning, T, scheme = "rect") {
@@ -356,7 +368,7 @@
   }
 
 
-  function mathieuParameters(ion,U,V,r0,frequencyMHz) { const k=C.e*(ion.sign||1)*ion.q/(ion.ionMassU*C.uKg*(r0/1000)**2*(2*Math.PI*frequencyMHz*1e6)**2);return {a:8*k*U,q:4*k*V}; }
+  function mathieuParameters(ion,U,V,r0,frequencyMHz) { const k=C.e*(ion.sign||1)*ion.q/(ion.ionMassU*(ion.constants||C).uKg*(r0/1000)**2*(2*Math.PI*frequencyMHz*1e6)**2);return {a:8*k*U,q:4*k*V}; }
   // First simultaneous x/y stability region. Cutoffs are in m/z (u per elementary charge).
   function rfqCutoffs(U,V,r0,frequencyMHz) {
     if(![U,V,r0,frequencyMHz].every(Number.isFinite)||!(r0>0&&frequencyMHz>0&&V>=0))return {status:'invalid'};
@@ -398,7 +410,7 @@
   // Rest-energy increase at fixed charge and field, relative to the input ion.
   function phaseEnergyStep(ion,B,time,energyKeV=1) {
     if(!(ion.ionMassU>0&&time>=0&&energyKeV>=0))throw new Error('Invalid mass-energy phase comparison');
-    const massStepU=energyKeV/C.uKeV,nu=frequency(ion,B);
+    const massStepU=energyKeV/(ion.constants||C).uKeV,nu=frequency(ion,B);
     const deltaHz=-nu*massStepU/(ion.ionMassU+massStepU);
     const turns=deltaHz*time,angleDeg=turns===0?0:360*turns;
     return {energyKeV,massStepU,deltaHz,turns,angleDeg,residualDeg:(wrapPhase(2*Math.PI*turns+Math.PI)-Math.PI)*180/Math.PI};
@@ -423,7 +435,7 @@
       const ion = c.ion, nc = +c.nc, nm = +c.nm, snc = +(c.snc || 0), snm = +(c.snm || 0);
       if (!(ion && ion.ionMassU > 0 && ion.q > 0)) throw new Error("Calibrant ion unavailable.");
       if (!(nc > 0) || !(nm > 0) || !(nm < nc / 2) || !(snc >= 0) || !(snm >= 0)) throw new Error("Calibrant needs νc > 0, 0 < ν− < νc/2 and nonnegative uncertainties.");
-      const m = ion.ionMassU, B = 2 * Math.PI * nc * m * C.uKg / (ion.q * C.e);
+      const m = ion.ionMassU, B = 2 * Math.PI * nc * m * (ion.constants || C).uKg / (ion.q * C.e);
       const terms = massTerms(ion), massSigma = Object.values(terms).some(t => !numeric(t.e)) ? null : Math.sqrt(Object.values(terms).reduce((s, t) => s + (t.c * t.e) ** 2, 0));
       const relB = massSigma == null ? null : Math.hypot(snc / nc, massSigma / m);
       const np = nc - nm, nz2 = 2 * np * nm;
@@ -455,7 +467,7 @@
   function calibratedPenning(ion, cal) {
     if (!cal || !cal.list) throw new Error("Calibration unavailable.");
     if (!(ion.ionMassU > 0 && ion.q > 0)) throw new Error("Ion unavailable.");
-    const m = ion.ionMassU, q = ion.q, nc = q * C.e * cal.B / (2 * Math.PI * m * C.uKg);
+    const m = ion.ionMassU, q = ion.q, nc = q * C.e * cal.B / (2 * Math.PI * m * (ion.constants || C).uKg);
     /* For B̄ = Σ a_i B_i with fixed nominal weights, d ln B̄ = Σ b_i d ln B_i,
        b_i = a_i B_i/B̄. Propagate this derivative and −d ln m_ion over shared mass primitives. */
     const own = massTerms(ion), g = {};
@@ -478,7 +490,7 @@
     const snm = polarityCompatible && cal.mode === "fixed-minus" ? Math.sqrt(cal.list.reduce((s, c, i) => s + (cal.weights[i] * c.snm) ** 2, 0)) : null;
     return { nc, snc: rel == null ? null : nc * rel, relSigma: rel, np, nm, nz, snm, stable, marginal: false, B: cal.B, mode: cal.mode, calibrated: true,
       polarity,calibrantPolarity,polarityCompatible,confinement_reason:polarityCompatible?null:"Opposite charge polarity: calibrate the reversed trap DC before transferring confinement modes.",
-      keVperHz: m * C.uKeV / nc, convention: cal.convention };
+      keVperHz: m * (ion.constants || C).uKeV / nc, convention: cal.convention };
   }
   /* time of flight ∝ √(m/q) relative to a calibrant time (same flight path, same energy per charge) */
   function tofScale(tCal, calIon, ion) {
@@ -541,7 +553,7 @@
     return photons;
   }
   function penningLaser(p) {   /* p: { ion, B, U0, d, lambda, gamma, delta, s0, w, yb, theta, eta } */
-    const m = p.ion.ionMassU * C.uKg, f = penning(p.ion, p.B, p.U0, p.d);
+    const m = p.ion.ionMassU * (p.ion.constants || C).uKg, f = penning(p.ion, p.B, p.U0, p.d);
     if (!f.stable) return { stable: false, freq: f };
     const wp = 2 * Math.PI * f.np, wm = 2 * Math.PI * f.nm, wz = 2 * Math.PI * f.nz, dW = wp - wm, k = 2 * Math.PI / p.lambda;
     const sAt = y => p.s0 * Math.exp(-2 * (y - p.yb) ** 2 / (p.w * p.w)), F0 = y => HBAR * k * laserScatter(sAt(y), p.delta, p.gamma);
@@ -559,6 +571,6 @@
     if (g === 0) return Math.sqrt(A0 * A0 + Dd * t);
     if(2*g*t>700)return Infinity; const e = Math.exp(2 * g * t); return Math.sqrt(Math.max(0, A0 * A0 * e + Dd * Math.expm1(2*g*t) / (2*g)));
   }
-  const api = { setCovarianceEnabled,covarianceCoverage,ensureCovariance, installCovariance, covarianceReady:()=>!!matrix, C, FWHM, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, penningPoint, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
+  const api = { setCovarianceEnabled,covarianceCoverage,ensureCovariance, installCovariance, covarianceReady:()=>!!matrix, C, constantsFor, FWHM, evaluationYear, numeric, primitive, combine, constant, evaluationSources, massToCharge, pairingIndicator, catalogue, load, frequency, penning, penningPoint, mrtof, calibration, conversion, tof, tofMean, tofShape, mixture, rng, gaussian, acquire, fitSingle, wrapPhase, phaseResolution, mathieuA0: MA0, mathieuB1: MB1, mathieuStable, mathieuParameters, rfqCutoffs, shortestPhaseTime, phaseTiming, phaseEnergyStep, trapCalibration, calibratedPenning, tofScale, doubleTrapCalibration, doubleTrapFrequencies, HBAR, KB, laserScatter, molassesTheory, molassesStep, penningLaser, amplitudeAt, poisson };
   host.ZGPhysics = api; if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);
