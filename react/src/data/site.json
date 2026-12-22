@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-22T07:57:31+00:00",
+  "generated": "2026-12-22T20:50:05+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -6083,6 +6083,164 @@
       "published": "2026-12-21",
       "collected_at": "2026-12-22",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "job",
+      "title": "PhD Opportunities in Theoretical and Experimental Physics — Aliah U.",
+      "summary": "Asia · deadline 2026-12-24 · PHD. The Department of Physics, Aliah University, Kolkata, invites applications ( the deadline may be extended by one week ) from motivated and enthusiastic students interested in pursuing doctoral research in various areas of theoretical and…",
+      "url": "https://inspirehep.net/jobs/3246532",
+      "source": "INSPIRE-HEP Jobs — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "deadline": "2026-12-24",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "Tiny magnetic whirlwinds reveal nanoscale flaws inside next-gen quantum devices",
+      "summary": "Brown University physicists have discovered a new method for probing the key physical properties of magnetic tunnel junctions (MTJs), quantum devices used in cutting-edge computer memory systems and ultrapowerful sensors. The technology could improve advanced computer memory…",
+      "url": "https://phys.org/news/2026-12-tiny-magnetic-whirlwinds-reveal-nanoscale.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "Weighted octahedron and icosahedron right themselves without changing shape",
+      "summary": "Place a die on a table, and it can rest stably on any of its six faces. But is it possible to build a regular geometric solid that, despite its outward symmetry, can remain in stable equilibrium on only one face? Research by scientists at HUN-REN and the Budapest University of…",
+      "url": "https://phys.org/news/2026-12-weighted-octahedron-icosahedron.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "Powering probes in Saturn's deep interior: How one crystal could break two decades-old barriers",
+      "summary": "Beneath Saturn's golden clouds lies an immense planetary interior where pressures climb past 100 gigapascals (GPa), roughly 1 million times the pressure at Earth's sea level and nearly 1,000 times the pressure at the floor of the Mariana Trench. No spacecraft has ever descended…",
+      "url": "https://phys.org/news/2026-12-powering-probes-saturn-deep-interior.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "Solving the mystery of slow beta decays: The curious case of potassium-54",
+      "summary": "The nuclear decays that help forge gold and platinum run slower than theory predicts, and the reason has long been debated. Now UT physicists and colleagues have used new theory calculations and powerful tools at Michigan State University's Facility for Rare Isotope Beams…",
+      "url": "https://phys.org/news/2026-12-mystery-beta-decays-curious-case.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "Fluorescent dye turns fish cells into biocompatible lasers",
+      "summary": "Take a look in the fish tanks of any pet shop, and you're likely to find a school of neon tetras. These small, hardy fish are among the most commonly owned by aquarium keepers, and one glance at them is enough to see why: Despite their size, their colors make them stand out in…",
+      "url": "https://phys.org/news/2026-12-fluorescent-dye-fish-cells-biocompatible.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "paper",
+      "title": "Neural-network variational Monte Carlo calculations of $n\\text{−}^{3}\\mathrm{H}$ and $n\\text{−}^{4}\\mathrm{He}$ scattering in harmonic potential traps",
+      "summary": "Author(s): Yilong Yang (杨一龙) and Pengwei Zhao (赵鹏巍) The $^{4}\\mathrm{H}$ and $^{5}\\mathrm{He}$ systems confined in harmonic potential traps are solved using the neural-network variational Monte Carlo approach with the AV18 Hamiltonian. The low-energy elastic…",
+      "url": "http://link.aps.org/doi/10.1103/qk1b-2zmt",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "paper",
+      "title": "Mass measurements of neutron-rich nuclides using the Canadian Penning Trap mass spectrometer to inform predictions in the $r$-process rare-earth peak region",
+      "summary": "Author(s): D. Ray et al. Studies aiming to determine the astrophysical origins of nuclei produced by the rapid neutron capture process ($r$ process) rely on nuclear properties as inputs for simulations. The solar abundances can be used as a benchmark for such calculations, with…",
+      "url": "http://link.aps.org/doi/10.1103/17gg-my6y",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "paper",
+      "title": "Neutron dynamics in the fusion of neutron-rich O ions with $^{12}\\mathrm{C}$",
+      "summary": "Author(s): A. Leon, H. Desilets, Rohit Kumar, J. Samol, Z. Berend, R. T. deSouza, C. Ciampi, D. Ackermann, A. Chbihi, M. Basson, S. Brown, K. W. Brown, J. Cory, G. Flores, C. E. McCormick, V. Zerbach, C. Dembski, P. D. O'Malley, W. W. von Seeger, K. Godbey, and A. S. Umar The…",
+      "url": "http://link.aps.org/doi/10.1103/59fk-hqdf",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "news",
+      "title": "iRIS project launches its EU-funded phase under Horizon Europe",
+      "summary": "The intelligent Research Infrastructure Sustainability (iRIS) project entered its EU-funded phase under Horizon Europe, building on work already underway for at facilities and experiments such as CERN’s High-Luminosity Large Hadron Collider, the FAIR accelerator at GSI in…",
+      "url": "https://www.ganil-spiral2.eu/2026/12/22/iris-project-launches-its-eu-funded-phase-under-horizon-europe/",
+      "source": "GANIL news",
+      "tags": [
+        "facility"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-22",
+      "verification_status": "feed-collected",
+      "facility_ids": [
+        "gsi-fair",
+        "ibs-raon"
+      ]
     },
     {
       "date": "2026-12-21",
