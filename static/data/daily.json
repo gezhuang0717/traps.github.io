@@ -229,6 +229,81 @@
       "verification_status": "feed-collected"
     },
     {
+      "date": "2026-12-23",
+      "type": "news",
+      "title": "Physicists use light to 'see' an atom, without actually illuminating it",
+      "summary": "Imagine that shining a flashlight into a pitch-black room allowed you to \"see\" an object that was still in the dark, entirely outside of the light's beam. That's essentially what MIT physicists have managed to do at the quantum scale.",
+      "url": "https://phys.org/news/2026-12-physicists-atom-illuminating.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-23",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "news",
+      "title": "Tiny quantum device turns hidden shifts in light into visible images",
+      "summary": "Physicists have invented a minute quantum device that can reveal the invisible by unveiling phase information in light that the eye cannot distinguish, for example, in transparent cells. The new system is microscopic enough to be integrated onto a chip, unlike current systems…",
+      "url": "https://phys.org/news/2026-12-tiny-quantum-device-hidden-shifts.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-23",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "news",
+      "title": "Detector that misses almost half its photons is all it takes to prove quantum spookiness",
+      "summary": "Griffith University physicists have run the simplest possible cheat-proof test of quantum steering, the spooky action at a distance that challenged Einstein's 1935 view on quantum mechanics, closing a loophole that has stood since the test was first proposed in 2012.",
+      "url": "https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-23",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "news",
+      "title": "A crystal with handedness could enable low-power brain-inspired computing",
+      "summary": "Conventional computers constantly move information between memory and processing units, consuming time and energy. The brain works differently: It learns by strengthening or weakening synapses, the connections between nerve cells. Brain-inspired, or neuromorphic, electronics…",
+      "url": "https://phys.org/news/2026-12-crystal-handedness-enable-power-brain.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-23",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "news",
+      "title": "NASA's Roman Coronagraph achieves key goal, suppressing stellar glare more than 10 millionfold",
+      "summary": "The Coronagraph Instrument on NASA's Nancy Grace Roman Space Telescope has passed a key milestone. The instrument, which suppresses the light from distant stars to reveal faint planets around them, blocked the light from a star by a factor of more than 10 million. This…",
+      "url": "https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-23",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-22",
       "type": "preprint",
       "title": "Global analysis of neutrino oscillations and mass ordering in the light of JUNO",
@@ -16629,7 +16704,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-23T21:09:12+00:00",
+    "checked_at": "2026-12-23T22:02:18+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -16653,7 +16728,7 @@
         "source": "APS Physics — news",
         "status": "PASS",
         "matched": 21,
-        "new": 2
+        "new": 0
       },
       {
         "source": "Phys.org — nuclear physics",
@@ -16677,7 +16752,7 @@
         "source": "Physical Review C",
         "status": "PASS",
         "matched": 11,
-        "new": 1
+        "new": 0
       },
       {
         "source": "Nature Physics",
