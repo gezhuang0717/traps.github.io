@@ -193,6 +193,7 @@
     el.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { show(false); toggle.focus(); } });
     el.zgCal = { get: active, double: () => (on() ? dt : null), resolve, state: () => ({ dt, error, evaluation:edition }), ready: loading, record, setEvaluation: year => { if(catalog&&edition===String(year))return Promise.resolve();return switchEdition(String(year)); } };
     void switchEdition(edition);
+    window.addEventListener('zg-covariance',()=>{if(catalog)update();});
   }
   function boot() { document.querySelectorAll("[data-cal-panel]").forEach(init); }
   window.ZGCal = { init, boot, active: (el, trap) => el && el.zgCal ? el.zgCal.get(trap) : null };

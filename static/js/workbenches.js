@@ -440,6 +440,8 @@
       if(cat)update();
     });
     update();
+    addEventListener("zg-covariance", () => { if (cat && !editionLoading) update(false); });
+    if (kind !== "penning") P.covarianceControl(controls, P.evaluationSources(root,'2026').ame);
     if (kind === "tof" && model) { acquisition = P.acquire(ions, parameters, origin - model.span, origin + model.span); fit = P.fitSingle(acquisition.scan, parameters, origin); renderTOF(); }
     new ResizeObserver(() => redraw()).observe(plots);
     if (kind === "penning") { let last = 0; function animate(time) { if (!paused && model?.stable && root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight && time - last > 70) { play = (play + .015 * val("playback")) % 1; paintOrbit(); last = time; } frame = requestAnimationFrame(animate); } frame = requestAnimationFrame(animate); }
