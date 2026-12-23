@@ -2509,6 +2509,374 @@ items:
     en: GNDS is the new XML/JSON-based successor of the ENDF-6 format.
     zh: GNDS 是 ENDF-6 格式基于 XML/JSON 的新一代格式。
     fr: "GNDS est le successeur du format ENDF-6, fondé sur XML/JSON."
+- id: udel-atom
+  name: Portal for High-Precision Atomic Data and Computation
+  org: University of Delaware
+  cat: atomic
+  kind: theory
+  url: https://www.udel.edu/atom
+  short:
+    en: Computed transition matrix elements, lifetimes, polarizabilities and hyperfine constants with uncertainties, for alkalis, alkaline earths and their ions.
+    zh: 带不确定度的计算原子数据：碱金属、碱土金属及其离子的跃迁矩阵元、寿命、极化率和超精细常数。
+    fr: Éléments de matrice, durées de vie, polarisabilités et constantes hyperfines calculés avec incertitudes pour les alcalins, alcalino-terreux et leurs ions.
+    fi: Lasketut siirtymämatriisielementit, eliniät, polarisoituvuudet ja hyperhienovakiot epävarmuuksineen alkaleille, maa-alkaleille ja niiden ioneille.
+    de: Berechnete Übergangsmatrixelemente, Lebensdauern, Polarisierbarkeiten und Hyperfeinkonstanten mit Unsicherheiten für Alkalien, Erdalkalien und deren Ionen.
+    ja: アルカリ、アルカリ土類とそのイオンの遷移行列要素、寿命、分極率、超微細定数の計算値（不確かさ付き）。
+  what:
+    en: High-precision theoretical atomic properties for laser cooling, clocks and spectroscopy; the portal is described in arXiv:2506.08170.
+    zh: 用于激光冷却、光钟和光谱学的高精度理论原子性质；门户说明见 arXiv:2506.08170。
+    fr: Propriétés atomiques théoriques de haute précision pour le refroidissement laser, les horloges et la spectroscopie ; portail décrit dans arXiv:2506.08170.
+    fi: 'Tarkkoja teoreettisia atomiominaisuuksia laserjäähdytykseen, kelloihin ja spektroskopiaan; kuvaus: arXiv:2506.08170.'
+    de: Hochpräzise theoretische Atomeigenschaften für Laserkühlung, Uhren und Spektroskopie; beschrieben in arXiv:2506.08170.
+    ja: レーザー冷却、原子時計、分光のための高精度な理論値。説明は arXiv:2506.08170 にあります。
+  use:
+    en:
+    - Choose the atom or ion, then the property.
+    - Keep the stated uncertainty and note whether a value is theoretical or experimental.
+    zh:
+    - 先选原子或离子，再选性质。
+    - 保留给出的不确定度，并注明数值来自理论还是实验。
+    fr:
+    - Choisissez l’atome ou l’ion, puis la propriété.
+    - Conservez l’incertitude indiquée et notez si la valeur est théorique ou expérimentale.
+    fi:
+    - Valitse atomi tai ioni ja sitten ominaisuus.
+    - Säilytä ilmoitettu epävarmuus ja merkitse, onko arvo teoreettinen vai mitattu.
+    de:
+    - Atom oder Ion wählen, dann die Eigenschaft.
+    - Angegebene Unsicherheit übernehmen und vermerken, ob der Wert theoretisch oder gemessen ist.
+    ja:
+    - 原子またはイオンを選び、次に物理量を選びます。
+    - 示された不確かさを残し、理論値か実験値かを記録します。
+  tips:
+    en: Useful for laser power and lifetime estimates of Ca⁺, Sr⁺, Ba⁺ and Ra⁺. Check wavelengths against NIST ASD.
+    zh: 适合估算 Ca⁺、Sr⁺、Ba⁺、Ra⁺ 的激光功率与寿命；波长请与 NIST ASD 核对。
+    fr: Utile pour estimer puissance laser et durées de vie de Ca⁺, Sr⁺, Ba⁺ et Ra⁺. Vérifiez les longueurs d’onde dans NIST ASD.
+    fi: Hyödyllinen Ca⁺:n, Sr⁺:n, Ba⁺:n ja Ra⁺:n lasertehon ja elinikien arviointiin. Tarkista aallonpituudet NIST ASD:stä.
+    de: Hilfreich für Laserleistung und Lebensdauern von Ca⁺, Sr⁺, Ba⁺ und Ra⁺. Wellenlängen mit NIST ASD abgleichen.
+    ja: Ca⁺、Sr⁺、Ba⁺、Ra⁺ のレーザー強度や寿命の見積もりに便利です。波長は NIST ASD で確認してください。
+- id: isolde-yields
+  name: ISOLDE yield database
+  org: CERN-ISOLDE
+  cat: reactions
+  kind: experimental
+  url: https://isoyields2.web.cern.ch/
+  short:
+    en: Measured and predicted beam intensities of radioactive isotopes at ISOLDE, by target and ion source.
+    zh: ISOLDE 放射性束流强度的实测与预测值，按靶和离子源列出。
+    fr: Intensités mesurées et prédites des faisceaux radioactifs d’ISOLDE, par cible et source d’ions.
+    fi: ISOLDEn radioaktiivisten suihkujen mitatut ja ennustetut voimakkuudet kohtion ja ionilähteen mukaan.
+    de: Gemessene und vorhergesagte Strahlintensitäten radioaktiver Isotope an ISOLDE nach Target und Ionenquelle.
+    ja: ISOLDE の放射性ビーム強度の実測値と予測値。標的とイオン源ごとに掲載。
+  what:
+    en: Yields in ions per microcoulomb of protons, with target material, ion source and release information where available.
+    zh: 以每微库仑质子产生的离子数给出产额，并在可用时附靶材料、离子源和释放信息。
+    fr: Rendements en ions par microcoulomb de protons, avec cible, source d’ions et données de relâchement si disponibles.
+    fi: Saannot ioneina protonimikrocoulombia kohti sekä kohtio, ionilähde ja vapautumistiedot, jos saatavilla.
+    de: Ausbeuten in Ionen pro Mikrocoulomb Protonen, mit Targetmaterial, Ionenquelle und Freisetzungsdaten, soweit vorhanden.
+    ja: 陽子 1 µC あたりのイオン数で示した収量。標的、イオン源、放出の情報も（ある場合）。
+  use:
+    en:
+    - Select the element, then compare targets and ion sources for the isotope.
+    - Multiply by the proton current and by your transport and trap efficiency to estimate the rate.
+    zh:
+    - 选择元素，再比较该同位素的不同靶与离子源。
+    - 乘以质子流强以及传输和离子阱效率来估算计数率。
+    fr:
+    - Choisissez l’élément, puis comparez cibles et sources d’ions pour l’isotope.
+    - Multipliez par le courant de protons et par l’efficacité de transport et de piégeage pour estimer le taux.
+    fi:
+    - Valitse alkuaine ja vertaa isotoopin kohtioita ja ionilähteitä.
+    - Kerro protonivirralla sekä kuljetuksen ja loukun hyötysuhteella.
+    de:
+    - Element wählen und Targets und Ionenquellen für das Isotop vergleichen.
+    - Mit Protonenstrom sowie Transport- und Falleneffizienz multiplizieren.
+    ja:
+    - 元素を選び、同位体ごとに標的とイオン源を比べます。
+    - 陽子電流と輸送・トラップ効率を掛けて計数率を見積もります。
+  tips:
+    en: 'Look at the isobars of the same mass number too: they set the contamination that a trap or MR-TOF must remove.'
+    zh: 也请查看同质量数的同量异位素：它们决定离子阱或 MR-TOF 需要去除的污染。
+    fr: 'Regardez aussi les isobares : ils fixent la contamination que le piège ou le MR-TOF doit éliminer.'
+    fi: 'Katso myös saman massaluvun isobaarit: ne määräävät epäpuhtaudet, jotka loukun tai MR-TOF:n on poistettava.'
+    de: 'Auch die Isobare derselben Massenzahl ansehen: Sie bestimmen die Verunreinigung, die Falle oder MR-TOF entfernen muss.'
+    ja: 同じ質量数の同重体も確認してください。トラップや MR-TOF で除くべき混入物が分かります。
+- id: triumf-yields
+  name: TRIUMF Isotope Database
+  org: TRIUMF
+  cat: reactions
+  kind: experimental
+  url: https://yield.targets.triumf.ca/
+  short:
+    en: Measured ISAC beam yields and production calculations for radioactive isotopes at TRIUMF.
+    zh: TRIUMF-ISAC 放射性束流产额的实测值及产生计算。
+    fr: Rendements mesurés des faisceaux ISAC et calculs de production d’isotopes radioactifs à TRIUMF.
+    fi: TRIUMFin ISAC-suihkujen mitatut saannot ja radioaktiivisten isotooppien tuottolaskut.
+    de: Gemessene ISAC-Strahlausbeuten und Produktionsrechnungen für radioaktive Isotope an TRIUMF.
+    ja: TRIUMF の ISAC ビーム収量の実測値と放射性同位体の生成計算。
+  what:
+    en: Yield measurements with target and ion-source details, and in-target production estimates; described in arXiv:2305.10539.
+    zh: 含靶与离子源信息的产额测量及靶内产生估算；说明见 arXiv:2305.10539。
+    fr: Mesures de rendement avec cible et source d’ions, et estimations de production dans la cible ; décrit dans arXiv:2305.10539.
+    fi: 'Saantomittaukset kohtio- ja ionilähdetietoineen sekä tuottoarviot kohtiossa; kuvaus: arXiv:2305.10539.'
+    de: Ausbeutemessungen mit Target- und Ionenquellendaten sowie Abschätzungen der Produktion im Target; beschrieben in arXiv:2305.10539.
+    ja: 標的・イオン源の情報付き収量測定と標的内生成量の見積もり。説明は arXiv:2305.10539。
+  use:
+    en:
+    - Search the isotope and read the measured yield with its target and date.
+    - Compare with ISOLDE before choosing a facility.
+    zh:
+    - 搜索同位素，查看实测产额及其靶和日期。
+    - 选择装置前与 ISOLDE 比较。
+    fr:
+    - Cherchez l’isotope et lisez le rendement mesuré avec sa cible et sa date.
+    - Comparez avec ISOLDE avant de choisir une installation.
+    fi:
+    - Hae isotooppi ja lue mitattu saanto kohtioineen ja päivämäärineen.
+    - Vertaa ISOLDEen ennen laitoksen valintaa.
+    de:
+    - Isotop suchen und gemessene Ausbeute mit Target und Datum lesen.
+    - Vor der Wahl der Anlage mit ISOLDE vergleichen.
+    ja:
+    - 同位体を検索し、標的と日付とともに収量を読みます。
+    - 施設を選ぶ前に ISOLDE と比べます。
+  tips:
+    en: 'A calculated production rate is not a beam yield: release and ionization losses can be large.'
+    zh: 计算的产生率不等于束流产额：释放和电离损失可能很大。
+    fr: 'Un taux de production calculé n’est pas un rendement de faisceau : les pertes au relâchement et à l’ionisation peuvent être fortes.'
+    fi: 'Laskettu tuotto ei ole suihkun saanto: vapautumisen ja ionisaation häviöt voivat olla suuria.'
+    de: 'Eine berechnete Produktionsrate ist keine Strahlausbeute: Verluste bei Freisetzung und Ionisation können groß sein.'
+    ja: 計算された生成率はビーム収量ではありません。放出とイオン化の損失が大きいことがあります。
+- id: discovery-nuclides
+  name: Discovery of Nuclides Project
+  org: FRIB, Michigan State University
+  cat: structure
+  kind: bibliography
+  url: https://frib.msu.edu/public/nuclides/
+  short:
+    en: Who first observed each nuclide, when, where and how, with the discovery paper.
+    zh: 每个核素由谁、何时、何地、以何种方法首次观测，并附发现论文。
+    fr: Qui a observé chaque nucléide en premier, quand, où et comment, avec l’article de découverte.
+    fi: Kuka havaitsi kunkin nuklidin ensimmäisenä, milloin, missä ja miten, sekä löytöartikkeli.
+    de: Wer jedes Nuklid zuerst beobachtet hat, wann, wo und wie, mit der Entdeckungsarbeit.
+    ja: 各核種を誰が、いつ、どこで、どのように初めて観測したか。発見論文付き。
+  what:
+    en: Discovery year, laboratory, country, reaction type and reference for the known nuclides.
+    zh: 已知核素的发现年份、实验室、国家、反应类型和文献。
+    fr: Année, laboratoire, pays, type de réaction et référence pour les nucléides connus.
+    fi: Tunnettujen nuklidien löytövuosi, laboratorio, maa, reaktiotyyppi ja viite.
+    de: Entdeckungsjahr, Labor, Land, Reaktionstyp und Referenz der bekannten Nuklide.
+    ja: 既知核種の発見年、研究所、国、反応の種類、文献。
+  use:
+    en:
+    - Open the element list and pick the isotope.
+    - Cite the original discovery paper, not only the list.
+    zh:
+    - 打开元素列表并选择同位素。
+    - 请引用原始发现论文，而不仅是列表。
+    fr:
+    - Ouvrez la liste des éléments et choisissez l’isotope.
+    - Citez l’article de découverte d’origine, pas seulement la liste.
+    fi:
+    - Avaa alkuaineluettelo ja valitse isotooppi.
+    - Viittaa alkuperäiseen löytöartikkeliin, ei vain luetteloon.
+    de:
+    - Elementliste öffnen und Isotop wählen.
+    - Die ursprüngliche Entdeckungsarbeit zitieren, nicht nur die Liste.
+    ja:
+    - 元素一覧から同位体を選びます。
+    - 一覧だけでなく元の発見論文を引用します。
+  tips:
+    en: The criteria for a discovery are those of the project; other compilations can give a different year.
+    zh: “发现”的判据由该项目规定；其他汇编可能给出不同年份。
+    fr: Les critères de découverte sont ceux du projet ; d’autres compilations peuvent donner une autre année.
+    fi: Löydön kriteerit ovat hankkeen omat; muut kokoelmat voivat antaa eri vuoden.
+    de: Die Entdeckungskriterien sind die des Projekts; andere Sammlungen können ein anderes Jahr nennen.
+    ja: 発見の基準はこのプロジェクトのものです。他の資料では年が異なることがあります。
+- id: bmex
+  name: BMEX — Bayesian Mass Explorer
+  org: Mass Explorer collaboration
+  cat: masses
+  kind: theory
+  url: https://github.com/massexplorer
+  short:
+    en: Open web apps that show theoretical nuclear masses and related quantities with quantified uncertainties.
+    zh: 开源网页应用：显示理论核质量及相关量，并给出量化的不确定度。
+    fr: Applications web libres montrant masses nucléaires théoriques et grandeurs associées avec incertitudes quantifiées.
+    fi: 'Avoimia verkkosovelluksia: teoreettiset ydinmassat ja niistä johdetut suureet epävarmuuksineen.'
+    de: Offene Web-Apps mit theoretischen Kernmassen und abgeleiteten Größen samt quantifizierten Unsicherheiten.
+    ja: 理論核質量と関連量を不確かさ付きで表示するオープンな Web アプリ。
+  what:
+    en: Source code of the BMEX Masses application and of related Bayesian model-combination work.
+    zh: BMEX Masses 应用及相关贝叶斯模型组合工作的源代码。
+    fr: Code source de l’application BMEX Masses et de travaux de combinaison bayésienne de modèles.
+    fi: BMEX Masses -sovelluksen ja siihen liittyvän bayesilaisen mallien yhdistämisen lähdekoodi.
+    de: Quellcode der Anwendung BMEX Masses und zugehöriger bayesscher Modellkombination.
+    ja: BMEX Masses アプリと関連するベイズ的モデル結合のソースコード。
+  use:
+    en:
+    - Open the repository of the mass application and follow its link to the running version.
+    - Compare several models for the same chain before you plan a measurement.
+    zh:
+    - 打开质量应用的仓库，并由其中的链接进入在线版本。
+    - 规划测量前，比较同一链上的多个模型。
+    fr:
+    - Ouvrez le dépôt de l’application et suivez son lien vers la version en ligne.
+    - Comparez plusieurs modèles pour la même chaîne avant de planifier une mesure.
+    fi:
+    - Avaa sovelluksen koodivarasto ja siirry linkistä toimivaan versioon.
+    - Vertaa useita malleja samassa ketjussa ennen mittauksen suunnittelua.
+    de:
+    - Repository der Anwendung öffnen und dem Link zur laufenden Version folgen.
+    - Vor der Planung einer Messung mehrere Modelle für dieselbe Kette vergleichen.
+    ja:
+    - アプリのリポジトリを開き、公開版へのリンクをたどります。
+    - 測定を計画する前に、同じ鎖で複数の模型を比べます。
+  tips:
+    en: These are model predictions. For measured masses use AME2026.
+    zh: 这些是模型预测；实测质量请用 AME2026。
+    fr: Ce sont des prédictions de modèles. Pour les masses mesurées, utilisez AME2026.
+    fi: 'Nämä ovat malliennusteita. Mitatut massat: AME2026.'
+    de: Dies sind Modellvorhersagen. Für gemessene Massen AME2026 verwenden.
+    ja: これは模型の予測です。測定質量には AME2026 を使ってください。
+- id: collaps
+  name: COLLAPS — collinear laser spectroscopy at ISOLDE
+  org: CERN-ISOLDE COLLAPS collaboration
+  cat: networks
+  kind: portal
+  url: https://collaps.web.cern.ch/
+  short:
+    en: Experiment that measures spins, moments and charge radii of short-lived isotopes with collinear laser spectroscopy.
+    zh: 用共线激光谱测量短寿命同位素自旋、核矩和电荷半径的实验。
+    fr: Expérience mesurant spins, moments et rayons de charge d’isotopes à vie courte par spectroscopie laser colinéaire.
+    fi: Koe, joka mittaa lyhytikäisten isotooppien spinejä, momentteja ja varaussäteitä kollineaarisella laserspektroskopialla.
+    de: Experiment zur Messung von Spins, Momenten und Ladungsradien kurzlebiger Isotope mit kollinearer Laserspektroskopie.
+    ja: コリニアレーザー分光で短寿命同位体のスピン、モーメント、荷電半径を測る実験。
+  what:
+    en: Method, set-up, isotope programme and publications of the collaboration.
+    zh: 合作组的方法、装置、同位素计划和论文。
+    fr: Méthode, dispositif, programme d’isotopes et publications de la collaboration.
+    fi: Yhteistyön menetelmä, laitteisto, isotooppiohjelma ja julkaisut.
+    de: Methode, Aufbau, Isotopenprogramm und Publikationen der Kollaboration.
+    ja: 手法、装置、対象同位体、論文。
+  use:
+    en:
+    - Read the method, then find the paper of your isotope chain.
+    - Reproduce one published spectrum with the hyperfine simulator on our Research page.
+    zh:
+    - 先读方法，再找所需同位素链的论文。
+    - 用本站“研究”页的超精细谱模拟器重现一个已发表的谱。
+    fr:
+    - Lisez la méthode, puis trouvez l’article de votre chaîne isotopique.
+    - Reproduisez un spectre publié avec le simulateur hyperfin de notre page Recherche.
+    fi:
+    - Lue menetelmä ja etsi isotooppiketjusi artikkeli.
+    - Toista julkaistu spektri Tutkimus-sivumme hyperhienosimulaattorilla.
+    de:
+    - Methode lesen, dann die Arbeit zur eigenen Isotopenkette suchen.
+    - Ein publiziertes Spektrum mit dem Hyperfein-Simulator auf unserer Forschungsseite nachstellen.
+    ja:
+    - 手法を読み、目的の同位体鎖の論文を探します。
+    - 本サイトの研究ページの超微細シミュレーターで論文のスペクトルを再現してみましょう。
+  tips:
+    en: Take numbers from the papers or from the IAEA moments and radii tables, not from figures.
+    zh: 数值请取自论文或 IAEA 核矩、半径表，不要从图中读取。
+    fr: Prenez les valeurs dans les articles ou les tables AIEA, pas sur les figures.
+    fi: Ota arvot artikkeleista tai IAEA:n taulukoista, ei kuvista.
+    de: Zahlen aus den Arbeiten oder den IAEA-Tabellen nehmen, nicht aus Abbildungen.
+    ja: 数値は図からではなく、論文または IAEA の表から取ってください。
+- id: vald3
+  name: VALD3 — Vienna Atomic Line Database
+  org: Uppsala, Vienna, Moscow and partner institutes
+  cat: atomic
+  kind: library
+  url: https://vald.astro.uu.se/
+  short:
+    en: Atomic line lists with wavelengths, oscillator strengths and hyperfine splitting, made for stellar spectra.
+    zh: 面向恒星光谱的原子谱线表：波长、振子强度和超精细分裂。
+    fr: Listes de raies atomiques avec longueurs d’onde, forces d’oscillateur et structure hyperfine, conçues pour les spectres stellaires.
+    fi: 'Atomien viivaluettelot tähtispektreille: aallonpituudet, oskillaattorivoimakkuudet ja hyperhienorakenne.'
+    de: Atomare Linienlisten für Sternspektren mit Wellenlängen, Oszillatorenstärken und Hyperfeinaufspaltung.
+    ja: 恒星スペクトル用の原子線リスト。波長、振動子強度、超微細分裂を収録。
+  what:
+    en: Critically selected line data; requests go through a web form or e-mail.
+    zh: 经过评选的谱线数据；通过网页表单或电子邮件提交请求。
+    fr: Données de raies sélectionnées de façon critique ; demandes par formulaire web ou courriel.
+    fi: Kriittisesti valittuja viivatietoja; pyynnöt verkkolomakkeella tai sähköpostilla.
+    de: Kritisch ausgewählte Liniendaten; Anfragen per Webformular oder E-Mail.
+    ja: 吟味された線データ。Web フォームまたはメールで請求します。
+  use:
+    en:
+    - Register once with an e-mail address.
+    - Use “Extract element” to get the lines of one element in a wavelength range.
+    zh:
+    - 先用电子邮件地址注册一次。
+    - 用 “Extract element” 提取某元素在给定波长范围内的谱线。
+    fr:
+    - Inscrivez-vous une fois avec une adresse de courriel.
+    - Utilisez « Extract element » pour les raies d’un élément dans un intervalle.
+    fi:
+    - Rekisteröidy kerran sähköpostiosoitteella.
+    - Hae yhden alkuaineen viivat aallonpituusalueelta toiminnolla ”Extract element”.
+    de:
+    - Einmal mit einer E-Mail-Adresse registrieren.
+    - Mit „Extract element“ die Linien eines Elements in einem Bereich abrufen.
+    ja:
+    - メールアドレスで一度登録します。
+    - 「Extract element」で、ある元素の指定波長範囲の線を取り出します。
+  tips:
+    en: Good for finding a transition from a metastable level. Cite the original source listed with each line.
+    zh: 适合查找由亚稳能级出发的跃迁；请引用每条谱线所列的原始来源。
+    fr: Pratique pour trouver une transition depuis un niveau métastable. Citez la source d’origine de chaque raie.
+    fi: Hyvä siirtymien etsimiseen metastabiilista tilasta. Viittaa kunkin viivan alkuperäislähteeseen.
+    de: Gut, um Übergänge aus metastabilen Niveaus zu finden. Die Originalquelle jeder Linie zitieren.
+    ja: 準安定準位からの遷移を探すのに便利です。各線の原典を引用してください。
+- id: kurucz-lines
+  name: Kurucz atomic line list (CfA)
+  org: Center for Astrophysics, Harvard & Smithsonian
+  cat: atomic
+  kind: library
+  url: https://lweb.cfa.harvard.edu/amp/ampdata/kurucz23/sekur.html
+  short:
+    en: Very large list of atomic lines with oscillator strengths, measured and calculated.
+    zh: 大型原子谱线表，含实测与计算的振子强度。
+    fr: Très grande liste de raies atomiques avec forces d’oscillateur, mesurées et calculées.
+    fi: Hyvin laaja atomien viivaluettelo oskillaattorivoimakkuuksineen, mitattuja ja laskettuja.
+    de: Sehr große Liste atomarer Linien mit Oszillatorenstärken, gemessen und berechnet.
+    ja: 測定値と計算値の振動子強度を含む非常に大きな原子線リスト。
+  what:
+    en: Searchable version of the Kurucz CD-ROM 23 line list for neutral atoms and ions.
+    zh: Kurucz CD-ROM 23 谱线表的可检索版本，含中性原子与离子。
+    fr: Version interrogeable de la liste du CD-ROM 23 de Kurucz pour atomes neutres et ions.
+    fi: Kuruczin CD-ROM 23 -viivaluettelon hakuversio neutraaleille atomeille ja ioneille.
+    de: Durchsuchbare Fassung der Linienliste von Kurucz-CD-ROM 23 für neutrale Atome und Ionen.
+    ja: Kurucz CD-ROM 23 の線リスト（中性原子とイオン）の検索版。
+  use:
+    en:
+    - Enter a wavelength range and the element.
+    - Compare the strongest lines with NIST ASD.
+    zh:
+    - 输入波长范围和元素。
+    - 把最强谱线与 NIST ASD 比较。
+    fr:
+    - Saisissez un intervalle de longueur d’onde et l’élément.
+    - Comparez les raies les plus fortes avec NIST ASD.
+    fi:
+    - Anna aallonpituusalue ja alkuaine.
+    - Vertaa vahvimpia viivoja NIST ASD:hen.
+    de:
+    - Wellenlängenbereich und Element eingeben.
+    - Die stärksten Linien mit NIST ASD vergleichen.
+    ja:
+    - 波長範囲と元素を入力します。
+    - 強い線を NIST ASD と比べます。
+  tips:
+    en: Many entries are calculated, so a wavelength can be off by much more than a laser line width.
+    zh: 许多条目为计算值，波长偏差可能远大于激光线宽。
+    fr: 'Beaucoup d’entrées sont calculées : l’erreur sur la longueur d’onde peut dépasser largement une largeur de raie laser.'
+    fi: Monet arvot ovat laskettuja, joten aallonpituus voi poiketa paljon laserin viivanleveyttä enemmän.
+    de: Viele Einträge sind berechnet; die Wellenlänge kann um weit mehr als eine Laserlinienbreite abweichen.
+    ja: 計算値が多く、波長がレーザー線幅よりはるかに大きくずれていることがあります。
 terms:
 - key: evaluated
   name:

@@ -22,6 +22,9 @@
 <script defer src="{{ "js/beta-spectrum.js" | relURL }}"></script>
 <script defer src="{{ "js/spectroscopy-fr.js" | relURL }}"></script>
 <script defer src="{{ "js/data-table.js" | relURL }}"></script>
+<div data-laser-lab="cls" hidden data-props-url="{{ "data/research-cache/nuclear-properties-compact.json" | relURL }}" data-ame-url="{{ "data/ame2026.json" | relURL }}"></div>
 <script defer src="{{ "js/spectroscopy.js" | relURL }}"></script>
+<script defer src="{{ "js/laser-lab-core.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/laser-lab-core.js")) 0 10 }}"></script>
+<script defer src="{{ "js/laser-lab.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/laser-lab.js")) 0 10 }}"></script>
 
 {{ partial "zg/page-data.html" . }}

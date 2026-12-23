@@ -20,10 +20,10 @@
   <section class="zg-db-lookup" aria-labelledby="zg-db-lookup-t">
     <h2 id="zg-db-lookup-t">{{ $L.lookup_t }}</h2>
     <p>{{ $L.lookup_p }}</p>
-    <label>{{ if eq $lang "zh" }}核质量评价版本{{ else }}Nuclear evaluation edition{{ end }}
+    <label>{{ index (dict "en" "Nuclear evaluation edition" "zh" "核质量评价版本" "fi" "Massa-arvioinnin versio" "de" "Ausgabe der Massenevaluation" "ja" "質量評価の版" "fr" "Édition de l’évaluation des masses") $lang }}
       <select name="zg-db-edition">
         <option value="2026" selected>AME2026 + NUBASE2026</option>
-        <option value="2020">AME2020 + NUBASE2020 (historical)</option>
+        <option value="2020">AME2020 + NUBASE2020 ({{ index (dict "en" "historical" "zh" "旧版" "fi" "aiempi" "de" "frühere Ausgabe" "ja" "旧版" "fr" "ancienne édition") $lang }})</option>
       </select>
     </label>
     <form class="zg-db-lookup-f" onsubmit="return false">
@@ -59,14 +59,15 @@
     <div class="zg-db-grid">
     {{- range where $d.items "cat" .key }}
       {{- $kindLabel := index $L (printf "k_%s" .kind) | default .kind }}
+      {{- $short := index .short $lang }}{{ with index hugo.Data.databases_short .id }}{{ $parts := split . " | " }}{{ $short = $short | default (index (dict "fi" (index $parts 0) "de" (index $parts 1) "ja" (index $parts 2)) $lang) }}{{ end }}{{ $short = $short | default .short.en }}
       <article class="zg-db-card" id="db-{{ .id }}" data-id="{{ .id }}" data-kind="{{ .kind }}"
-               data-text="{{ lower (printf "%s %s %s %s %s" .name .org (index .short $lang | default .short.en) .short.en .kind) }}">
+               data-text="{{ lower (printf "%s %s %s %s %s" .name .org $short .short.en .kind) }}">
         <header>
           <h3><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></h3>
           <button type="button" class="zg-db-fav" aria-pressed="false" title="{{ $L.fav }}">☆</button>
         </header>
         <p class="zg-db-org">{{ .org }} · <span class="zg-db-kind" title="{{ $L.kind }}">{{ $kindLabel }}</span></p>
-        <p class="zg-db-short">{{ index .short $lang | default .short.en }}</p>
+        <p class="zg-db-short">{{ $short }}</p>
         <details class="zg-db-guide">
           <summary>ⓘ {{ $L.guide }}</summary>
           <h4>{{ $L.what }}</h4><p>{{ index .what $lang | default .what.en }}</p>
