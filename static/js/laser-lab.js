@@ -153,6 +153,7 @@
         el('div', {class: 'll-row'}, f.tick('ref', 'ref'), f.tick('comp', 'comp'), f.tick('fit', 'fit'), f.tick('chain', 'chain'), el('button', {type: 'button', 'data-ll-again': '', onclick: () => { seed++; draw(); }}, '🎲 ' + t('again')), el('button', {type: 'button', onclick: () => { load(); draw(); }}, t('reset'))), el('div', {'data-ll-out': ''}),
         el('p', {class: 'll-note'}, t('cls_n')), el('p', {class: 'll-src'}, t('src') + ': ', link('https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html', 'IAEA LiveChart'), ' · AME2026 · ', link('https://steck.us/alkalidata/', 'Steck, Alkali D Line Data'), ' · ', link('https://github.com/JQIamo/pylcp', 'pylcp'), ' · ', link('https://doi.org/10.1007/BF01426597', '⁴³Ca⁺ A, B'), ' · ', link('https://doi.org/10.1103/PhysRevC.91.041304', 'Garcia Ruiz et al. (2015)'), ' · ', link('https://arxiv.org/abs/1602.07906', 'Ca⁺ K, F'), ' · ', link('https://arxiv.org/abs/1110.1656', 'Rb F')));
       newLine(); draw(); root.dataset.ready = 'true';
+      root.zgSetup = {owns: '[data-no-fields]', get: () => ({seed}), set: d => { if (Number.isInteger(d.seed) && d.seed !== seed) { seed = d.seed; draw(); } }}; // save and load (setup-store.js)
     }).catch(e => { console.warn('laser-lab', e); fill(say, t('failed')); });
   }
 

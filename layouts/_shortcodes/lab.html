@@ -118,4 +118,5 @@
 <script defer src="{{ "js/lab-ame.js" | relURL }}?v={{ readFile "static/js/lab-ame.js" | sha256 }}" data-ame-url="{{ "data/ame2026-reactions.json" | relURL }}" data-ame-url2020="{{ "data/research-cache/ame2020-reference.json" | relURL }}"></script>
 
 {{ partial "zg/page-data.html" . }}
+{{ partial "zg/setup-store.html" . }}
 {{ partial "zg/page-words.html" . }}
