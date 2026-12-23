@@ -109,7 +109,7 @@
 <script defer src="{{ "js/calibration.js" | relURL }}?v={{ readFile "static/js/calibration.js" | sha256 }}"></script>
 <script defer src="{{ "js/wb-plot.js" | relURL }}?v={{ readFile "static/js/wb-plot.js" | sha256 }}"></script>
 <script defer src="{{ "js/workbenches.js" | relURL }}?v={{ readFile "static/js/workbenches.js" | sha256 }}"></script>
-<script defer src="{{ "js/trap-ions.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/trap-ions.js")) 0 10 }}" data-core="{{ "js/periodic-table-core.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/periodic-table-core.js")) 0 10 }}" data-panel="{{ "js/periodic-table.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/periodic-table.js")) 0 10 }}" data-src="{{ "data/periodic-table.json" | relURL }}?v={{ substr (md5 (os.ReadFile "static/data/periodic-table.json")) 0 10 }}"></script>
+<script defer src="{{ "js/trap-ions.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/trap-ions.js")) 0 10 }}" data-core="{{ "js/periodic-table-core.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/periodic-table-core.js")) 0 10 }}" data-panel="{{ "js/periodic-table.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/periodic-table.js")) 0 10 }}" data-src="{{ "data/periodic-table.json" | relURL }}?v={{ substr (md5 (os.ReadFile "static/data/periodic-table.json")) 0 10 }}" data-measure-core="{{ "js/measure-lab-core.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/measure-lab-core.js")) 0 10 }}" data-measure="{{ "js/measure-lab.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/measure-lab.js")) 0 10 }}"></script>
 <script defer src="{{ "js/topic-navigation.js" | relURL }}?v={{ readFile "static/js/topic-navigation.js" | sha256 }}"></script>
 <script defer src="{{ "js/decimal-controls.js" | relURL }}?v={{ readFile "static/js/decimal-controls.js" | sha256 }}"></script>
 <script src="{{ "js/zg-export.js" | relURL }}?v={{ readFile "static/js/zg-export.js" | sha256 }}"></script>
@@ -118,3 +118,4 @@
 <script defer src="{{ "js/lab-ame.js" | relURL }}?v={{ readFile "static/js/lab-ame.js" | sha256 }}" data-ame-url="{{ "data/ame2026-reactions.json" | relURL }}" data-ame-url2020="{{ "data/research-cache/ame2020-reference.json" | relURL }}"></script>
 
 {{ partial "zg/page-data.html" . }}
+{{ partial "zg/page-words.html" . }}
