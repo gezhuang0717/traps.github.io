@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-23T22:02:20+00:00",
+  "generated": "2026-12-24T07:52:56+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -5931,6 +5931,127 @@
     }
   ],
   "daily": [
+    {
+      "date": "2026-12-24",
+      "type": "preprint",
+      "title": "A compact hollow cylindrical radio-frequency resonator for cryogenic ion traps",
+      "summary": "Yi-Fan Zheng et al. — We present a compact, hollow cylindrical radio-frequency (RF) resonator for cryogenic ion traps. Its central aperture allows the cold stage supporting the ion trap to extend through the resonator without physical contact, thereby thermally isolating the…",
+      "url": "https://arxiv.org/abs/2612.38267v1",
+      "source": "arXiv — ion traps & mass spectrometry",
+      "tags": [
+        "trap"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "arxiv": "2612.38267v1",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "Climbing a Molecule’s Vibrational Ladder",
+      "summary": "Author(s): Tianhan Liu The tip of a scanning tunneling microscope drives molecules into highly excited vibrational states with the prospect of controlling chemical reactions at the nanoscale. [Physics 19, s164] Published Wed Dec 23, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.s164",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "A Faster Way to Model the Gravitational-Wave Background",
+      "summary": "Author(s): Sophia Chen A new analysis method could dramatically speed up the hunt for the sources that produce the low-frequency background of gravitational waves. [Physics 19, s168] Published Wed Dec 23, 2026",
+      "url": "http://link.aps.org/doi/10.1103/Physics.19.s168",
+      "source": "APS Physics — news",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "Electron beam generates luminescent letters on a fiber 100 times thinner than a human hair",
+      "summary": "Future optical fiber networks must transmit not only classical information in the form of binary bits (1s and 0s) but also quantum information in the form of quantum bits (qubits). In the optical world, a single photon can carry one qubit of information, so enabling networks…",
+      "url": "https://phys.org/news/2026-12-electron-generates-luminescent-letters-fiber.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "Modular self-assembly of giant braided molecular architectures from torus links",
+      "summary": "The structural intricacy of braided handicrafts on the macroscale has inspired scientists to design topologically entangled supramolecular architectures at the molecular level. These three-dimensional braided molecular structures may offer hollow cavities and mechanical…",
+      "url": "https://phys.org/news/2026-12-modular-giant-braided-molecular-architectures.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-23",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "A phase of matter discovered more than a century ago could help make computers more energy efficient",
+      "summary": "The liquid crystals that beam us the images on our smartphone and television screens may someday be used in an entirely new way to make computers more energy efficient. A team of physicists led by CU Boulder physics professor Ivan Smalyukh has discovered that the crystals, a…",
+      "url": "https://phys.org/news/2026-12-phase-century-energy-efficient.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "Physicists predict 'magic angles' in new family of twisted materials",
+      "summary": "Loughborough University physicists have shown that a recently made class of ultrathin materials could share the remarkable \"magic angle\" properties of twisted graphene.",
+      "url": "https://phys.org/news/2026-12-physicists-magic-angles-family-materials.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "news",
+      "title": "Laser light permanently changes diamond surfaces to tune tiny quantum defects",
+      "summary": "Researchers from the University of Basel have demonstrated that the chemical properties of diamond surfaces can be controlled and permanently altered using laser light. The study could pave the way for the development of powerful quantum technologies.",
+      "url": "https://phys.org/news/2026-12-laser-permanently-diamond-surfaces-tune.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-24",
+      "verification_status": "feed-collected"
+    },
     {
       "date": "2026-12-23",
       "type": "preprint",
