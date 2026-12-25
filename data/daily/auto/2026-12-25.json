@@ -1,0 +1,65 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-25",
+      "type": "news",
+      "title": "Robotic swimming model reveals strengths and limitations of fluid flow simulations",
+      "summary": "Swimmers propel themselves through water by generating pressure differences between the palm-facing and back-facing surfaces of their hands and forearms. However, directly measuring the pressure distributions across these surfaces during swimming is a challenge. One way to…",
+      "url": "https://phys.org/news/2026-12-robotic-reveals-strengths-limitations-fluid.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-24",
+      "collected_at": "2026-12-25",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "news",
+      "title": "Gallium oxide detector achieves improved energy resolution",
+      "summary": "A new study has improved the energy resolution of a gallium oxide (Ga2O3)-based alpha-particle detector from 4.3% to 3.05%, further enhancing its spectroscopic performance.",
+      "url": "https://phys.org/news/2026-12-gallium-oxide-detector-energy-resolution.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-24",
+      "collected_at": "2026-12-25",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "news",
+      "title": "What makes a cat keep purring—math may have the answer",
+      "summary": "Researchers at the University of Sussex have developed a mathematical model that offers an explanation for why cats purr after you stop stroking them, combining neural and mechanical aspects of how the sound is produced.",
+      "url": "https://phys.org/news/2026-12-cat-purring-math.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-25",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "news",
+      "title": "First measurement of charm baryon flow offers clues to how quarks bind together as plasma cools",
+      "summary": "When lead nuclei collide at the extremely high energies reached at CERN's Large Hadron Collider (LHC), they produce a hot, dense state of matter known as a quark–gluon plasma (QGP). Within the QGP, which also existed during the very earliest moments of the universe, quarks and…",
+      "url": "https://phys.org/news/2026-12-charm-baryon-clues-quarks-plasma.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-22",
+      "collected_at": "2026-12-25",
+      "verification_status": "feed-collected"
+    }
+  ],
+  "fetched": "2026-12-25T11:57:38+00:00"
+}
