@@ -99,3 +99,54 @@ test('every language explains every setting of the style widget (tooltips and fo
     if (lang !== 'en') assert.ok(h.items.every((x, i) => x !== F.helpTexts.en.items[i]), lang);
   }
 });
+
+test('style files preserve literal TXT delimiters, Unicode and fractional display sizes',()=>{
+ const style=F.normalize({filename:'=图, été',markerDiameter:7.2,lineWidth:1.25});
+ for(const encode of [F.serializeCSV,F.serializeTXT,F.serialize]){
+  const text='\uFEFF'+encode(style).replaceAll('\n','\r\n');
+  assert.deepEqual(F.parse(text),style);
+  for(const tickSize of [[12],'0xc',true])assert.throws(()=>encode({tickSize}));
+ }
+ const csv=F.serializeCSV(style);
+ assert.throws(()=>F.parse(csv.replace('name,value','"name,value"'),undefined,'style.csv'));
+ assert.throws(()=>F.parse(csv+',\n'));
+ assert.throws(()=>F.parse(JSON.stringify({schema:F.schema,style:{}})));
+});
+test('all locales describe CSV and TXT first and keep JSON imports when JSON download is off',async()=>{
+ for(const lang of ['en','zh','fi','de','ja','fr']){
+  const {E}=elements(),ui=F.controls(new E('div'),{lang,saveJSON:false,baseline:{markerDiameter:7.2}});
+  const actions=ui.element.children[2].children,file=actions[2].children[0];
+  assert.deepEqual(actions.map(n=>n.textContent),[...F.textLabels[lang],F.labels[lang][9]]);
+  assert.match(F.helpTexts[lang].items.at(-1),/CSV.*TXT.*JSON/);
+  assert.equal(ui.fields.markerDiameter.step,'any');assert.equal(ui.fields.rasterWidth.step,'1');
+  file.files=[new File([F.serialize({tickSize:15.4})],'legacy.json')];
+  await file.onchange();
+  assert.equal(ui.get().tickSize,15.4);
+ }
+});
+test('controls reject invalid edits and stale imports without overwriting the last valid style',async()=>{
+ const {E}=elements(),changes=[],ui=F.controls(new E('div'),{onChange:s=>changes.push(s)});
+ const actions=ui.element.children[2].children,file=actions[2].children[0],status=ui.element.children[4];
+ const previous=globalThis.zgExport;
+ try{
+  delete globalThis.zgExport;
+  actions[0].onclick();assert.match(status.textContent,/Could not save/);
+  let downloads=0;
+  globalThis.zgExport={save:()=>downloads++};
+  ui.fields.tickSize.value='';ui.fields.tickSize.listeners.input();
+  for(const button of [actions[0],actions[1],actions.at(-1)])button.onclick();
+  assert.equal(downloads,0);assert.equal(status.textContent,F.labels.en[13]);
+  ui.set({filename:'unchanged'});
+  for(const [name,bad] of [['bad.csv',F.serializeCSV({}).replace('titleSize,18','titleSize,99')],['bad.txt',F.serializeTXT({})+'extra\t0'],['too-big.txt',' '.repeat(16385)]]){
+   file.files=[new File([bad],name)];await file.onchange();
+   assert.equal(ui.fields.filename.value,'unchanged');assert.equal(status.textContent,F.labels.en[13]);
+   assert.equal(changes.length,1);assert.equal(file.value,'');
+  }
+  let finish;
+  file.files=[{text:()=>new Promise(resolve=>{finish=resolve;})}];
+  const pending=file.onchange();
+  ui.fields.tickSize.value='16';ui.fields.tickSize.listeners.input();
+  finish(F.serializeCSV({tickSize:10}));await pending;
+  assert.equal(ui.get().tickSize,16);assert.equal(changes.length,2);
+ }finally{if(previous===undefined)delete globalThis.zgExport;else globalThis.zgExport=previous;}
+});
