@@ -1,5 +1,16 @@
 # traps.github.io
 
+## Figure settings and Spectroscopy Trail · 27 December 2026
+
+[Lab · RFQ workbench](https://gezhuang0717.github.io/traps.github.io/lab/#rfq-workbench) · [Trail in English](https://gezhuang0717.github.io/traps.github.io/lab/#spectroscopy-trail) · [中文闯关](https://gezhuang0717.github.io/traps.github.io/zh-hans/lab/#spectroscopy-trail)
+
+The shared [figure controls](static/js/figure-style.js) save appearance as **CSV or TXT**. JSON is optional. Reopening a style restores text sizes, marker diameter, line width, image width and filename prefix. Export measurements separately. The [eight teaching questions](static/js/spectroscopy-games.js) use local scoring and link to atomic and nuclear sources.
+
+图形样式优先使用 CSV 或 TXT 保存，也可读取已有的 JSON。样式文件只包含外观设置，测量数据需要单独导出。光谱闯关包含八道教学题，答题后可查看解析和来源。
+
+[Maintenance handoff](HANDOFF.md) · [Contributor instructions](AGENTS.md) · [Figure tests](tests/figure_style.test.cjs) · [Trail tests](tests/spectroscopy-games.test.cjs) · [Release workflow](.github/workflows/hugo.yml)
+
+
 [EN](docs/website/REGISTER_EN.md) · [中文](docs/website/REGISTER_ZH.md)
 
 **R144: Shell explorer** — [coverage and plotting guide](docs/nuclear-3d-studio/R144_SHELL_COVERAGE_AND_DEPLOYMENT_EN_ZH.md) · [editable recipes](static/data/examples/shell-workspace/recipes/).
