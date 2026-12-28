@@ -16990,12 +16990,12 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-27T19:59:19+00:00",
+    "checked_at": "2026-12-28T08:51:59+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
         "status": "PASS",
-        "matched": 1,
+        "matched": 0,
         "new": 0
       },
       {
