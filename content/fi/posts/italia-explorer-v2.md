@@ -24,5 +24,5 @@ Vietä kaksi päivää Roomassa ja yksi Vatikaanissa. Tee Firenzestä päiväret
 
 Valitse päiväksi sopiva tahti. Oppaassa on 40 kohdetta ja yhdeksän kierrosta. Englannin- ja kiinankielisissä kuvitetuissa oppaissa on kummassakin 46 sivua. PDF- ja Word-tiedostot voi ladata kirjautumatta.
 
-- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-en.docx)
-- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-zh.docx)
+- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-en.docx)
+- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-zh.docx)

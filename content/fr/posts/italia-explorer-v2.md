@@ -24,5 +24,5 @@ Après deux jours à Rome et un au Vatican, faites un aller-retour à Pise depui
 
 Le guide propose 40 lieux, neuf parcours et trois rythmes de visite. Les versions illustrées en anglais et en chinois comptent chacune 46 pages. Les fichiers PDF et Word sont accessibles sans connexion.
 
-- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-en.docx)
-- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-zh.docx)
+- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-en.docx)
+- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-zh.docx)

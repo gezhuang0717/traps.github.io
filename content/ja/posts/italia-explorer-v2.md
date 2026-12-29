@@ -24,5 +24,5 @@ description: "ローマ、バチカン、ピサ、フィレンツェを巡る6�
 
 40か所の見どころと9本の見学ルートを収録。毎日のペースを選べます。英語版と中国語版は各46ページ。PDFとWordをログインなしでダウンロードできます。
 
-- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-en.docx)
-- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-zh.docx)
+- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-en.docx)
+- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-zh.docx)

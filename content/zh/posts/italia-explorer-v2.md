@@ -24,5 +24,5 @@ description: "六天走过罗马、梵蒂冈、比萨和佛罗伦萨，在博物
 
 互动版收录 40 处城市与景点、9 条分步参观路线。中英文手册各 46 页，附路线图和插画。PDF 适合离线阅读，Word 方便修改行程，均可免登录下载。
 
-- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-en.docx)
-- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://raw.githubusercontent.com/gezhuang0717/https-gezhuang0717.github.io-Italia-Explorer-V2/ebecc27f69ef79ac47e1f9b6ea6ba1bdd41558db/v2/guide-zh.docx)
+- English · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-en.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-en.docx)
+- 中文 · [PDF](https://gezhuang0717.github.io/Italia-Explorer-V2/v2/guide-zh.pdf) · [Word](https://italia-explorer-2627.swirlingcarnation7.chatgpt.site/v2/guide-zh.docx)
