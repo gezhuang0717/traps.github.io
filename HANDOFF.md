@@ -25,3 +25,14 @@ python tools/publish.py manuals
 At the figure commit, all 22 focused checks passed. The full set passed in batches of 1,414 and 9. On volumes that write AppleDouble metadata, use a clean checkout for [catalogue checks](tests/chart_examples.test.cjs) so sidecar files are not treated as data. Do not edit pinned checks to accommodate local metadata. All 17 isolated browser file round trips across six locales passed. Both live game languages reached full score and reset.
 
 For the next change, start on the Mathieu tab of the RFQ workbench. Set marker diameter to 7.2 px and filename prefix to “图, été”. Save each available format, change the marker to 9 and clear the prefix. Load each saved file in turn. Confirm 7.2 and the complete prefix return. Repeat with an invalid file, ensure the prior style survives, then check a mobile viewport. Confirm the current [deployment](https://github.com/gezhuang0717/traps.github.io/actions/workflows/hugo.yml) and compare the versioned script loaded by the live page to GitHub. Avoid assuming that a green unit-test job means Pages has refreshed.
+
+
+## Italia Explorer V2 · 2026-12-29
+
+[English post](content/en/posts/italia-explorer-v2.md) · [中文博文](content/zh/posts/italia-explorer-v2.md) · [FI](content/fi/posts/italia-explorer-v2.md) · [DE](content/de/posts/italia-explorer-v2.md) · [JA](content/ja/posts/italia-explorer-v2.md) · [FR](content/fr/posts/italia-explorer-v2.md)
+
+[English route](https://gezhuang0717.github.io/traps.github.io/posts/italia-explorer-v2/) · [中文页面](https://gezhuang0717.github.io/traps.github.io/zh-hans/posts/italia-explorer-v2/) · [Publication checks](.github/workflows/hugo.yml) · [Runs](https://github.com/gezhuang0717/traps.github.io/actions/workflows/hugo.yml)
+
+Baseline `effd89b47265f1b7c1ebc2c6dd9368b4117bf2f6`. Six articles link to one public guide. Anonymous `curl -qfsSL` checks returned HTTP 200 for the guide, illustration, museum record and four downloads. After deployment, verify the localized posts and blog indexes. Keep personal travel records outside this tree.
+
+六个语种共用公开指南。指南、插画、馆藏资料与四份下载文件均已通过匿名访问检查。发布后核对各语种文章和博客索引，私人资料不入库。
