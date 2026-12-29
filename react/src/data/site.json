@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-28T08:52:00+00:00",
+  "generated": "2026-12-29T00:17:41+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -5931,6 +5931,81 @@
     }
   ],
   "daily": [
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Ordered gold nanoparticles spread optical enhancement beyond isolated hot spots",
+      "summary": "A new study has achieved large-area and spatially uniform surface plasmon field enhancement by assembling ultrasmall gold nanoparticles into ordered monolayer superlattices. Led by Professor Yang Liangbao from the Hefei Institutes of Physical Science of the Chinese Academy of…",
+      "url": "https://phys.org/news/2026-12-gold-nanoparticles-optical-isolated-hot.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Microscope tip focuses infrared light to excite carbon monoxide one vibrational step at a time",
+      "summary": "Selective excitation of molecular vibrations offers a promising route toward controlling chemical reactions. The vibrational energy of a molecule is quantized, forming a ladder of discrete energy levels. Through successive absorption of infrared (IR) photons, molecules can be…",
+      "url": "https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Researchers uncover host–guest structures in the amorphous regions of a polymer",
+      "summary": "Understanding how molecules enter and occupy spaces within disordered materials is important for investigating their internal structures. Researchers at Keio University and Kanazawa University have found that when solvent molecules enter the amorphous regions of a polymer, a…",
+      "url": "https://phys.org/news/2026-12-uncover-hostguest-amorphous-regions-polymer.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Physicists reveal how collective electron interactions can reverse magnetic responses in quantum materials",
+      "summary": "Applying a weak magnetic field to an atomically thin layer of moiré quantum material can trigger a magnetic response in exactly the opposite direction from what conventional simplified theories predict. A new study led by Professor Li Xiao from the Department of Physics at City…",
+      "url": "https://phys.org/news/2026-12-physicists-reveal-electron-interactions-reverse.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Stability of liquid-helium-free superconducting magnet measured using photons from a single calcium ion",
+      "summary": "The Ion Traps and Lasers Laboratory at the University of Granada (UGR) has used a single calcium ion as a sensor to characterize the magnetic field of a 7-tesla superconducting magnet cooled without liquid helium. The researchers confined the ion in a Penning trap, cooled it…",
+      "url": "https://phys.org/news/2026-12-stability-liquid-helium-free-superconducting.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
     {
       "date": "2026-12-26",
       "type": "news",
