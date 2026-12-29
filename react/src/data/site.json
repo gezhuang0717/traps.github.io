@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-29T00:17:41+00:00",
+  "generated": "2026-12-29T12:47:33+00:00",
   "config": {
     "live_theme": "congo",
     "base_url": "https://gezhuang0717.github.io/traps.github.io/",
@@ -6000,6 +6000,145 @@
       "source": "Phys.org — nuclear physics",
       "tags": [
         "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "preprint",
+      "title": "Uncertainty Evaluation of the NIM-Yb+1 Ytterbium Ion Optical Frequency Standard",
+      "summary": "Shaoyang Dai et al. — We report the development of a single-ion ytterbium optical frequency standard, NIM-Yb+1, at the National Institute of Metrology (NIM), China. A single $^{171}$Yb$^+$ ion is trapped in a gold-coated molybdenum end-cap ion trap and cooled to 0.44 mK. The…",
+      "url": "https://arxiv.org/abs/2612.44145v1",
+      "source": "arXiv — ion traps & mass spectrometry",
+      "tags": [
+        "trap"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "arxiv": "2612.44145v1",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Layered superconductor withstands extreme magnetic fields",
+      "summary": "Superconductors are materials that exhibit an electrical resistance of zero under suitable conditions of temperature, magnetic field and current. These materials are highly advantageous for the development of many technologies, ranging from medical devices to quantum computers,…",
+      "url": "https://phys.org/news/2026-12-layered-superconductor-extreme-magnetic-fields.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-29",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Linking imaging data of lab-grown 3D tissues with their mechanical properties",
+      "summary": "Researchers at Kyushu University, Japan, have found that studies on lab-grown three-dimensional biological tissues frequently leave large amounts of imaging data unanalyzed, rarely linking structural data measurable from images to mechanical properties. A systematic review of…",
+      "url": "https://phys.org/news/2026-12-linking-imaging-lab-grown-3d.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Researchers propose a new method for detecting quantum coherence",
+      "summary": "Quantum computers and sensors rely on a fundamental property known as quantum coherence, which is the ability of a system to exist in a superposition of several distinct classical states simultaneously. Verifying that a device actually generates and maintains this coherence is…",
+      "url": "https://phys.org/news/2026-12-method-quantum-coherence.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Scientists predict magnetic structure of materials for spintronics",
+      "summary": "Researchers from Tokyo Metropolitan University and their collaborators have created a computational approach applying a new theoretical framework to predict the direction of spins in magnetic materials. Using \"spin space groups,\" the team proposed a two-step method to…",
+      "url": "https://phys.org/news/2026-12-scientists-magnetic-materials-spintronics.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "news",
+      "title": "Lens-inspired approach could prepare giant quantum states with over 10,000 photons",
+      "summary": "Methods for precisely controlling the quantum states of light could open new possibilities for the development of highly sensitive measurement tools and quantum information processing systems. These states include so-called Fock states, which involve a definite number of…",
+      "url": "https://phys.org/news/2026-12-lens-approach-giant-quantum-states.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "paper",
+      "title": "Measurement of the electron capture of $^{76}\\mathrm{As}$ into the first excited state of $^{76}\\mathrm{Ge}$",
+      "summary": "Author(s): Hans F. R. Hoffmann, Björn Lehnert, and Kai Zuber The neutrinoless double $β$ decay of $^{76}\\mathrm{Ge}$ is searched for in the large-scale experiment LEGEND. The measurement of the half-life of this process would give access to the neutrino mass using the nuclear…",
+      "url": "http://link.aps.org/doi/10.1103/2w69-czyv",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "paper",
+      "title": "Glashow-Weinberg relation in isospin-asymmetric nuclear matter",
+      "summary": "Author(s): Kihong Kwon, Daisuke Jido, and Yamato Suda The conservation of the axial-vector currents in nuclear matter with finite isospin asymmetry ${ρ}_{n}/{ρ}_{p}$ is explored in this paper. In explicit calculations in the in-medium chiral perturbation theory, a charged pion…",
+      "url": "http://link.aps.org/doi/10.1103/f6yt-1v74",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2026-12-29",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "paper",
+      "title": "Superfluid fraction and effective ion mass in the crystalline crust of a neutron star: Role of interband response",
+      "summary": "Author(s): N. Chamel Neutron superfluidity in the inner crust of a neutron star is further investigated, focusing on the role of the interband response in the superfluid fraction and the effective mass of crustal ions induced by their motion through the superfluid. Calculations…",
+      "url": "http://link.aps.org/doi/10.1103/46d8-5j85",
+      "source": "Physical Review C",
+      "tags": [
+        "nuclear",
+        "journal"
       ],
       "lang": "en",
       "published": "2026-12-28",
