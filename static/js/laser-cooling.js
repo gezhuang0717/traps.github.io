@@ -107,7 +107,47 @@
     const sel = fillSpecies(box, list, L); let st = null, timer = 0, record = {};
     const play=ZGCoolingView.playback(box,()=>{stop();step(undefined,1);});
     const params = () => { const s = list.find(x => x.id === sel.value), gamma = TAU * s.gamma_MHz * 1e6; return { s, gamma, delta: +q("delta").value * gamma, s0: +q("s0").value, lambda: s.lambda_nm * 1e-9, massKg: massU(s) * U, eta: +q("eta").value }; };
+    // Small-velocity optical molasses. Compare inverse equilibrium temperature
+    // and drag on the same dimensionless scale, without evolving the ensemble.
+    const labels=({
+      zh:['失谐扫描 · 理论','最低温度','最快阻尼','选择曲线位置将重置模拟','无稳定冷却'],
+      de:['Verstimmung · Theorie','Minimale Temperatur','Schnellste Dämpfung','Klick setzt die Simulation zurück','Keine stabile Kühlung'],
+      fr:['Désaccord · théorie','Température minimale','Amortissement maximal','Un clic réinitialise la simulation','Pas de refroidissement stable'],
+      fi:['Viritys · teoria','Alin lämpötila','Nopein vaimennus','Napsautus nollaa simulaation','Ei vakaata jäähdytystä'],
+      ja:['離調走査 · 理論','最低温度','最速の減衰','クリックでシミュレーションをリセット','安定な冷却なし']
+    })[document.documentElement.lang.slice(0,2)]||['Detuning scan · theory','Lowest temperature','Fastest damping','Selecting a point resets the simulation','No stable cooling'];
+    const scan=document.createElement('section');
+    scan.dataset.detuningScan='';
+    scan.style.cssText='padding:14px;border:1px solid #71899966;border-radius:14px;margin:14px 0;background:linear-gradient(120deg,#0d94880d,#4f46e509)';
+    scan.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between"><strong>'+labels[0]+'</strong><span data-read></span></div><svg viewBox="0 0 580 206" style="width:100%;display:block;cursor:crosshair;max-height:300px" role="img" aria-label="'+labels[0]+'"></svg><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="zg-btn" data-min></button><button type="button" class="zg-btn zg-btn-ghost" data-fast></button><button type="button" class="zg-btn zg-btn-ghost" data-scan-csv>CSV</button></div><small>'+labels[3]+'</small>';
+    box.querySelector('.g-laser-grid').before(scan);
+    const plot=scan.querySelector('svg'), pick=x=>{q('delta').value=x.toFixed(2);q('delta').dispatchEvent(new Event('input',{bubbles:true}));};
+    plot.onclick=e=>{const pt=plot.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const x=pt.matrixTransform(plot.getScreenCTM().inverse()).x;if(x>=42&&x<=562)pick(-5+5*xOffset(x));};
+    function xOffset(x){return (x-42)/520;}
+    function redrawScan(p) {
+      const best=-Math.sqrt(1+p.s0)/2, fast=best/Math.sqrt(3);
+      const calc=x=>P.molassesTheory({...p,delta:x*p.gamma});
+      const cold=calc(best), rapid=calc(fast), now=P.molassesTheory(p);
+      const points=Array.from({length:251},(_,i)=>{const x=(i-250)/50;return [x,calc(x)];});
+      const X=x=>562+104*x,Y=y=>166-122*y;
+      const teal='#2bb6a5',gold='#ecaa43';
+      const path=(fn,color)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.8" points="'+points.map(([x,t])=>X(x)+','+Y(fn(t))).join(' ')+'"/>';
+      let gist='<rect width="580" height="206" rx="10" fill="#102336"/><g font-family="system-ui" font-size="13" fill="#dfeaf5">';
+      for(const y of [0,.5,1])gist+='<path stroke="#334d63" d="M42 '+Y(y)+'H562"/><text x="32" text-anchor="end" y="'+(Y(y)+4)+'">'+y+'</text>';
+      for(let x=-5;x<=0;x++)gist+='<text x="'+X(x)+'" y="185" text-anchor="middle">'+x+'</text>';
+      gist+='<text x="302" y="201" text-anchor="middle">Δ / Γ</text><text x="42" y="24" fill="'+teal+'">● Tₘᵢₙ / T</text><text x="170" y="24" fill="'+gold+'">● β / βₘₐₓ</text>';
+      gist+=path(t=>cold.T/t.T,teal)+path(t=>t.beta/rapid.beta,gold);
+      for(const [x,c] of [[best,teal],[fast,gold]])gist+='<circle cx="'+X(x)+'" cy="44" r="4" fill="'+c+'"/>';
+      if(p.delta<0)gist+='<path stroke="white" stroke-dasharray="4 4" d="M'+X(p.delta/p.gamma)+' 34V166"/>';
+      plot.innerHTML=gist+'</g>';
+      scan.querySelector('[data-read]').textContent=now.beta>0?'T = '+tUnit(now.T)+' · τ = '+tmUnit(now.dampingTime):labels[4];
+      for(const [k,x,title] of [['min',best,labels[1]],['fast',fast,labels[2]]]){
+        const btn=scan.querySelector('[data-'+k+']');btn.textContent=title+'  '+x.toFixed(2)+' Γ';btn.onclick=()=>pick(x);
+      }
+      scan.querySelector('[data-scan-csv]').onclick=()=>download('molasses-theory.csv',new Blob([['species,gamma_2pi_MHz,lambda_nm,mass_u,s0,eta,delta_over_gamma,T_K,beta_kg_s,tau_s',...points.map(([x,t])=>[sel.value,p.gamma/TAU/1e6,p.lambda*1e9,p.massKg/U,p.s0,p.eta,x,isFinite(t.T)?t.T:'',t.beta,isFinite(t.dampingTime)?t.dampingTime:''].join(','))].join('\n')],{type:'text/csv'}));
+    }
     function reset() {
+      redrawScan(params());
       const p = params(), th = P.molassesTheory(p), T0 = +q("t0").value * th.TDoppler, sig = Math.sqrt(P.KB * T0 / p.massKg), r = rng(+q("seed").value), n = +q("n").value;
       const v = new Float64Array(n); for (let i = 0; i < n; i++) v[i] = sig * gauss(r);
       st = { v, x: Float64Array.from({ length: n }, () => r()), y: Float64Array.from({ length: n }, () => r()), r, t: 0, photons: 0, sig0: sig, hist: [[0, T0]], Ts: T0, reached: null, key: sel.value + q("eta").value };

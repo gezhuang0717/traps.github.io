@@ -106,13 +106,15 @@
       .catch(e=>{jobs.delete(year);throw e;});
     jobs.set(year,work);return work;
   };
+  let requestId=0;
   editionSelect?.addEventListener('change',()=>{
+    requestId++;
     out.textContent='';const value=form.querySelector('[name=nuc]').value.trim();
     if(value)lookup();
   });
   /* accepts 100Sn, 100sn, Sn-100, Sn100, sn 100, 100-Sn; isomer suffixes are shown in the list, the look-up is per nuclide */
   function parse(s, els) {
-    s = s.trim().replace(/\s+/g, "");
+    s = s.normalize("NFKC").replace(/[‐‑–−]/g,"-").trim().replace(/\s+/g, "");
     let m = s.match(/^(\d{1,3})-?([A-Za-z]{1,2})$/) || s.match(/^([A-Za-z]{1,2})-?(\d{1,3})$/);
     if (!m) return null;
     let A, sym; if (/^\d/.test(m[1])) { A = +m[1]; sym = m[2]; } else { A = +m[2]; sym = m[1]; }
@@ -132,7 +134,10 @@
   const escH = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function lookup() {
     const s = form.querySelector("[name=nuc]").value;
+    const year=edition(), id=++requestId;
+    out.textContent='NUBASE'+year+' …';
     load().then(d => {
+      if(id!==requestId || year!==edition())return;
       const p = parse(s, d.elements);
       if (!p) { out.innerHTML = `<p class="zg-db-bad">${escH(L.lookup_bad)}</p>`; return; }
       const N = p.A - p.Z, r = d.rows.find(x => x[0] === p.Z && x[1] === N);
@@ -141,12 +146,13 @@
       const iso = (r[11] || []).map(m => `<li>${sup}<sup>${escH(m[0])}</sup>: E<sub>x</sub> = ${fmt(m[1], m[4], !!m[5], !!m[6])} keV · T½ ${escH(m[2] || "—")} · J<sup>π</sup> ${escH(m[3] || "—")}</li>`).join("");
       const api = `https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=${p.A}${p.sym.toLowerCase()}`;
       const wiki = p.Z > 0 ? `https://en.wikipedia.org/wiki/Isotopes_of_${encodeURIComponent(p.name.toLowerCase().replace("aluminum", "aluminium").replace("cesium", "caesium"))}` : "https://en.wikipedia.org/wiki/Free_neutron_decay";
-      const year=edition();
+
       const chart=root.dataset.chart+'?nuclide='+encodeURIComponent(p.A+p.sym)+
         (year==='2020'?'&evaluation=2020':'');
       out.innerHTML = `<div class="zg-db-nuc">
         <h3>${sup} <small>(Z = ${p.Z}, N = ${N})</small></h3>
-        <dl>
+        <div data-db-chain style="display:flex;gap:.32rem;flex-wrap:wrap;margin:.6rem 0"></div>
+        <dl style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);overflow-wrap:anywhere">
           <dt>${escH(L.me)} (${year==='2020'?'AME2020':'AME2026'})</dt><dd>${fmt(r[3], r[4], !!r[5], !!r[13])} keV</dd>
           <dt>${escH(L.hl)}</dt><dd>${escH(r[7] || "—")}</dd>
           <dt>${escH(L.jp)}</dt><dd>${escH(r[8] || "—")}</dd>
@@ -161,10 +167,38 @@
           <a class="zg-db-btn" href="${wiki}" target="_blank" rel="noopener">${escH(L.lookup_wiki)} ↗</a>
           <a class="zg-db-btn" href="${chart}">${escH(L.chart_link || "Chart")} →</a>
         </p></div>`;
+      const strip = out.querySelector?.('[data-db-chain]');
+      if(strip){
+        const chain=d.rows.filter(x=>x[0]===p.Z).sort((a,b)=>a[1]-b[1]);
+        const i=chain.indexOf(r), start=Math.max(0,Math.min(i-3,chain.length-7));
+        const items=chain.slice(start,start+7);
+        strip.innerHTML=items.map(x=>'<button type="button" class="zg-db-btn" data-db-a="'+(x[0]+x[1])+'" aria-pressed="'+(x===r)+'" style="min-height:42px;'+(x===r?'background:#115e59;color:white':'')+'">'+(x[0]+x[1])+escH(p.sym)+'</button>').join('');
+        strip.onclick=e=>{
+          const a=e.target.closest('[data-db-a]')?.dataset.dbA;
+          if(!a)return;
+          form.querySelector('[name=nuc]').value=a+p.sym;
+          lookup();
+        };
+      }
     }).catch(error => {
+      if(id!==requestId || year!==edition())return;
       out.textContent = (L.lookup_bad||'Lookup unavailable')+
         ' · NUBASE'+edition()+' '+error.message;
     });
   }
   form.addEventListener("submit", lookup);
+  const input=form.querySelector("[name=nuc]");
+  input.addEventListener?.("input",()=>{requestId++;out.textContent="";});
+  if(form.insertAdjacentHTML){
+    form.insertAdjacentHTML("afterend",'<div data-db-picks style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem">'+
+      ['78Ni','100Sn','132Sn','158Pm','208Pb'].map(n=>'<button type="button" class="zg-db-btn" data-pick="'+n+'">'+n+'</button>').join('')+'</div>');
+    root.querySelector('[data-db-picks]').onclick=e=>{
+      if(e.target.dataset.pick){input.value=e.target.dataset.pick;lookup();}
+    };
+    const u=new URLSearchParams(location.search);
+    if(u.has("nuclide")){
+      if(editionSelect && ['2020','2026'].includes(u.get('evaluation')))editionSelect.value=u.get('evaluation');
+      input.value=u.get("nuclide");lookup();
+    }
+  }
 })();
