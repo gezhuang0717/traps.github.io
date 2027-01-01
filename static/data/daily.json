@@ -1,6 +1,52 @@
 {
   "entries": [
     {
+      "date": "2027-01-01",
+      "type": "preprint",
+      "title": "Shape evolution and coexistence in neutron-rich odd-$A$ rhodium isotopes",
+      "summary": "Guoyou Qin et al. — We investigate how core polarization links shape evolution and shape coexistence in odd-$A$ Rh isotopes from $^{107}$Rh to $^{121}$Rh. Configuration-constrained potential-energy surfaces for low-lying one-quasiproton states show that the $7/2^+$ ground state…",
+      "url": "https://arxiv.org/abs/2612.49538v1",
+      "source": "arXiv — nuclear masses, Q-values & astrophysics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2026-12-31",
+      "arxiv": "2612.49538v1",
+      "collected_at": "2027-01-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "paper",
+      "title": "Probing disorder-driven topological phase transitions using chiral edge modes",
+      "summary": "Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03540-9 Cold-atom probes of topological bands usually rely on translational symmetry, limiting studies with disorder. Now, chiral edge motion is used to map disorder-driven transitions between…",
+      "url": "https://www.nature.com/articles/s41567-026-03540-9",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2027-01-01",
+      "verification_status": "feed-collected"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "paper",
+      "title": "Exciton-polaron Umklapp scattering in Wigner crystals",
+      "summary": "Nature Physics, Published online: 28 December 2026; doi:10.1038/s41567-026-03534-7 Excitonic signatures of electron Wigner crystals have been observed in monolayer transition metal dichalcogenides. Now, exciton-polaron dressing is shown to generate multiple Umklapp branches in…",
+      "url": "https://www.nature.com/articles/s41567-026-03534-7",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-28",
+      "collected_at": "2027-01-01",
+      "verification_status": "feed-collected"
+    },
+    {
       "date": "2026-12-31",
       "type": "job",
       "title": "Development and Validation of Machine Learning Models for Anomaly Detection in Multichannel Power Supplies for the PRIME-PS Project — INFN, Pisa",
@@ -17423,7 +17469,7 @@
     }
   ],
   "health": {
-    "checked_at": "2026-12-31T21:31:32+00:00",
+    "checked_at": "2027-01-01T13:25:23+00:00",
     "feeds": [
       {
         "source": "arXiv — ion traps & mass spectrometry",
@@ -17434,14 +17480,14 @@
       {
         "source": "arXiv — nuclear masses, Q-values & astrophysics",
         "status": "PASS",
-        "matched": 0,
-        "new": 0
+        "matched": 1,
+        "new": 1
       },
       {
         "source": "INSPIRE-HEP Jobs — nuclear physics",
         "status": "PASS",
-        "matched": 3,
-        "new": 1
+        "matched": 2,
+        "new": 0
       },
       {
         "source": "APS Physics — news",
@@ -17453,7 +17499,7 @@
         "source": "Phys.org — nuclear physics",
         "status": "PASS",
         "matched": 30,
-        "new": 1
+        "new": 0
       },
       {
         "source": "Physical Review Letters — Nuclear Physics",
@@ -17471,13 +17517,13 @@
         "source": "Physical Review C",
         "status": "PASS",
         "matched": 7,
-        "new": 1
+        "new": 0
       },
       {
         "source": "Nature Physics",
         "status": "PASS",
-        "matched": 6,
-        "new": 0
+        "matched": 7,
+        "new": 2
       },
       {
         "source": "TRIUMF news",
