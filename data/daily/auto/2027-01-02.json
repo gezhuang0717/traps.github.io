@@ -14,7 +14,22 @@
       "published": "2026-12-29",
       "collected_at": "2027-01-02",
       "verification_status": "feed-collected"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "news",
+      "title": "Atom-scale maps reveal how electrons pair up in a superconductor",
+      "summary": "An ordinary power cable loses some of the electricity it carries as heat. Superconductors carry current without that loss because their electrons move in pairs, but they work only when kept very cold. Some can work at higher temperatures, and physicists still debate how the…",
+      "url": "https://phys.org/news/2026-12-atom-scale-reveal-electrons-pair.html",
+      "source": "Phys.org — nuclear physics",
+      "tags": [
+        "nuclear"
+      ],
+      "lang": "en",
+      "published": "2027-01-02",
+      "collected_at": "2027-01-02",
+      "verification_status": "feed-collected"
     }
   ],
-  "fetched": "2027-01-02T01:48:38+00:00"
+  "fetched": "2027-01-02T16:36:03+00:00"
 }
