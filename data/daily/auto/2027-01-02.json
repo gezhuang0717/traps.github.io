@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "date": "2027-01-02",
+      "type": "paper",
+      "title": "Kinetically induced bound states in a frustrated Rydberg tweezer array",
+      "summary": "Nature Physics, Published online: 29 December 2026; doi:10.1038/s41567-026-03494-y Binding usually arises from attraction, but kinetic motion offers another route. Experiments in a Rydberg quantum simulator realize mobile hole–magnon bound states formed by relieving kinetic…",
+      "url": "https://www.nature.com/articles/s41567-026-03494-y",
+      "source": "Nature Physics",
+      "tags": [
+        "journal"
+      ],
+      "lang": "en",
+      "published": "2026-12-29",
+      "collected_at": "2027-01-02",
+      "verification_status": "feed-collected"
+    }
+  ],
+  "fetched": "2027-01-02T01:48:38+00:00"
+}
